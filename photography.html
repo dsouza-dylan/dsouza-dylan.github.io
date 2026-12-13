@@ -1,18 +1,694 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photography | Dylan Dsouza</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="A field journal of places: home, away, and the wild. Photographs by Dylan Dsouza, each with a song.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Same font URLs as the @import lines in styles.css: linking them here starts the download sooner. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Icons are only used in the footer, so they load without blocking the page. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" media="print" onload="this.media='all'">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E">
+    <style>
+      /* ---------- Field journal: photographs, one spread per place ---------- */
+      :root {
+        --paper: #fbf9f3;
+        --page: #f1eee6;
+        --home: #c0603a;
+        --away: #2b6f9e;
+        --wild: #55843a;
+      }
+
+      body.notebook {
+        background-color: var(--page);
+      }
+      main.field-main { background: transparent; padding: 3.5rem 5vw 5rem; }
+      .field-inner { max-width: 1180px; margin: 0 auto; }
+
+      /* ---------- Cover: a pile of prints, one per place ---------- */
+      .cover {
+        display: grid;
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr);
+        gap: 3.5rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+      /* a little film camera above the title, drawn like the doodles on the cards */
+      /* it sits in the empty space after "My", above "ography" */
+      .cover-cam { position: absolute; left: 1.75em; top: -0.32em; width: 1.3em; height: 0.98em; color: #2a2a2a; transform: rotate(9deg); overflow: visible; }
+      .cover-cam .ink { stroke-width: 1.9; }
+      .cover-cam .ink.thin { stroke-width: 1.2; }
+      .cover-title {
+        position: relative;
+        font-family: 'Sofia Sans', sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.8rem, 4.6vw, 4rem);
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+        margin: 0;
+        color: #1a1a1a;
+      }
+      .cover-line { font-family: 'Caveat', cursive; font-size: 1.75rem; line-height: 1.2; color: #444; margin: 0.9rem 0 0; }
+      /* the note and its arrow sit together at the right of the column; the arrow reaches across the gap to the pile */
+      .cover-hint { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.6rem; color: #1a1a1a; margin: 1.1rem 0 0; display: flex; justify-content: flex-end; align-items: center; gap: 0.15rem; white-space: nowrap; }
+      .cover-hint span { transform: translate(-6px, -5px); }
+      @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+      .journal-section, .spread { scroll-margin-top: 90px; }
+      /* hangs under the text without taking up room, so the arrow above still lands on the pile */
+      .cover-text { position: relative; }
+      .cover-scroll { position: absolute; left: 0.4rem; top: calc(100% + 0.9rem); display: inline-flex; flex-direction: column; align-items: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.6rem; color: #1a1a1a; text-decoration: none; white-space: nowrap; }
+      .cover-scroll svg { width: 30px; height: 56px; margin-top: 0.2rem; color: #1a1a1a; overflow: visible; }
+      .cover-hint svg { flex: none; width: 190px; height: 60px; margin-right: -8.2rem; margin-top: 1.1rem; color: #1a1a1a; overflow: visible; }
+
+      .pile { position: relative; aspect-ratio: 13 / 10; }
+      .pile-print {
+        position: absolute;
+        left: var(--l);
+        top: var(--tp);
+        width: 29%;
+        background: #fff;
+        padding: 7px 7px 30px;
+        box-shadow: 2px 5px 14px rgba(40, 35, 20, 0.22);
+        transform: rotate(var(--r));
+        z-index: var(--z);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-decoration: none;
+      }
+      .pile-print img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; background: #e9e5da; }
+      .pile-print .tape {
+        position: absolute;
+        top: -9px;
+        left: 28%;
+        width: 44%;
+        height: 18px;
+        background: color-mix(in srgb, var(--ink) 50%, rgba(255, 245, 215, 0.7));
+        transform: rotate(-4deg);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+      .pile-name {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 3px;
+        text-align: center;
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 1.3rem;
+        line-height: 1.2;
+        color: #1a1a1a;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .pile-print:hover, .pile-print:focus-visible {
+        z-index: 50;
+        transform: rotate(0deg) scale(1.14);
+        box-shadow: 6px 14px 30px rgba(40, 35, 20, 0.3);
+      }
+      .pile-print:hover .pile-name, .pile-print:focus-visible .pile-name { opacity: 1; }
+      .pile-print:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      /* prints drop onto the pile one after another when the page opens */
+      .motion .pile-print { animation: drop 0.55s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: var(--d); }
+      @keyframes drop { from { opacity: 0; translate: 0 -46px; scale: 1.08; } }
+
+      /* Hand-drawn ink, shared by glyphs and the postmark */
+      .ink { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink.thin { stroke-width: 1.4; }
+      .wash { fill: currentColor; opacity: 0.16; stroke: none; }
+      .dot { fill: currentColor; stroke: none; }
+
+
+      /* Sections reuse the photography page's big hand-ruled headers */
+      .journal-section { margin-top: 4.5rem; color: var(--ink); }
+      .journal-section .photo-section-header { margin-bottom: 0.3rem; }
+      .journal-section .photo-section-header h3 { color: var(--ink); }
+      .journal-section .photo-section-header h3::after,
+      .journal-section .photo-section-header h3::before { background: var(--ink); }
+      .section-glyph { width: 52px; height: 52px; flex: none; }
+      .section-tagline { font-family: 'Caveat', cursive; font-size: 1.6rem; color: #555; margin: 0 0 2.6rem; }
+      .header-center + .section-tagline { text-align: center; }
+      .header-right + .section-tagline { text-align: right; }
+
+      /* ---------- One spread per place ---------- */
+      /* three layouts: classic (print + polaroids), film (print + negatives), wide (huge print + pinned board) */
+      .spread {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        grid-template-areas: "hero entry" "rest rest";
+        gap: 0 3rem;
+        align-items: center;
+      }
+      .spread.flip {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        grid-template-areas: "entry hero" "rest rest";
+      }
+      .spread .hero { grid-area: hero; }
+      .spread .entry { grid-area: entry; }
+      .spread .rest { grid-area: rest; }
+
+      .spread.layout-wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        grid-template-areas: "hero hero" "entry rest";
+        gap: 0 3rem;
+        align-items: start;
+      }
+      .spread.layout-wide.flip {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        grid-template-areas: "hero hero" "rest entry";
+      }
+      .spread.layout-wide .hero img { aspect-ratio: 3 / 2; }
+      .spread.layout-wide .entry { margin-top: -4.5rem; z-index: 2; }
+
+      /* the pinned board: four big polaroids in a loose 2 x 2 */
+      .board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6rem 1.4rem;
+        padding-top: 2.2rem;
+      }
+      .board .polaroid { margin: 0; }
+
+      /* the film strip: negatives with sprocket holes and edge numbers */
+      .film {
+        position: relative;
+        margin-top: 2.6rem;
+        padding: 30px 16px 42px;
+        background: #1f1c19;
+        box-shadow: 3px 8px 22px rgba(30, 25, 15, 0.3);
+        transform: rotate(-0.7deg);
+      }
+      .film::before, .film::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        height: 11px;
+        background: radial-gradient(circle at 50% 50%, #efe9dc 0 3.6px, transparent 4.2px) 0 0 / 22px 11px repeat-x;
+        border-radius: 3px;
+        opacity: 0.9;
+      }
+      .film::before { top: 9px; }
+      .film::after { bottom: 9px; }
+      .film-frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .frame { display: block; position: relative; cursor: zoom-in; }
+      .frame img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; background: #333; transition: transform 0.3s ease, filter 0.3s ease; }
+      .frame:hover img, .frame:focus-visible img { transform: scale(1.04); filter: brightness(1.08); }
+      .frame::after {
+        content: attr(data-n);
+        position: absolute;
+        left: 2px;
+        bottom: -17px;
+        font: 600 10px/1 ui-monospace, Menlo, Consolas, monospace;
+        letter-spacing: 0.08em;
+        color: #e8a33d;
+      }
+      .frame:focus-visible { outline: 3px solid #e8a33d; outline-offset: 3px; }
+
+      /* your own words, on lined paper (shows only when a place has a note) */
+      .note {
+        font-family: 'Caveat', cursive;
+        font-size: 1.4rem;
+        line-height: 1.75rem;
+        color: #a39d8f;   /* soft pencil grey, like the old placeholder */
+        margin: 0.9rem 0 0;
+        padding: 0.1rem 0 0.2rem;
+        background: repeating-linear-gradient(transparent 0 calc(1.75rem - 1px), color-mix(in srgb, var(--ink) 25%, transparent) calc(1.75rem - 1px) 1.75rem);
+      }
+
+      /* a hand-drawn trail between places */
+      .trail {
+        width: 55%;
+        height: 0;
+        margin: 3.2rem auto 3.4rem;
+        border-top: 2.5px dashed color-mix(in srgb, var(--ink) 55%, #999);
+        filter: url(#hand-drawn-rule);
+        opacity: 0.7;
+      }
+
+      /* Prints: white-bordered photos, taped down */
+      .print {
+        --t: -1.5deg;
+        display: block;
+        position: relative;
+        background: #fff;
+        padding: 12px 12px 14px;
+        box-shadow: 2px 6px 18px rgba(40, 35, 20, 0.18);
+        transform: rotate(var(--t));
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        cursor: zoom-in;
+      }
+      .print img, .polaroid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 4;
+        object-fit: cover;
+        background: #e9e5da;
+      }
+      .print::before, .print::after {
+        content: '';
+        position: absolute;
+        top: -10px;
+        width: 92px;
+        height: 24px;
+        background: color-mix(in srgb, var(--ink) 20%, rgba(255, 245, 215, 0.78));
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        z-index: 2;
+      }
+      .print::before { left: -26px; transform: rotate(-32deg); }
+      .print::after { right: -26px; transform: rotate(32deg); }
+      .print:hover, .print:focus-visible { transform: rotate(0deg) scale(1.01); box-shadow: 4px 12px 28px rgba(40, 35, 20, 0.24); }
+
+      /* the journal entry: a paper card with a rubber stamp */
+      .entry {
+        --t: 1deg;
+        position: relative;
+        background: var(--paper);
+        padding: 1.6rem 1.6rem 1.4rem;
+        box-shadow: 2px 5px 14px rgba(40, 35, 20, 0.14);
+        transform: rotate(var(--t));
+      }
+      .entry::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border: 1.5px solid #1a1a1a;
+        pointer-events: none;
+        filter: url(#hand-drawn);
+      }
+      .entry-no {
+        font-family: 'Caveat', cursive;
+        font-size: 1.3rem;
+        color: #777;
+        line-height: 1;
+      }
+      .entry-no b { color: var(--ink); }
+      .place {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 3.4rem;
+        line-height: 0.95;
+        color: #1a1a1a;
+        margin: 0.35rem 5.4rem 0.35rem 0;
+      }
+      .coords {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin: 0 0 0.8rem;
+      }
+      .blurb {
+        font-family: 'Caveat', cursive;
+        font-size: 1.65rem;
+        line-height: 1.2;
+        color: #333;
+        margin: 0;
+      }
+      /* a hand-drawn doodle of the place, top right of each page */
+      .doodle {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 80px;
+        height: 80px;
+        color: #2a2a2a;
+        transform: rotate(calc(var(--t, 0deg) * -1 + var(--dt, 2deg)));
+      }
+      .doodle svg { width: 100%; height: 100%; overflow: visible; }
+      .doodle .ink { stroke-width: 1.9; }
+      .doodle .ink.thin { stroke-width: 1.2; }
+      .doodle .wash { opacity: 0.2; }
+      .doodle .solid { stroke: none; }
+      .motion .doodle .ink { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s ease 0.45s; }
+      .motion .doodle .wash, .motion .doodle .solid { opacity: 0; transition: opacity 0.7s ease 1.3s; }
+      .motion .spread.in .doodle .ink { stroke-dashoffset: 0; }
+      .motion .spread.in .doodle .wash { opacity: 0.2; }
+      .motion .spread.in .doodle .solid { opacity: 1; }
+
+      /* Bombay's taxi is a button. Don't tell anyone. */
+      .doodle-btn { background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+      .doodle-btn[data-monsoon], .doodle-btn[data-glow], .doodle-btn[data-snake], .doodle-btn[data-burrito], .doodle-btn[data-rat], .doodle-btn[data-fish], .doodle-btn[data-fireflies], .doodle-btn[data-orca], .doodle-btn[data-bloom], .doodle-btn[data-glider], .doodle-btn[data-falls] { color: #2a2a2a; }
+      .doodle-btn[data-snake]:hover svg, .doodle-btn[data-snake]:focus-visible svg,
+      .doodle-btn[data-rat]:hover svg, .doodle-btn[data-rat]:focus-visible svg,
+      .doodle-btn[data-fish]:hover svg, .doodle-btn[data-fish]:focus-visible svg,
+      .doodle-btn[data-fireflies]:hover svg, .doodle-btn[data-fireflies]:focus-visible svg,
+      .doodle-btn[data-orca]:hover svg, .doodle-btn[data-orca]:focus-visible svg,
+      .doodle-btn[data-bloom]:hover svg, .doodle-btn[data-bloom]:focus-visible svg,
+      .doodle-btn[data-glider]:hover svg, .doodle-btn[data-glider]:focus-visible svg,
+      .doodle-btn[data-falls]:hover svg, .doodle-btn[data-falls]:focus-visible svg,
+      .doodle-btn[data-burrito]:hover svg, .doodle-btn[data-burrito]:focus-visible svg { animation: bob 1.1s ease-in-out; }
+
+      /* the California burrito, and the fries it loses on the way */
+      .burrito, .fry { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 1550; }
+      .burrito { width: 150px; height: 75px; }
+      .burrito > div, .burrito svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      /* Pizza Rat, backing across the screen with its slice */
+      .pizza-rat { position: fixed; left: 0; top: 0; width: 210px; height: 64px; pointer-events: none; z-index: 1550; }
+      .pizza-rat svg { position: absolute; overflow: visible; }
+      .pizza-rat .rat { left: 0; top: 0; width: 80px; height: 60px; animation: scurry 0.16s ease-in-out infinite alternate; }
+      .pizza-rat .slice { left: 64px; top: 16px; width: 120px; height: 46px; transform-origin: 0 60%; animation: drag 0.34s ease-in-out infinite alternate; }
+      @keyframes scurry { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+      @keyframes drag { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+      /* the Pike Place fish, and the water it flings off */
+      .fish { position: fixed; left: 0; top: 0; width: 165px; height: 64px; pointer-events: none; z-index: 1550; }
+      .fish > div, .fish svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .splash-drop { position: fixed; left: 0; top: 0; width: 6px; height: 8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #6db6df; border: 1.2px solid #2a2a2a; pointer-events: none; z-index: 1549; }
+      /* fireflies at dusk */
+      #dusk { position: fixed; inset: 0; pointer-events: none; z-index: 1400; opacity: 0; transition: opacity 1s ease;
+              background: linear-gradient(rgba(18, 24, 44, 0.62), rgba(14, 24, 30, 0.66)); }
+      #fireflies { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1450; opacity: 0; transition: opacity 0.9s ease; }
+      #dusk.on, #fireflies.on { opacity: 1; }
+      /* an orca, breaching out of a strip of Puget Sound along the bottom of the screen */
+      .orca { position: fixed; left: 0; top: 0; width: 240px; height: 96px; margin: -48px 0 0 -120px; pointer-events: none; z-index: 1555; }
+      .orca svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .orca-sea { position: fixed; left: 0; right: 0; bottom: 0; height: 78px; pointer-events: none; z-index: 1560; transform: translateY(105%); }
+      .orca-sea svg { width: 100%; height: 100%; display: block; }
+      /* the superbloom: wildflowers coming up along the bottom of the screen */
+      /* the waterfall down the side of the page */
+      .falls { position: fixed; top: 0; bottom: 0; width: 150px; pointer-events: none; z-index: 1550; }
+      .falls svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      /* the paraglider off the Torrey Pines bluffs */
+      .glider { position: fixed; left: 0; top: 0; width: 210px; height: 210px; margin: -105px 0 0 -105px; pointer-events: none; z-index: 1555; }
+      .glider svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .bloom-bed { position: fixed; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none; z-index: 1550; }
+      .bloom-bed svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .fry { width: 5px; height: 19px; background: #f2c14e; border: 1.5px solid #2a2a2a; border-radius: 1.5px; }
+
+      /* the Snake Path: slate tiles winding from Geisel down to the pictures */
+      .spread { position: relative; }
+      .snake { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 6; overflow: visible; transition: opacity 0.6s ease; }
+      .snake.gone { opacity: 0; }
+      .polaroid.snaked { transform: rotate(0deg) translateY(-8px) scale(1.04) !important; box-shadow: 4px 12px 24px rgba(40, 35, 20, 0.28); }
+      .doodle-btn[data-monsoon]:hover svg, .doodle-btn[data-monsoon]:focus-visible svg { animation: honk 0.5s ease-in-out; }
+      .doodle-btn[data-glow]:hover svg, .doodle-btn[data-glow]:focus-visible svg { animation: bob 1.1s ease-in-out; }
+      @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-3px) rotate(-2deg); } 65% { transform: translateY(2px) rotate(1.5deg); } }
+      .doodle-btn:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; border-radius: 6px; }
+      @keyframes honk {
+        0%, 100% { transform: translate(0, 0) rotate(0); }
+        20% { transform: translate(-2px, -2px) rotate(-4deg); }
+        45% { transform: translate(2px, 0) rotate(3deg); }
+        70% { transform: translate(-1px, -1px) rotate(-2deg); }
+      }
+
+      /* the time there, right now */
+      .local {
+        font-family: 'Caveat', cursive;
+        font-size: 1.3rem;
+        line-height: 1.1;
+        color: #6a6a6a;
+        margin: 0.1rem 0 0.8rem;
+      }
+      .local:empty { display: none; }
+      .local b { font-weight: 700; color: #2a2a2a; }
+      .local .sky { cursor: help; }
+      .local svg { width: 1.35em; height: 1.35em; vertical-align: -0.32em; margin-right: 0.15em; color: var(--ink); overflow: visible; }
+      .local .ink { stroke-width: 1.6; }
+
+      /* ---------- monsoon ---------- */
+      #rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; opacity: 0; transition: opacity 0.8s ease; }
+      #rain.on { opacity: 1; }
+      body.notebook main { transition: filter 1.2s ease; }
+      body.monsoon main { filter: saturate(0.7) brightness(0.9) contrast(0.96); }
+      .monsoon-note {
+        position: fixed;
+        left: 50%;
+        bottom: 2.2rem;
+        z-index: 1600;
+        max-width: min(90vw, 540px);
+        padding: 0.9rem 1.3rem 0.8rem;
+        background: var(--paper);
+        box-shadow: 2px 6px 18px rgba(30, 30, 40, 0.25);
+        font-family: 'Caveat', cursive;
+        font-size: 1.6rem;
+        line-height: 1.15;
+        color: #1a1a1a;
+        text-align: center;
+        transform: translate(-50%, 140%) rotate(-2deg);
+        transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2);
+      }
+      .monsoon-note.on { transform: translate(-50%, 0) rotate(-2deg); }
+
+      /* ---------- bioluminescence ---------- */
+      #night {
+        position: fixed; inset: 0; pointer-events: none; z-index: 1400; opacity: 0; transition: opacity 1.4s ease;
+        background: linear-gradient(rgba(2, 7, 18, 0.9), rgba(4, 14, 28, 0.9));
+      }
+      #glow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1450; opacity: 0; transition: opacity 1.2s ease; }
+      #night.on, #glow.on { opacity: 1; }
+      .monsoon-note { transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2), background 0.8s, color 0.8s, box-shadow 0.8s; }
+      body.glowing .monsoon-note { background: #0a1826; color: #a8f1ff; box-shadow: 0 0 26px rgba(70, 215, 255, 0.35); }
+      .monsoon-note small { display: block; font-size: 1.15rem; color: #777; margin-top: 0.2rem; }
+
+      /* the song: Spotify's player, loaded by the browser as you scroll near it */
+      .deck { margin-top: 1.2rem; padding-top: 1rem; border-top: 1.5px dashed rgba(0, 0, 0, 0.22); }
+      .player { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; background: rgba(60, 55, 40, 0.07); }
+
+      /* ---------- Notebook page: the classic spread, with room to write ---------- */
+      .entry.page {
+        padding-left: 3.5rem;
+        background-image: linear-gradient(90deg, transparent 2.6rem, rgba(208, 82, 42, 0.45) 2.6rem, rgba(208, 82, 42, 0.45) calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px));
+      }
+      .holes {
+        position: absolute;
+        left: 0.8rem;
+        top: 9%;
+        bottom: 9%;
+        width: 14px;
+        background: radial-gradient(circle at 50% 50%, var(--page) 0 6px, rgba(0, 0, 0, 0.14) 6.6px, transparent 7.6px) center / 14px 33.33% repeat-y;
+      }
+      .page .note { font-size: 1.45rem; min-height: calc(1.75rem * 3); }
+      .note.placeholder { color: #a39d8f; }
+
+      /* ---------- Postcard: the photo is the front, the back sits beside it ---------- */
+      .spread.layout-postcard {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-areas: "hero entry" "rest rest";
+        gap: 0;
+      }
+      .spread.layout-postcard.flip {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        grid-template-areas: "entry hero" "rest rest";
+      }
+      .spread.layout-postcard .entry { margin-left: -3.2rem; z-index: 2; }
+      .spread.layout-postcard.flip .entry { margin-left: 0; margin-right: -3.2rem; }
+      .layout-postcard .print { padding: 10px; border-radius: 3px; }
+      .layout-postcard .print::before, .layout-postcard .print::after { display: none; }
+      .postcard-back {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        grid-template-areas: "title title" "msg addr" "deck deck";
+        column-gap: 1.3rem;
+        padding: 1.1rem 1.4rem 1.3rem;
+      }
+      .pc-title {
+        grid-area: title;
+        text-align: center;
+        font-family: 'Sofia Sans', sans-serif;
+        font-weight: 800;
+        font-size: 0.72rem;
+        letter-spacing: 0.5em;
+        color: #8a857a;
+        margin: 0 0 0.8rem;
+      }
+      .pc-msg { grid-area: msg; }
+      .pc-msg .note { margin-top: 0.6rem; }
+      .pc-addr { grid-area: addr; border-left: 1.5px solid rgba(0, 0, 0, 0.25); padding-left: 1.1rem; }
+      .postcard-back .deck { grid-area: deck; }
+      .pc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+      .postmark { width: 96px; color: var(--ink); opacity: 0.55; transform: rotate(-9deg); margin: -0.2rem 0 0 -0.4rem; }
+      .postmark text { fill: currentColor; font: 800 8px 'Sofia Sans', sans-serif; letter-spacing: 0.08em; }
+      .pc-stamp {
+        position: relative;
+        flex: none;
+        width: 60px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        background: color-mix(in srgb, var(--ink) 16%, #fff);
+        border: 4px dotted var(--paper);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 1px 2px 4px rgba(0, 0, 0, 0.1);
+        transform: rotate(4deg);
+      }
+      .pc-stamp::after { content: ''; position: absolute; inset: 5px; border: 1px solid currentColor; opacity: 0.45; }
+      .pc-stamp svg { width: 32px; height: 32px; }
+      .pc-line { border-bottom: 1.5px solid rgba(0, 0, 0, 0.22); padding-bottom: 0.2rem; margin: 0 0 0.45rem; }
+      .postcard-back .place { font-size: 2.3rem; margin: 0.1rem 0 0.35rem; }
+      .postcard-back .coords { margin: 0 0 0.45rem; }
+
+      /* the rest of the roll: polaroids along the bottom */
+      .strip {
+        display: flex;
+        justify-content: center;
+        margin-top: 1.6rem;
+        padding: 0 3%;
+      }
+      .polaroid {
+        --t: 0deg;
+        --y: 0px;
+        flex: 0 1 25%;
+        margin: 0 -0.5%;
+        background: #fff;
+        padding: 8px 8px 30px;
+        box-shadow: 2px 5px 14px rgba(40, 35, 20, 0.18);
+        transform: translateY(var(--y)) rotate(var(--t));
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        cursor: zoom-in;
+      }
+      .polaroid:hover, .polaroid:focus-visible {
+        transform: translateY(-8px) rotate(0deg) scale(1.05);
+        box-shadow: 4px 12px 26px rgba(40, 35, 20, 0.26);
+        z-index: 3;
+      }
+      .print:focus-visible, .polaroid:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+      /* prints settle onto the page as they scroll in */
+      .motion .spread .print, .motion .spread .polaroid, .motion .spread .entry, .motion .spread .film {
+        opacity: 0;
+        translate: 0 22px;
+        transition: opacity 0.6s ease, translate 0.6s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      }
+      .motion .spread.in .print, .motion .spread.in .polaroid, .motion .spread.in .entry, .motion .spread.in .film { opacity: 1; translate: 0 0; }
+      .motion .spread.in .film { transition-delay: 0.2s; }
+      .motion .spread.in .entry { transition-delay: 0.12s; }
+      .motion .spread.in .polaroid:nth-child(1) { transition-delay: 0.2s; }
+      .motion .spread.in .polaroid:nth-child(2) { transition-delay: 0.28s; }
+      .motion .spread.in .polaroid:nth-child(3) { transition-delay: 0.36s; }
+      .motion .spread.in .polaroid:nth-child(4) { transition-delay: 0.44s; }
+      .motion .spread.in .polaroid:hover { transition-delay: 0s; }
+
+      .field-footnote {
+        font-family: 'Caveat', cursive;
+        font-size: 1.3rem;
+        color: #777;
+        text-align: center;
+        margin: 4.5rem auto 0;
+        max-width: 40rem;
+        line-height: 1.35;
+      }
+
+      /* ---------- Lightbox: one print at a time ---------- */
+      .lb {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(24, 22, 18, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3vh 4vw;
+      }
+      .lb[hidden] { display: none; }
+      .lb-print {
+        margin: 0;
+        background: #fff;
+        padding: 12px 12px 0;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transform: rotate(-0.6deg);
+        max-width: min(1200px, 100%);
+      }
+      .lb-print img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(94vh - 80px);
+        width: auto;
+        height: auto;
+        margin: 0 auto;
+      }
+      .lb-print figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        font-family: 'Caveat', cursive;
+        color: #333;
+        padding: 0.4rem 0.2rem 0.6rem;
+      }
+      #lb-place { font-size: 1.7rem; font-weight: 700; }
+      #lb-count { font-size: 1.25rem; color: #888; }
+      .lb button {
+        position: absolute;
+        background: none;
+        border: 0;
+        color: #f1eee6;
+        font-family: 'Caveat', cursive;
+        font-size: 3.2rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.4rem 0.8rem;
+        opacity: 0.8;
+      }
+      .lb button:hover, .lb button:focus-visible { opacity: 1; }
+      .lb button:focus { outline: none; }
+      .lb button:focus-visible { outline: 2px solid rgba(241, 238, 230, 0.6); outline-offset: 2px; border-radius: 10px; }
+      .lb-close { top: 0.6rem; right: 1rem; }
+      .lb-prev { left: 0.4rem; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 0.4rem; top: 50%; transform: translateY(-50%); }
+
+      /* ---------- Small screens ---------- */
+      @media (max-width: 860px) {
+        .cover-cam { position: static; display: block; width: 72px; height: 54px; margin: 0 auto 0.5rem; transform: rotate(-7deg); }
+        .cover { grid-template-columns: 1fr; gap: 1.6rem; }
+        .cover-text { text-align: center; }
+        .cover-hint { justify-content: center; }
+        .cover-hint { align-items: center; justify-content: center; gap: 0.3rem; }
+        .cover-hint span { transform: none; }
+        .cover-scroll { display: none; }
+        .cover-hint svg { flex: none; width: 64px; height: 40px; margin: 1.2rem 0 0; transform: rotate(62deg); }
+        /* on small screens the pile becomes a loose grid with every name showing */
+        .pile { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.7rem; }
+        .pile-print { position: relative; left: auto; top: auto; width: auto; padding: 5px 5px 24px; }
+        .pile-name { opacity: 1; font-size: 1.05rem; bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+        .pile-print:hover, .pile-print:focus-visible { transform: rotate(0deg) scale(1.05); }
+      }
+      @media (max-width: 760px) {
+        .cover-title { font-size: 2.8rem; }
+        .cover-line { font-size: 1.5rem; }
+        .section-glyph { width: 38px; height: 38px; }
+        .spread, .spread.flip, .spread.layout-wide, .spread.layout-wide.flip, .spread.layout-postcard, .spread.layout-postcard.flip {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "hero" "entry" "rest";
+          gap: 0;
+        }
+        .spread .entry, .spread.layout-wide .entry, .spread.layout-postcard .entry, .spread.layout-postcard.flip .entry { margin: -1rem 0.6rem 0; z-index: 1; }
+        .postcard-back { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "addr" "msg" "deck"; }
+        .pc-addr { border-left: 0; padding-left: 0; margin-bottom: 0.6rem; }
+        .spread.layout-wide .hero img { aspect-ratio: 5 / 4; }
+        .board { gap: 1rem 0.9rem; padding: 1.4rem 0.3rem 0; }
+        .film { padding: 26px 10px 40px; transform: rotate(-0.4deg); }
+        .film-frames { grid-template-columns: 1fr 1fr; gap: 26px 8px; }
+        .place { font-size: 2.8rem; margin-right: 4.4rem; }
+        .doodle { width: 64px; height: 64px; top: 8px; right: 8px; }
+        .print { padding: 8px 8px 10px; }
+        .print::before, .print::after { width: 70px; height: 20px; }
+        .strip {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem 0.9rem;
+          padding: 0 0.3rem;
+          margin-top: 1.4rem;
+        }
+        .polaroid { margin: 0; padding: 6px 6px 20px; }
+        .trail { margin: 2.4rem auto 2.6rem; }
+        .lb button { font-size: 2.6rem; }
+        .lb-prev, .lb-next { top: auto; bottom: 0.6rem; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pile-print { animation: none; }
+        .print, .polaroid { transition: none; }
+        .doodle-btn[data-monsoon]:hover svg, .doodle-btn[data-monsoon]:focus-visible svg, .doodle-btn[data-glow]:hover svg, .doodle-btn[data-glow]:focus-visible svg, .doodle-btn[data-snake]:hover svg, .doodle-btn[data-snake]:focus-visible svg, .doodle-btn[data-burrito]:hover svg, .doodle-btn[data-burrito]:focus-visible svg, .doodle-btn[data-rat]:hover svg, .doodle-btn[data-rat]:focus-visible svg, .doodle-btn[data-fish]:hover svg, .doodle-btn[data-fish]:focus-visible svg, .doodle-btn[data-fireflies]:hover svg, .doodle-btn[data-fireflies]:focus-visible svg, .doodle-btn[data-orca]:hover svg, .doodle-btn[data-orca]:focus-visible svg, .doodle-btn[data-bloom]:hover svg, .doodle-btn[data-bloom]:focus-visible svg, .doodle-btn[data-glider]:hover svg, .doodle-btn[data-glider]:focus-visible svg, .doodle-btn[data-falls]:hover svg, .doodle-btn[data-falls]:focus-visible svg { animation: none; }
+      }
+    </style>
 </head>
-<body>
+<body class="notebook">
     <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
         <defs>
             <filter id="hand-drawn">
@@ -25,9 +701,10 @@
             </filter>
         </defs>
     </svg>
+
     <header>
         <div class="header-container">
-            <button class="hamburger" id="hamburger">&#9776;</button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
 
             <div id="mobile-menu-overlay">
                 <ul class="overlay-menu">
@@ -35,7 +712,6 @@
                   <li><a href="data-projects.html">Data Projects</a></li>
                   <li><a href="blog.html">Blog</a></li>
                   <li><a href="photography.html">Photography</a></li>
-                  
                 </ul>
               </div>
             <div class="logo">
@@ -50,232 +726,63 @@
                     <li><a href="data-projects.html">Data Projects</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="photography.html">Photography</a></li>
-                    
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="photography-main page-fade">
-        <h2>My Photography</h2>
-        <div class="page-intro">
-            <p>I like to document places I've been to and things I've done. Here's a slice of it.</p>
+    <main class="field-main page-fade">
+      <div class="field-inner">
+        <div class="cover">
+            <div class="cover-text">
+                <h2 class="cover-title"><svg class="cover-cam" viewBox="0 0 64 48" aria-hidden="true">
+                    <path class="solid" style="fill:#d6d9dc" d="M10 15 V9.5 Q10 8 11.5 8 H22.5 Q24 8 24 9.5 V15 Z"/>
+                    <path class="solid" style="fill:#c8553d" d="M44 15 V10 H51 V15 Z"/>
+                    <rect class="solid" style="fill:#3a3f44" x="4" y="14" width="56" height="29" rx="4"/>
+                    <path class="solid" style="fill:#d6d9dc" d="M4 21 V18 Q4 14 8 14 H56 Q60 14 60 18 V21 Z"/>
+                    <path class="solid" style="fill:#8fb3cc" d="M46 23.5 H55 V28 H46 Z"/>
+                    <circle class="solid" style="fill:#f4c95d" cx="11.5" cy="26" r="2.2"/>
+                    <circle class="solid" style="fill:#2a2a2a" cx="32" cy="31" r="11.5"/>
+                    <circle class="solid" style="fill:#a7aeb5" cx="32" cy="31" r="8.3"/>
+                    <circle class="solid" style="fill:#5f86a8" cx="32" cy="31" r="5.6"/>
+                    <path class="ink" d="M10 14 V9.5 Q10 8 11.5 8 H22.5 Q24 8 24 9.5 V14 M44 14 V10 H51 V14"/>
+                    <rect class="ink" x="4" y="14" width="56" height="29" rx="4"/>
+                    <path class="ink thin" d="M4 21 H60 M46 23.5 H55 V28 H46 Z"/>
+                    <circle class="ink" cx="32" cy="31" r="11.5"/><circle class="ink thin" cx="32" cy="31" r="8.3"/><circle class="ink thin" cx="32" cy="31" r="5.6"/>
+                    <circle class="ink thin" cx="11.5" cy="26" r="2.2"/>
+                    <path class="ink thin" style="stroke:#ffffff;stroke-width:1.5" d="M29.2 28.6 A3.4 3.4 0 0 1 32.4 27.2"/>
+                    <path class="ink thin" d="M1 18 Q-1 9 7 6 M63 18 Q65 9 57 6"/>
+                </svg>My Photography</h2>
+                <p class="cover-line">I like to document places I've been to and things I've done. Here's a slice of it.</p>
+                <p class="cover-hint"><span>go on, i&rsquo;ll wait</span>
+                    <svg viewBox="0 0 220 70" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path class="ink" d="M4 30 C 50 60, 130 62, 212 28"/><path class="ink" d="M198 26 L 212 28 L 203.5 39"/></svg>
+                </p>
+                <a class="cover-scroll" href="#home"><span>or, if you prefer doomscrolling</span>
+                    <svg viewBox="0 0 40 74" aria-hidden="true"><path class="ink" d="M18 3 C 8 18, 30 30, 19 48 C 15 55, 18 62, 20 68"/><path class="ink" d="M12.5 60 L 20 69 L 27 59.5"/></svg>
+                </a>
+            </div>
+            <nav class="pile" id="pile" aria-label="Places"></nav>
         </div>
 
-        <!-- HOME -->
-        <section class="photo-section section-home">
-            <div class="photo-section-header header-left">
-                <h3>Home</h3>
-            </div>
+        <div id="journal"></div>
+        <noscript><p class="field-footnote">This page needs JavaScript to show the photographs. Turn it on and reload to see them.</p></noscript>
 
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/bombay-4.jpg" data-lightbox="bombay" data-title="Bombay"><img src="photos/bombay-4.jpg" alt="Bombay" fetchpriority="high"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Bombay</span>
-                            <span class="caption-blurb">The city that shaped me — chaotic, coastal, and impossible to forget.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/3curUGAfGYvGcBbE1k5Fyy?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/bombay-2.jpg" data-lightbox="bombay" data-title="Bombay"><img src="photos/bombay-2.jpg" alt="Bombay" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/bombay-1.jpg" data-lightbox="bombay" data-title="Bombay"><img src="photos/bombay-1.jpg" alt="Bombay" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/bombay-3.jpg" data-lightbox="bombay" data-title="Bombay"><img src="photos/bombay-3.jpg" alt="Bombay" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/bombay-5.jpg" data-lightbox="bombay" data-title="Bombay"><img src="photos/bombay-5.jpg" alt="Bombay" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-r">
-                    <div class="gallery-item">
-                        <a href="photos/sio-1.jpeg" data-lightbox="sio" data-title="SIO"><img src="photos/sio-1.jpeg" alt="SIO"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Scripps Oceanography</span>
-                            <span class="caption-blurb">Where I do my best thinking — my home away from home.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/6luBKkFUt5wTwz7hpLhp12?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/sio-5.jpeg" data-lightbox="sio" data-title="SIO"><img src="photos/sio-5.jpeg" alt="SIO" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sio-4.jpg" data-lightbox="sio" data-title="SIO"><img src="photos/sio-4.jpg" alt="SIO" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sio-3.jpg" data-lightbox="sio" data-title="SIO"><img src="photos/sio-3.jpg" alt="SIO" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sio-2.jpg" data-lightbox="sio" data-title="SIO"><img src="photos/sio-2.jpg" alt="SIO" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/ucsd-3.jpg" data-lightbox="ucsd" data-title="UCSD"><img src="photos/ucsd-3.jpg" alt="UCSD"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">UCSD</span>
-                            <span class="caption-blurb">Growing on me, one late night walk at a time.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/7BRD7x5pt8Lqa1eGYC4dzj?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/ucsd-2.jpg" data-lightbox="ucsd" data-title="UCSD"><img src="photos/ucsd-2.jpg" alt="UCSD" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/ucsd-4.jpg" data-lightbox="ucsd" data-title="UCSD"><img src="photos/ucsd-4.jpg" alt="UCSD" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/ucsd-5.jpg" data-lightbox="ucsd" data-title="UCSD"><img src="photos/ucsd-5.jpg" alt="UCSD" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/ucsd-1.jpg" data-lightbox="ucsd" data-title="UCSD"><img src="photos/ucsd-1.jpg" alt="UCSD" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-r">
-                    <div class="gallery-item">
-                        <a href="photos/sd-4.JPG" data-lightbox="san-diego" data-title="San Diego"><img src="photos/sd-4.JPG" alt="San Diego"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">San Diego</span>
-                            <span class="caption-blurb">A city I'm slowly learning to call home.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/5GIsnSmSyFM8dI3e4dP1G5?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/sd-1.JPG" data-lightbox="san-diego" data-title="San Diego"><img src="photos/sd-1.JPG" alt="San Diego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sd-2.jpeg" data-lightbox="san-diego" data-title="San Diego"><img src="photos/sd-2.jpeg" alt="San Diego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sd-3.JPG" data-lightbox="san-diego" data-title="San Diego"><img src="photos/sd-3.JPG" alt="San Diego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/sd-5.JPG" data-lightbox="san-diego" data-title="San Diego"><img src="photos/sd-5.JPG" alt="San Diego" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AWAY -->
-        <section class="photo-section section-away">
-            <div class="photo-section-header header-center">
-                <h3>Away</h3>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/nyc-5.jpg" data-lightbox="nyc" data-title="New York City"><img src="photos/nyc-5.jpg" alt="NYC"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">New York City</span>
-                            <span class="caption-blurb">Loud, fast, and somehow familiar.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/0ug5NqcwcFR2xrfTkc7k8e?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/nyc-2.jpeg" data-lightbox="nyc" data-title="New York City"><img src="photos/nyc-2.jpeg" alt="NYC" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/nyc-1.jpg" data-lightbox="nyc" data-title="New York City"><img src="photos/nyc-1.jpg" alt="NYC" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/nyc-4.jpg" data-lightbox="nyc" data-title="New York City"><img src="photos/nyc-4.jpg" alt="NYC" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/nyc-3.jpeg" data-lightbox="nyc" data-title="New York City"><img src="photos/nyc-3.jpeg" alt="NYC" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-r">
-                    <div class="gallery-item">
-                        <a href="photos/seattle-5.JPG" data-lightbox="seattle" data-title="Seattle"><img src="photos/seattle-5.JPG" alt="Seattle"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Seattle</span>
-                            <span class="caption-blurb">If I was a city, I'd probably be Seattle.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/5Hg1m5uhSPL75ejQgPOmyc?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/seattle-4.JPG" data-lightbox="seattle" data-title="Seattle"><img src="photos/seattle-4.JPG" alt="Seattle" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/seattle-2.JPG" data-lightbox="seattle" data-title="Seattle"><img src="photos/seattle-2.JPG" alt="Seattle" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/seattle-1.JPG" data-lightbox="seattle" data-title="Seattle"><img src="photos/seattle-1.JPG" alt="Seattle" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/seattle-3.JPG" data-lightbox="seattle" data-title="Seattle"><img src="photos/seattle-3.JPG" alt="Seattle" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/franklin-1.jpg" data-lightbox="franklin" data-title="Franklin"><img src="photos/franklin-1.jpg" alt="Franklin"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Franklin</span>
-                            <span class="caption-blurb">Music all around. Small town energy.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/0ibJ83Ei65gTmiV0aHZg47?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/franklin-2.JPG" data-lightbox="franklin" data-title="Franklin"><img src="photos/franklin-2.JPG" alt="Franklin" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/franklin-3.JPG" data-lightbox="franklin" data-title="Franklin"><img src="photos/franklin-3.JPG" alt="Franklin" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/franklin-4.JPG" data-lightbox="franklin" data-title="Franklin"><img src="photos/franklin-4.JPG" alt="Franklin" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/franklin-5.JPG" data-lightbox="franklin" data-title="Franklin"><img src="photos/franklin-5.JPG" alt="Franklin" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WILD -->
-        <section class="photo-section section-wild">
-            <div class="photo-section-header header-right">
-                <h3>The Wild</h3>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-r">
-                    <div class="gallery-item">
-                        <a href="photos/discovery-5.PNG" data-lightbox="discovery" data-title="Discovery Park"><img src="photos/discovery-5.PNG" alt="Discovery Park"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Discovery Park</span>
-                            <span class="caption-blurb">Found this by accident. Couldn't believe it was real.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/3oTuTpF1F3A7rEC6RKsMRz?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/discovery-2.JPG" data-lightbox="discovery" data-title=""><img src="photos/discovery-2.JPG" alt="Discovery Park" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/discovery-3.JPG" data-lightbox="discovery" data-title=""><img src="photos/discovery-3.JPG" alt="Discovery Park" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/discovery-4.PNG" data-lightbox="discovery" data-title=""><img src="photos/discovery-4.PNG" alt="Discovery Park" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/discovery-1.JPG" data-lightbox="discovery" data-title=""><img src="photos/discovery-1.JPG" alt="Discovery Park" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/anza-2.jpeg" data-lightbox="anza" data-title="Anza Borrego"><img src="photos/anza-2.jpeg" alt="Anza Borrego"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Anza Borrego</span>
-                            <span class="caption-blurb">Bring a blanket. Bring food. Trust me.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/75XoxL802pG8pNCf7SquaV?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/anza-1.jpeg" data-lightbox="anza" data-title="Anza Borrego"><img src="photos/anza-1.jpeg" alt="Anza Borrego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/anza-3.jpeg" data-lightbox="anza" data-title="Anza Borrego"><img src="photos/anza-3.jpeg" alt="Anza Borrego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/anza-4.jpeg" data-lightbox="anza" data-title="Anza Borrego"><img src="photos/anza-4.jpeg" alt="Anza Borrego" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/anza-5.jpeg" data-lightbox="anza" data-title="Anza Borrego"><img src="photos/anza-5.jpeg" alt="Anza Borrego" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-r">
-                    <div class="gallery-item">
-                        <a href="photos/torrey-1.jpeg" data-lightbox="torrey" data-title="Torrey Pines"><img src="photos/torrey-1.jpeg" alt="Torrey Pines"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Torrey Pines</span>
-                            <span class="caption-blurb">Effortlessly relaxing, whenever I need it.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/19kHhX6f6EfLU7rcO3RqjO?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/torrey-2.jpeg" data-lightbox="torrey" data-title="Torrey Pines"><img src="photos/torrey-2.jpeg" alt="Torrey Pines" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/torrey-3.jpeg" data-lightbox="torrey" data-title="Torrey Pines"><img src="photos/torrey-3.jpeg" alt="Torrey Pines" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/torrey-4.jpeg" data-lightbox="torrey" data-title="Torrey Pines"><img src="photos/torrey-4.jpeg" alt="Torrey Pines" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/torrey-5.jpeg" data-lightbox="torrey" data-title="Torrey Pines"><img src="photos/torrey-5.jpeg" alt="Torrey Pines" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-
-            <div class="photo-subsection">
-                <div class="gallery-grid layout-l">
-                    <div class="gallery-item">
-                        <a href="photos/penasquitos-1.JPG" data-lightbox="penasquitos" data-title="Los Peñasquitos"><img src="photos/penasquitos-1.JPG" alt="Los Peñasquitos"></a>
-                        <div class="gallery-caption">
-                            <span class="caption-place">Los Peñasquitos</span>
-                            <span class="caption-blurb">One of the waterfalls of the world.</span>
-                            <iframe style="border-radius:8px;margin-top:0.6rem;display:block" data-src="https://open.spotify.com/embed/track/5vPUv0xziXbV4lnWeVNXNq?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                    <div class="gallery-item"><a href="photos/penasquitos-2.JPG" data-lightbox="penasquitos" data-title=""><img src="photos/penasquitos-2.JPG" alt="Los Peñasquitos" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/penasquitos-3.jpeg" data-lightbox="penasquitos" data-title=""><img src="photos/penasquitos-3.jpeg" alt="Los Peñasquitos" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/penasquitos-4.jpeg" data-lightbox="penasquitos" data-title=""><img src="photos/penasquitos-4.jpeg" alt="Los Peñasquitos" loading="lazy" decoding="async"></a></div>
-                    <div class="gallery-item"><a href="photos/penasquitos-5.jpeg" data-lightbox="penasquitos" data-title=""><img src="photos/penasquitos-5.jpeg" alt="Los Peñasquitos" loading="lazy" decoding="async"></a></div>
-                </div>
-            </div>
-        </section>
-
-
+      </div>
     </main>
+
+    <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+        <button class="lb-prev" id="lb-prev" aria-label="Previous photo">&lsaquo;</button>
+        <figure class="lb-print">
+            <img id="lb-img" alt="">
+            <figcaption><span id="lb-place"></span><span id="lb-count"></span></figcaption>
+        </figure>
+        <button class="lb-next" id="lb-next" aria-label="Next photo">&rsaquo;</button>
+    </div>
 
     <footer>
         <div class="footer-container">
-            <p>&copy; 2026 Dylan Dsouza | All Rights Reserved</p>
+            <p>&copy; 2026 Dylan Dsouza | All Rights Reserved | Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open-Meteo</a></p>
             <div class="social-links">
                 <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon">
                     <i class="fab fa-linkedin"></i> LinkedIn
@@ -291,5 +798,1286 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+    (function () {
+      'use strict';
+
+      // ---------- glyphs (viewBox 40 x 40) ----------
+      const GLYPH = {
+        home: '<path class="wash" d="M7 19 L20 8 L33 19 Z"/>' +
+              '<path class="ink" d="M5 20 L20 7 L35 20"/><path class="ink" d="M10 16 V33 H30 V16"/><path class="ink" d="M17 33 V25 H23 V33"/>',
+        away: '<path class="wash" d="M4 19 L36 7 L19 24 Z"/>' +
+              '<path class="ink" d="M4 19 L36 7 L28 33 L19 24 Z"/><path class="ink" d="M19 24 L36 7"/><path class="ink" d="M19 24 L18 32 L23 28"/>',
+        wild: '<path class="wash" d="M3 33 L15 13 L22 23 L27 16 L37 33 Z"/>' +
+              '<path class="ink" d="M3 33 L15 13 L22 23 L27 16 L37 33 Z"/><path class="ink thin" d="M12 18 L15 21 L18 18"/><circle class="ink" cx="31" cy="8" r="3.5"/>'
+      };
+      const glyph = (k, cls) => `<svg class="${cls || ''}" viewBox="0 0 40 40" aria-hidden="true">${GLYPH[k]}</svg>`;
+
+      // ---------- doodles (viewBox 64 x 64), one per place ----------
+      const DOODLE = {
+        'bombay':                                       // a kaali-peeli: black Premier Padmini, yellow roof
+          '<path class="solid" style="fill:#2a2a2a" d="M8 44 Q5 44 5.5 40 L6.5 35 Q7.5 31 12 31 L53 31 Q58 31 58.6 35 L59 41 Q59 44 56 44 Z"/>' +
+          '<path class="solid" style="fill:#f4c22b" d="M15 31 L20 21.5 Q21 19.5 24 19.5 L41 19.5 Q44 19.5 45 21.5 L50 31 Z"/>' +
+          '<path class="solid" style="fill:#f4c22b" d="M27.5 19.5 L28.5 15.5 H36.5 L37.5 19.5 Z"/>' +
+          '<path class="solid" style="fill:#dfe9ee" d="M19.5 30 L23 22.6 Q23.5 21.8 25 21.8 L31 21.8 V30 Z M33.5 21.8 L40 21.8 Q41.6 21.8 42.2 22.8 L46 30 H33.5 Z"/>' +
+          '<path class="ink" d="M8 44 Q5 44 5.5 40 L6.5 35 Q7.5 31 12 31 L53 31 Q58 31 58.6 35 L59 41 Q59 44 56 44"/>' +
+          '<path class="ink" d="M15 31 L20 21.5 Q21 19.5 24 19.5 L41 19.5 Q44 19.5 45 21.5 L50 31"/>' +
+          '<path class="ink thin" d="M27.5 19.5 L28.5 15.5 H36.5 L37.5 19.5 M32 21.8 V43"/>' +
+          '<circle class="solid" style="fill:#fbf9f3" cx="16" cy="44.5" r="5.6"/><circle class="solid" style="fill:#fbf9f3" cx="48" cy="44.5" r="5.6"/>' +
+          '<circle class="ink" cx="16" cy="44.5" r="5.6"/><circle class="ink" cx="48" cy="44.5" r="5.6"/>' +
+          '<circle class="ink thin" cx="16" cy="44.5" r="1.6"/><circle class="ink thin" cx="48" cy="44.5" r="1.6"/>' +
+          '<path class="ink thin" d="M57 35.5 h1.5 M2 52 H62"/>',
+        'scripps-oceanography':                         // the pier, in colour: sun, wooden deck, blue water
+          '<circle class="solid" style="fill:#f6b437" cx="50" cy="11" r="4.5"/><circle class="ink thin" cx="50" cy="11" r="4.5"/>' +
+          '<path class="solid" style="fill:#b47a4b" d="M4 26 H60 V30 H4 Z"/>' +
+          '<path class="ink" d="M4 26 H60 M4 30 H60"/><path class="ink thin" d="M4 21 H60 M10 21 V26 M22 21 V26 M34 21 V26 M46 21 V26 M58 21 V26"/>' +
+          '<path class="ink thin" d="M9 30 V49 M19 30 V49 M29 30 V49 M39 30 V49 M49 30 V49 M58 30 V49"/>' +
+          '<path class="solid" style="fill:rgba(109,182,223,.9)" d="M2 44 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V56 H2 Z"/>' +
+          '<path class="ink" d="M2 44 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0"/><path class="ink thin" style="stroke:#fbf9f3" d="M8 51 q3 -2 6 0 t6 0 M36 53 q3 -2 6 0 t6 0"/>',
+        'ucsd':                                         // Geisel Library: concrete floors and glass, wider at the top, on splayed legs
+          '<path class="solid" style="fill:#6f9a4a" d="M2 52 C0 46 3 40 7 41 C8 36 14 37 14 42 C17 43 17 50 14 52 Z M62 52 C64 46 61 40 57 41 C56 36 50 37 50 42 C47 43 47 50 50 52 Z"/>' +
+          '<path class="ink thin" d="M8 52 V45 M56 52 V45"/>' +
+          '<path class="ink" d="M27 52 L17 36 M37 52 L47 36 M30 52 V42 M34 52 V42"/>' +
+          '<path class="solid" style="fill:#e7e1d4" d="M22 38 H42 V42 H22 Z M16 32 H48 V36 H16 Z M11 26 H53 V30 H11 Z M8 20 H56 V24 H8 Z M10 14 H54 V18 H10 Z"/>' +
+          '<path class="solid" style="fill:#6585a3" d="M22 40.3 H42 V42 H22 Z M16 34.3 H48 V36 H16 Z M11 28.3 H53 V30 H11 Z M8 22.3 H56 V24 H8 Z M10 16.3 H54 V18 H10 Z"/>' +
+          '<path class="ink" d="M22 38 H42 V42 H22 Z M16 32 H48 V36 H16 Z M11 26 H53 V30 H11 Z M8 20 H56 V24 H8 Z M10 14 H54 V18 H10 Z"/>' +
+          '<path class="ink thin" d="M25 36 V38 M39 36 V38 M19 30 V32 M45 30 V32 M14 24 V26 M50 24 V26 M13 18 V20 M51 18 V20 M20 11 H44 V14"/>' +
+          '<path class="ink thin" style="stroke:#cfe3f1" d="M14 22.8 H20 M28 28.8 H34 M44 16.8 H50"/>' +
+          '<path class="ink" d="M2 52 H62"/>',
+        'san-diego':                                    // a palm, and the sun going down
+          '<path class="solid" style="fill:#f4a24a" d="M37 56 A11 11 0 0 1 59 56 Z"/><path class="ink thin" d="M37 56 A11 11 0 0 1 59 56"/>' +
+          '<path class="solid" style="fill:#ead6aa" d="M3 56 H61 V60 H3 Z"/>' +
+          '<path class="ink" style="stroke:#8a5a35;stroke-width:3.2" d="M30 57 C31 47 27 36 30 23"/>' +
+          '<path class="ink thin" d="M28.6 50 h3 M27.9 43 h3 M27.8 36 h3 M28.3 29 h3"/>' +
+          '<path class="ink" style="stroke:#4c8a3c;stroke-width:2.8" d="M30 23 C25 16 16 16 10 21 M30 23 C27 13 20 9 13 10 M30 23 C34 12 43 10 49 13 M30 23 C39 18 47 21 52 27 M30 23 C28 28 24 32 21 35 M30 23 C34 27 37 31 38 36"/>' +
+          '<circle class="solid" style="fill:#6b4226" cx="28.5" cy="25.5" r="1.9"/><circle class="solid" style="fill:#6b4226" cx="32" cy="25.5" r="1.9"/>' +
+          '<path class="ink" d="M3 56 H61"/>',
+        'new-york-city':                                // the Empire State Building, and the neighbours with their lights on
+          '<path class="solid" style="fill:#8f9caa" d="M9 57 V43 H17 V57 Z M47 57 V38 H55 V57 Z"/>' +
+          '<path class="solid" style="fill:#f4c95d" d="M11 46 h2 v2 h-2 Z M14 51 h2 v2 h-2 Z M49 42 h2 v2 h-2 Z M52 48 h2 v2 h-2 Z M49 52 h2 v2 h-2 Z"/>' +
+          '<path class="solid" style="fill:#cdd5dc" d="M22 57 V30 H24 V24 H27 V18 H29 V14 H35 V18 H37 V24 H40 V30 H42 V57 Z"/>' +
+          '<path class="ink" d="M22 57 V30 H24 V24 H27 V18 H29 V14 H35 V18 H37 V24 H40 V30 H42 V57"/><path class="ink" d="M32 14 V3"/>' +
+          '<path class="ink thin" d="M27 33 V55 M32 33 V55 M37 33 V55 M30.5 8 H33.5"/>' +
+          '<path class="ink thin" d="M9 57 V43 H17 V57 M47 57 V38 H55 V57"/>' +
+          '<path class="ink" d="M4 57 H60"/>',
+        'seattle':                                      // the Space Needle, with Rainier behind it
+          '<path class="solid" style="fill:#c9d6e3" d="M38 57 L50 41 L62 57 Z"/><path class="solid" style="fill:#ffffff" d="M46.5 45.5 L50 41 L53.2 45 L50 47.5 Z"/>' +
+          '<path class="ink thin" d="M38 57 L50 41 L62 57 M46.5 45.5 L50 47.5 L53.2 45"/>' +
+          '<path class="solid" style="fill:#f3f0e8" d="M17 24 Q32 18 47 24 L42 28.5 H22 Z"/>' +
+          '<path class="solid" style="fill:#e9a23b" d="M23 20.5 Q32 14 41 20.5 Z"/>' +
+          '<path class="ink" d="M17 24 Q32 18 47 24 L42 28.5 H22 Z"/>' +
+          '<path class="ink" d="M23 20.5 Q32 14 41 20.5 M32 16.5 V5"/>' +
+          '<path class="ink" d="M26 57 C30 46 31 38 30 28.5 M38 57 C34 46 33 38 34 28.5"/><path class="ink thin" d="M32 57 V28.5 M28.5 45 H35.5"/>' +
+          '<path class="ink" d="M4 57 H62"/>',
+        'franklin':                                     // a guitar, and a stray note
+          '<g transform="rotate(-32 32 34)">' +
+            '<path class="solid" style="fill:#d48a4c" d="M32 24 C26 24 23 28 24 33 C24.5 36 26 37 25.5 39 C21 41 20 46 21 50.5 C22.5 56 28 59 32 59 C36 59 41.5 56 43 50.5 C44 46 43 41 38.5 39 C38 37 39.5 36 40 33 C41 28 38 24 32 24 Z"/>' +
+            '<path class="solid" style="fill:#7b4f2f" d="M30 24 V7 H34 V24 Z M29.4 7 L30 2.5 H34 L34.6 7 Z"/><circle class="solid" style="fill:#3b2a20" cx="32" cy="42" r="3.6"/>' +
+            '<path class="ink" d="M32 24 C26 24 23 28 24 33 C24.5 36 26 37 25.5 39 C21 41 20 46 21 50.5 C22.5 56 28 59 32 59 C36 59 41.5 56 43 50.5 C44 46 43 41 38.5 39 C38 37 39.5 36 40 33 C41 28 38 24 32 24 Z"/>' +
+            '<circle class="ink" cx="32" cy="42" r="3.6"/><path class="ink" d="M30 24 V7 H34 V24 M29.4 7 L30 2.5 H34 L34.6 7"/>' +
+            '<path class="ink thin" d="M28 51.5 H36"/><path class="ink thin" style="stroke:#f3efe4" d="M31.2 7 V51.5 M32.8 7 V51.5"/>' +
+          '</g>' +
+          '<circle class="solid" style="fill:#2a2a2a" cx="51" cy="16" r="2.4"/><circle class="solid" style="fill:#2a2a2a" cx="58" cy="13" r="2.2"/>' +
+          '<path class="ink" d="M53.2 16 V5 L60.1 3.5 V13"/>',
+        'discovery-park':                               // West Point lighthouse
+          '<path class="solid" style="fill:#ead6aa" d="M10 50 H54 V53 H10 Z"/>' +
+          '<path class="solid" style="fill:#6db6df" d="M2 56 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V61 H2 Z"/>' +
+          '<path class="ink thin" style="stroke:#f2c94c;stroke-width:1.6" d="M38 19 L54 14 M38 21.5 L54 27 M26 19 L10 14 M26 21.5 L10 27"/>' +
+          '<path class="solid" style="fill:#f7f5ef" d="M26 50 L28 24 H36 L38 50 Z"/>' +
+          '<path class="solid" style="fill:#2f3a44" d="M28 24 V17 H36 V24 Z"/><path class="solid" style="fill:#f6d365" d="M29.6 18.6 H34.4 V22.4 H29.6 Z"/>' +
+          '<path class="solid" style="fill:#c8553d" d="M27 17 L32 11.5 L37 17 Z"/>' +
+          '<path class="ink" d="M26 50 L28 24 H36 L38 50 M25 24 H39 M28 24 V17 H36 V24 M27 17 L32 11.5 L37 17 Z M32 11.5 V8.5"/>' +
+          '<path class="ink thin" d="M30.5 50 V44 H33.5 V50"/>' +
+          '<path class="ink" d="M10 50 H54"/><path class="ink thin" d="M2 56 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0"/>',
+        'anza-borrego':                                 // a cactus under a lot of stars
+          '<path class="solid" style="fill:#f3e7b5" d="M13 9 A6 6 0 1 0 19 17 A4.6 4.6 0 1 1 13 9 Z"/>' +
+          '<path class="solid" style="fill:#e2bf86" d="M3 57 Q20 53 34 56 T61 55 V61 H3 Z"/>' +
+          '<path class="solid" style="fill:#6f9a4a" d="M28 57 V20 C28 14 36 14 36 20 V57 Z M28 41 H23 C20 41 19 39 19 36 V29 C19 26 23 26 23 29 V35 H28 Z M36 35 H41 C44 35 45 33 45 30 V23 C45 20 41 20 41 23 V31 H36 Z"/>' +
+          '<path class="ink" d="M28 57 V20 C28 14 36 14 36 20 V57"/>' +
+          '<path class="ink" d="M28 41 H23 C20 41 19 39 19 36 V29 C19 26 23 26 23 29 V35 H28 M36 35 H41 C44 35 45 33 45 30 V23 C45 20 41 20 41 23 V31 H36"/>' +
+          '<path class="ink thin" style="stroke:#3f6b2c" d="M32 21 V54"/><path class="ink" d="M3 57 Q20 53 34 56 T61 55"/>' +
+          '<path class="ink thin" style="stroke:#e9b53d;stroke-width:1.6" d="M51 6 V13 M47.5 9.5 H54.5 M56 24 V28 M54 26 H58 M41 3 V6 M39.5 4.5 H42.5"/>' +
+          '<circle class="solid" style="fill:#e9b53d" cx="24" cy="6" r="0.9"/><circle class="solid" style="fill:#e9b53d" cx="7" cy="27" r="0.9"/><circle class="solid" style="fill:#e9b53d" cx="58" cy="17" r="0.9"/><circle class="solid" style="fill:#e9b53d" cx="48" cy="20" r="0.7"/>',
+        'torrey-pines':                                 // a windswept Torrey pine on the bluff, over the sea
+          '<path class="solid" style="fill:#6db6df" d="M34 54 q4 -3 8 0 t8 0 t8 0 t8 0 V62 H34 Z"/>' +
+          '<path class="solid" style="fill:#d9a46b" d="M3 60 V44 Q13 40 24 42 L34 46 L38 60 Z"/><path class="ink" d="M3 44 Q13 40 24 42 L34 46 L38 60"/>' +
+          '<path class="ink thin" style="stroke:#b07c46" d="M8 49 H16 M20 53 H30 M10 56 H18"/>' +
+          '<path class="ink" style="stroke:#6e4a2c;stroke-width:2.6" d="M18 42 C19 34 16 28 22 22 C26 18 30 18 34 16 M20 31 C24 29 28 31 32 29"/>' +
+          '<path class="solid" style="fill:#5d8a3c" d="M26 18 C24 12 32 10 34 13 C36 8 46 9 46 14 C52 13 54 20 48 21 C44 24 36 22 34 20 C30 23 24 22 26 18 Z M28 31 C27 27 33 25 35 28 C38 27 41 31 37 32.5 C34 34 29 34 28 31 Z"/>' +
+          '<path class="ink" d="M26 18 C24 12 32 10 34 13 C36 8 46 9 46 14 C52 13 54 20 48 21 C44 24 36 22 34 20 C30 23 24 22 26 18 Z"/>' +
+          '<path class="ink thin" d="M28 31 C27 27 33 25 35 28 C38 27 41 31 37 32.5 C34 34 29 34 28 31 Z"/>' +
+          '<path class="ink thin" d="M34 54 q4 -3 8 0 t8 0 t8 0 t8 0"/>',
+        'los-penasquitos':                              // the falls, over the boulders
+          '<path class="solid" style="fill:#6db6df" d="M10 55 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V61 H10 Z M26 22 H38 V50 H26 Z"/>' +
+          '<path class="solid" style="fill:#a9a498" d="M3 59 V28 C8 20 18 18 24 22 L26 40 L22 59 Z M61 59 V32 C56 24 46 22 40 26 L38 42 L42 59 Z"/>' +
+          '<path class="ink" d="M3 28 C8 20 18 18 24 22 L26 40 L22 52 M61 32 C56 24 46 22 40 26 L38 42 L42 52"/>' +
+          '<path class="ink thin" style="stroke:#8d887c" d="M8 34 C12 32 15 34 16 38 M50 36 C53 35 55 37 55 40"/>' +
+          '<path class="ink thin" style="stroke:#ffffff;stroke-width:1.6" d="M28.5 22.5 C27.5 30 29.5 38 28.5 48 M32 22 C31 30 33 38 32 48 M35.5 23.5 C34.5 31 36.5 39 35.5 48"/>' +
+          '<path class="ink thin" d="M24 22 Q32 18.5 40 26"/>' +
+          '<path class="ink" d="M10 55 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0"/><path class="ink thin" d="M24 51 q2 -3 4 0 M36 51 q2 -3 4 0"/>'
+      };
+      // a couple of doodles are secretly buttons
+      const EGGS = {
+        'bombay': 'aria-label="Start the monsoon" title="honk?" data-monsoon',
+        'scripps-oceanography': 'aria-label="Make the waves glow" title="after dark?" data-glow',
+        'ucsd': 'aria-label="Send a snake down the Snake Path" title="shortcut?" data-snake',
+        'san-diego': 'aria-label="Roll a California burrito across the page" title="hungry?" data-burrito',
+        'new-york-city': 'aria-label="Send Pizza Rat across the page" title="dollar slice?" data-rat',
+        'seattle': 'aria-label="Toss a fish across the page, Pike Place style" title="catch?" data-fish',
+        'franklin': 'aria-label="Let the fireflies out" title="after sundown?" data-fireflies',
+        'discovery-park': 'aria-label="Watch an orca breach" title="whale watching?" data-orca',
+        'anza-borrego': 'aria-label="Make the desert bloom" title="spring?" data-bloom',
+        'torrey-pines': 'aria-label="Send a paraglider off the bluffs" title="updraft?" data-glider',
+        'los-penasquitos': 'aria-label="Turn on the waterfall" title="falls?" data-falls'
+      };
+      function doodle(place, k) {
+        const key = slug(place.name);
+        if (!DOODLE[key]) return '';
+        const svg = `<svg viewBox="0 0 64 64" aria-hidden="true">${DOODLE[key].replace(/<(path|circle) class="ink/g, '<$1 pathLength="1" class="ink')}</svg>`;
+        const tilt = `--dt:${[2, -1.5, 2.5, -2, 1.5, -2.5][k % 6]}deg`;
+        return EGGS[key]
+          ? `<button class="doodle doodle-btn" type="button" style="${tilt}" ${EGGS[key]}>${svg}</button>`
+          : `<div class="doodle" style="${tilt}">${svg}</div>`;
+      }
+
+      // ---------- the journal ----------
+      // photos: the first is the big print, the other four go underneath. Files live in photos/web/ as NAME-sm.webp and NAME-lg.webp.
+      // layout: 'classic' (print + polaroids), 'film' (print + negatives), 'wide' (huge print + pinned board),
+      //         'page' (classic, on a notebook page with room for 4-5 lines) or 'postcard' (photo front + written back).
+      //         flip: true mirrors it.
+      // short: optional shorter name for the pile of prints at the top (used when the full name is too long for a polaroid).
+      // tz: the place's time zone, for the live 'it's 3:42 pm there' line under the coordinates.
+      // note: optional, your own words for that place, in handwriting on lined paper. Leave it '' and nothing shows.
+      const SECTIONS = [
+        { id: 'home', name: 'Home', align: 'header-left', tagline: "I don't use the word home lightly.",
+          places: [
+            { name: 'Bombay', tz: 'Asia/Kolkata', layout: 'page', note: '', coords: '19.08° N · 72.88° E',
+              blurb: 'The city that shaped me: chaotic, coastal, and impossible to forget.',
+              photos: ['bombay-2', 'bombay-4', 'bombay-1', 'bombay-3', 'bombay-5'],
+              song: { id: '3curUGAfGYvGcBbE1k5Fyy', title: 'Come With Me', artist: 'Surfaces & salem ilese' } },
+            { name: 'Scripps Oceanography', tz: 'America/Los_Angeles', short: 'Scripps', layout: 'page', flip: true, note: '', coords: '32.87° N · 117.25° W',
+              blurb: 'Where I do my best thinking. This is my home away from home.',
+              photos: ['sio-2', 'sio-5', 'sio-4', 'sio-3', 'sio-1'],
+              song: { id: '6luBKkFUt5wTwz7hpLhp12', title: 'drive ME crazy!', artist: 'Lil Yachty & Diana Gordon' } },
+            { name: 'UCSD', tz: 'America/Los_Angeles', layout: 'page', note: '', coords: '32.88° N · 117.24° W',
+              blurb: 'Growing on me, one late night walk at a time.',
+              photos: ['ucsd-3', 'ucsd-2', 'ucsd-4', 'ucsd-5', 'ucsd-1'],
+              song: { id: '7BRD7x5pt8Lqa1eGYC4dzj', title: 'CHIHIRO', artist: 'Billie Eilish' } },
+            { name: 'San Diego', tz: 'America/Los_Angeles', layout: 'page', flip: true, note: '', coords: '32.72° N · 117.16° W',
+              blurb: "A city I'm slowly learning to call home.",
+              photos: ['sd-1', 'sd-4', 'sd-2', 'sd-3', 'sd-5'],
+              song: { id: '5GIsnSmSyFM8dI3e4dP1G5', title: 'stuck on us', artist: 'Claire Rosinkranz & Aidan Bissett' } }
+          ] },
+        { id: 'away', name: 'Away', align: 'header-center', tagline: "Places I've been fortunate to visit.",
+          places: [
+            { name: 'New York City', tz: 'America/New_York', layout: 'page', note: '', coords: '40.71° N · 74.01° W',
+              blurb: 'Loud, fast, and somehow familiar.',
+              photos: ['nyc-5', 'nyc-2', 'nyc-1', 'nyc-4', 'nyc-3'],
+              song: { id: '0ug5NqcwcFR2xrfTkc7k8e', title: 'Style', artist: 'Taylor Swift' } },
+            { name: 'Seattle', tz: 'America/Los_Angeles', layout: 'page', flip: true, note: '', coords: '47.61° N · 122.33° W',
+              blurb: "If I was a city, I'd probably be Seattle.",
+              photos: ['seattle-4', 'seattle-5', 'seattle-2', 'seattle-1', 'seattle-3'],
+              song: { id: '5Hg1m5uhSPL75ejQgPOmyc', title: 'Heaven Knows', artist: '54 Ultra' } },
+            { name: 'Franklin', tz: 'America/Chicago', layout: 'page', note: '', coords: '35.93° N · 86.87° W',
+              blurb: 'Music all around. Small town energy.',
+              photos: ['franklin-1', 'franklin-2', 'franklin-3', 'franklin-4', 'franklin-5'],
+              song: { id: '0ibJ83Ei65gTmiV0aHZg47', title: 'Lasso The Moon', artist: 'Ashe' } }
+          ] },
+        { id: 'wild', name: 'The Wild', align: 'header-right', tagline: 'Places where my phone was just a camera.',
+          places: [
+            { name: 'Discovery Park', tz: 'America/Los_Angeles', layout: 'page', flip: true, note: '', coords: '47.66° N · 122.42° W',
+              blurb: "Found this by accident. Couldn't believe it was real.",
+              photos: ['discovery-5', 'discovery-2', 'discovery-3', 'discovery-4', 'discovery-1'],
+              song: { id: '3oTuTpF1F3A7rEC6RKsMRz', title: 'Raindance', artist: 'Dave & Tems' } },
+            { name: 'Anza Borrego', tz: 'America/Los_Angeles', layout: 'page', note: '', coords: '33.26° N · 116.40° W',
+              blurb: 'Bring a blanket. Bring food. Trust me.',
+              photos: ['anza-2', 'anza-1', 'anza-3', 'anza-4', 'anza-5'],
+              song: { id: '75XoxL802pG8pNCf7SquaV', title: 'DAYLIGHT DOOM', artist: 'MOTO BANDIT' } },
+            { name: 'Torrey Pines', tz: 'America/Los_Angeles', layout: 'page', flip: true, note: '', coords: '32.92° N · 117.25° W',
+              blurb: 'Effortlessly relaxing, whenever I need it.',
+              photos: ['torrey-1', 'torrey-2', 'torrey-3', 'torrey-4', 'torrey-5'],
+              song: { id: '19kHhX6f6EfLU7rcO3RqjO', title: 'Back On 74', artist: 'Jungle' } },
+            { name: 'Los Peñasquitos', tz: 'America/Los_Angeles', layout: 'page', note: '', coords: '32.94° N · 117.13° W',
+              blurb: 'One of the waterfalls of the world.',
+              photos: ['penasquitos-1', 'penasquitos-2', 'penasquitos-3', 'penasquitos-4', 'penasquitos-5'],
+              song: { id: '5vPUv0xziXbV4lnWeVNXNq', title: 'Roommates', artist: 'Malcolm Todd' } }
+          ] }
+      ];
+
+      const sm = f => `photos/web/${f}-sm.webp`;
+      const lg = f => `photos/web/${f}-lg.webp`;
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const pad = n => String(n).padStart(2, '0');
+
+      // small, fixed "random" tilts so the page looks hand-placed but never jumps between visits
+      const TILT = [-1.6, 1.3, -0.9, 1.8, -1.2, 0.8];
+      const STRIP = [[-3.5, 10], [2.5, -4], [-1.8, 14], [3.2, 0]];
+
+
+      const player = s => `<div class="deck"><iframe class="player" src="https://open.spotify.com/embed/track/${s.id}?utm_source=generator"
+              title="${esc(s.title)} by ${esc(s.artist)} on Spotify" loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
+
+      const postmark = (section, no) => `
+        <svg class="postmark" viewBox="0 0 110 70" aria-hidden="true">
+          <circle class="ink thin" cx="34" cy="35" r="27"/><circle class="ink thin" cx="34" cy="35" r="21"/>
+          <text x="34" y="33" text-anchor="middle">${esc(section.name.toUpperCase())}</text>
+          <text x="34" y="44" text-anchor="middle">No. ${no}</text>
+          <path class="ink thin" d="M66 24 q6 -5 12 0 t12 0 t12 0 M66 35 q6 -5 12 0 t12 0 t12 0 M66 46 q6 -5 12 0 t12 0 t12 0"/>
+        </svg>`;
+
+      let placeNo = 0;
+      const PLACES = [];   // flat list, for the lightbox
+
+      const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+      function spread(section, place, k) {
+        placeNo += 1;
+        const pi = PLACES.length;
+        PLACES.push(place);
+        const [hero, ...rest] = place.photos;
+        const n = place.photos.length;
+        const layout = place.layout || 'classic';
+        const flip = !!place.flip;
+        const eager = false;   // the pile of prints is what shows first now, so every spread loads lazily
+        const heroSizes = layout === 'wide' ? '(max-width: 760px) 92vw, 1180px' : '(max-width: 760px) 92vw, 720px';
+        const heroImg = `<img src="${sm(hero)}" srcset="${sm(hero)} 1000w, ${lg(hero)} 2000w"
+             sizes="${heroSizes}" width="1000" height="800"
+             alt="${esc(place.name)}, photo 1 of ${n}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+        const small = (f, j, sizes) => `<img src="${sm(f)}" srcset="${sm(f)} 1000w, ${lg(f)} 2000w" sizes="${sizes}"
+              width="1000" height="800" alt="${esc(place.name)}, photo ${j + 2} of ${n}" loading="lazy" decoding="async">`;
+
+        let restHTML;
+        if (layout === 'film') {
+          restHTML = `<div class="film rest"><div class="film-frames">` + rest.map((f, j) =>
+            `<a class="frame" href="${lg(f)}" data-p="${pi}" data-i="${j + 1}" data-n="${placeNo * 4 + j}A">${small(f, j, '(max-width: 760px) 46vw, 280px')}</a>`
+          ).join('') + `</div></div>`;
+        } else {
+          const cls = layout === 'wide' ? 'board' : 'strip';
+          const sizes = layout === 'wide' ? '(max-width: 760px) 46vw, 330px' : '(max-width: 760px) 46vw, 290px';
+          restHTML = `<div class="${cls} rest">` + rest.map((f, j) => {
+            const [t, y] = STRIP[(j + k) % STRIP.length];
+            return `<a class="polaroid" href="${lg(f)}" data-p="${pi}" data-i="${j + 1}" style="--t:${t}deg;--y:${layout === 'wide' ? Math.round(y / 2) : y}px">${small(f, j, sizes)}</a>`;
+          }).join('') + `</div>`;
+        }
+
+        return `
+          <article class="spread layout-${layout}${flip ? ' flip' : ''}" id="${slug(place.name)}" aria-labelledby="place-${placeNo}">
+            <a class="print hero" href="${lg(hero)}" data-p="${pi}" data-i="0" style="--t:${TILT[(placeNo * 2) % TILT.length] * (layout === 'wide' ? 0.4 : 1)}deg">${heroImg}</a>
+            ${card(section, place, layout)}
+            ${restHTML}
+          </article>`;
+      }
+
+      // the card beside the big print: a journal card, a notebook page, or the back of a postcard
+      function card(section, place, layout) {
+        const tilt = `--t:${TILT[(placeNo * 2 + 1) % TILT.length] * 0.6}deg`;
+        const no = pad(placeNo);
+        const title = `<h3 class="place" id="place-${placeNo}">${esc(place.name)}</h3>`;
+        // coords are kept in the data above but no longer shown on the cards
+        const ll = /([\d.]+)° ([NS]) · ([\d.]+)° ([EW])/.exec(place.coords || '');
+        const geo = ll ? ` data-lat="${ll[2] === 'S' ? '-' : ''}${ll[1]}" data-lon="${ll[4] === 'W' ? '-' : ''}${ll[3]}"` : '';
+        const local = place.tz ? `<p class="local" data-tz="${esc(place.tz)}"${geo}></p>` : '';
+        const note = place.note ? `<p class="note">${esc(place.note)}</p>` : '';   // empty: nothing shows
+        if (layout === 'postcard') {
+          return `
+            <div class="entry postcard-back" style="${tilt}">
+              <p class="pc-title" aria-hidden="true">POST CARD</p>
+              <div class="pc-msg"><p class="blurb">${esc(place.blurb)}</p>${note}</div>
+              <div class="pc-addr">
+                <div class="pc-top">${postmark(section, no)}<div class="pc-stamp" aria-hidden="true">${glyph(section.id)}</div></div>
+                <div class="pc-line entry-no">stop <b>${placeNo}</b></div>
+                <div class="pc-line">${title}</div>
+              </div>
+              ${player(place.song)}
+            </div>`;
+        }
+        return `
+            <div class="entry${layout === 'page' ? ' page' : ''}" style="${tilt}">
+              ${layout === 'page' ? '<span class="holes" aria-hidden="true"></span>' : ''}
+              ${doodle(place, placeNo)}
+              <div class="entry-no">stop <b>${placeNo}</b></div>
+              ${title}
+              ${local}
+              <p class="blurb">${esc(place.blurb)}</p>
+              ${note}
+              ${player(place.song)}
+            </div>`;
+      }
+
+      const journal = document.getElementById('journal');
+      journal.innerHTML = SECTIONS.map(sec => `
+        <section class="journal-section" id="${sec.id}" style="--ink:var(--${sec.id})">
+          <div class="photo-section-header ${sec.align}"><h3>${glyph(sec.id, 'section-glyph')}${esc(sec.name)}</h3></div>
+          <p class="section-tagline">${esc(sec.tagline)}</p>
+          ${sec.places.map((p, k) => spread(sec, p, k)).join('<div class="trail" aria-hidden="true"></div>')}
+        </section>`).join('');
+
+
+      // ---------- the pile: every place's first photo, scattered like prints on a desk ----------
+      // [left %, top %, tilt] for each print, in the order they land; later ones sit on top
+      const SPOTS = [[1, 3, -7], [24, 0, 4], [48, 5, -3], [71, 1, 7], [8, 33, 5], [31, 29, -6], [55, 35, 3],
+                     [76, 31, -4], [13, 63, -3], [38, 60, 6], [62, 64, -5]];
+      const ORDER = [0, 4, 7, 1, 8, 5, 2, 9, 6, 3, 10];   // mixes the sections up, like a real pile
+      const flat = SECTIONS.flatMap(sec => sec.places.map(p => ({ sec, p })));
+      document.getElementById('pile').innerHTML = ORDER.map((idx, i) => {
+        const { sec, p } = flat[idx];
+        const [l, t, r] = SPOTS[i];
+        return `<a class="pile-print" href="#${slug(p.name)}" style="--l:${l}%;--tp:${t}%;--r:${r}deg;--z:${i + 1};--d:${120 + i * 70}ms;--ink:var(--${sec.id})">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="photos/web/${p.photos[0]}-md.webp" width="560" height="448" alt="" ${i < 6 ? 'fetchpriority="high"' : ''} decoding="async">
+            <span class="pile-name">${esc(p.short || p.name)}</span>
+          </a>`;
+      }).join('');
+
+      // ---------- prints settle in as they scroll into view ----------
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.body.classList.add('motion');
+        const io = new IntersectionObserver(entries => entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('.spread').forEach(el => io.observe(el));
+      }
+
+      // ---------- the time and weather there, right now ----------
+      // e.g. "[sun] 12:02 pm"; hovering the icon shows "86°F, sunny". The time updates every half minute; the weather (from Open-Meteo,
+      // free, no key) every 15 minutes. If the weather can't be fetched, the line just shows the time.
+      const SKY = {   // little ink icons, viewBox 24 x 24
+        sun:   '<circle class="ink" cx="12" cy="12" r="4.5"/><path class="ink" d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+        moon:  '<path class="ink" d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z"/>',
+        cloud: '<path class="ink" d="M7 18.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 18.5z"/>',
+        part:  '<path class="ink" d="M9 4v1.6M3.6 9.4H5.2M5.3 5.7l1.1 1.1M13.6 6.2a4 4 0 0 0-7.3 3.3"/><path class="ink" d="M8.5 20h9a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6 1.1A3.1 3.1 0 0 0 8.5 20z"/>',
+        partn: '<path class="ink" d="M10.5 3.2a5.5 5.5 0 1 0 3.6 8.6A4.6 4.6 0 0 1 10.5 3.2z"/><path class="ink" d="M8.5 21h9a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6 1.1A3.1 3.1 0 0 0 8.5 21z"/>',
+        fog:   '<path class="ink" d="M3 9h18M5 13h14M3 17h18"/>',
+        rain:  '<path class="ink" d="M7 14.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 14.5z"/><path class="ink" d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
+        storm: '<path class="ink" d="M7 14.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 14.5z"/><path class="ink" d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+        snow:  '<path class="ink" d="M7 14.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 14.5z"/><path class="ink" d="M8.5 18.5h.01M12 20.5h.01M15.5 18.5h.01"/>'
+      };
+      // WMO weather codes -> [icon, words by day, words by night]
+      function sky(code, day) {
+        if (code === 0) return day ? ['sun', 'sunny'] : ['moon', 'clear skies'];
+        if (code === 1) return day ? ['sun', 'mostly clear'] : ['moon', 'mostly clear'];
+        if (code === 2) return [day ? 'part' : 'partn', 'partly cloudy'];
+        if (code === 3) return ['cloud', 'overcast'];
+        if (code === 45 || code === 48) return ['fog', 'foggy'];
+        if (code >= 51 && code <= 57) return ['rain', 'drizzling'];
+        if (code === 65 || code === 82) return ['rain', 'pouring'];
+        if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ['rain', 'raining'];
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ['snow', 'snowing'];
+        if (code >= 95) return ['storm', 'thunderstorms'];
+        return null;
+      }
+      const fahrenheit = /^en-US$|^en-LR$|^my/.test(navigator.language || 'en-US');
+      const weather = new Map();   // "lat,lon" -> { t, code, day }
+      const timeFmt = {};
+      function tick() {
+        const now = new Date();
+        document.querySelectorAll('.local[data-tz]').forEach(el => {
+          const tz = el.dataset.tz;
+          try {
+            timeFmt[tz] = timeFmt[tz] || new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
+            const t = timeFmt[tz].format(now).replace(/\s?([AP])M/, (_, x) => ' ' + x.toLowerCase() + 'm');
+            const w = weather.get(el.dataset.lat + ',' + el.dataset.lon);
+            const s = w && sky(w.code, w.day);
+            el.innerHTML = s
+              ? `<span class="sky" title="${Math.round(w.t)}&deg;${fahrenheit ? 'F' : 'C'}, ${s[1]}" role="img" aria-label="${Math.round(w.t)} degrees, ${s[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${SKY[s[0]]}</svg></span><b>${t}</b>`
+              : `it&rsquo;s <b>${t}</b> there`;
+          } catch (e) { el.textContent = ''; }
+        });
+      }
+      async function fetchWeather() {
+        const spots = [...new Set([...document.querySelectorAll('.local[data-lat]')].map(el => el.dataset.lat + ',' + el.dataset.lon))];
+        if (!spots.length || !window.fetch) return;
+        const url = 'https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code,is_day' +
+          `&temperature_unit=${fahrenheit ? 'fahrenheit' : 'celsius'}` +
+          `&latitude=${spots.map(s => s.split(',')[0]).join(',')}&longitude=${spots.map(s => s.split(',')[1]).join(',')}`;
+        try {
+          const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 8000);
+          const res = await fetch(url, { signal: ctl.signal }); clearTimeout(timer);
+          if (!res.ok) return;
+          let data = await res.json(); if (!Array.isArray(data)) data = [data];
+          data.forEach((d, i) => d && d.current && weather.set(spots[i], { t: d.current.temperature_2m, code: d.current.weather_code, day: d.current.is_day === 1 }));
+          tick();
+        } catch (e) { /* no weather today; the time still shows */ }
+      }
+      tick();
+      fetchWeather();
+      setInterval(tick, 30000);
+      setInterval(fetchWeather, 15 * 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+      // ---------- monsoon (click the taxi, or type "monsoon") ----------
+      let rainUntil = 0, rainFrame = 0, noteTimer = 0, monsoonTimer = 0;
+      function showNote(html, ms) {
+        let note = document.querySelector('.monsoon-note');
+        if (!note) {
+          note = document.createElement('div');
+          note.className = 'monsoon-note';
+          note.setAttribute('role', 'status');
+          document.body.appendChild(note);
+        }
+        note.innerHTML = html;
+        requestAnimationFrame(() => note.classList.add('on'));
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => note.classList.remove('on'), ms);
+      }
+      const MONSOON_NOTE = 'Horn OK Please&hellip; iykyk';   // what the taxi says when honked
+      function honk() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          const ac = honk.ac || (honk.ac = new AC());
+          [0, 0.22].forEach(at => {
+            const g = ac.createGain(); g.connect(ac.destination);
+            g.gain.setValueAtTime(0.0001, ac.currentTime + at);
+            g.gain.exponentialRampToValueAtTime(0.05, ac.currentTime + at + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + at + 0.16);
+            [392, 494].forEach(f => { const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(g); o.start(ac.currentTime + at); o.stop(ac.currentTime + at + 0.17); });
+          });
+        } catch (e) { /* no sound, no problem */ }
+      }
+      function monsoon(withHonk) {
+        if (withHonk) honk();
+        const len = 7500;
+        rainUntil = performance.now() + len;
+        document.body.classList.add('monsoon');
+
+        showNote(MONSOON_NOTE, len);
+        clearTimeout(monsoonTimer);
+        monsoonTimer = setTimeout(() => document.body.classList.remove('monsoon'), len);
+
+        if (reduce) return;   // no rain for people who asked for less motion: just the grey sky and the note
+        let cv = document.getElementById('rain');
+        if (!cv) {
+          cv = document.createElement('canvas');
+          cv.id = 'rain';
+          cv.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(cv);
+        }
+        if (!rainFrame) startRain(cv);
+        requestAnimationFrame(() => cv.classList.add('on'));
+      }
+      function startRain(cv) {
+        const ctx = cv.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let W = 0, H = 0, drops = [], splashes = [];
+        const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+        size(); window.addEventListener('resize', size);
+        const n = Math.round(Math.min(420, W * H / 3200));
+        const drop = (y) => ({ x: Math.random() * (W + 200) - 100, y: y ?? -Math.random() * H, l: 12 + Math.random() * 18, v: 13 + Math.random() * 9, a: 0.25 + Math.random() * 0.35 });
+        for (let i = 0; i < n; i++) drops.push(drop(Math.random() * H));
+        const wind = 0.28;
+        let last = performance.now();
+        const step = (now) => {
+          const dt = Math.min(2, (now - last) / 16.7); last = now;
+          ctx.clearRect(0, 0, W, H);
+          ctx.lineCap = 'round';
+          const stopping = now > rainUntil - 1400;
+          for (const d of drops) {
+            d.y += d.v * dt; d.x -= d.v * wind * dt;
+            if (d.y > H) {
+              if (Math.random() < 0.3) splashes.push({ x: d.x, r: 1, a: 0.5 });
+              if (stopping) { d.dead = true; continue; }
+              Object.assign(d, drop());
+            }
+            ctx.strokeStyle = `rgba(62, 82, 104, ${d.a})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.l * wind, d.y - d.l); ctx.stroke();
+          }
+          drops = drops.filter(d => !d.dead);
+          for (const s of splashes) {
+            s.r += 0.9 * dt; s.a -= 0.04 * dt;
+            ctx.strokeStyle = `rgba(62, 82, 104, ${Math.max(0, s.a)})`;
+            ctx.beginPath(); ctx.ellipse(s.x, H - 6, s.r * 2.2, s.r * 0.6, 0, Math.PI, 2 * Math.PI); ctx.stroke();
+          }
+          splashes = splashes.filter(s => s.a > 0);
+          if (now > rainUntil) cv.classList.remove('on');
+          if (now > rainUntil + 900 && !drops.length) { ctx.clearRect(0, 0, W, H); rainFrame = 0; window.removeEventListener('resize', size); return; }
+          if (now < rainUntil - 1400 && drops.length < n) for (let i = drops.length; i < n; i++) drops.push(drop());
+          rainFrame = requestAnimationFrame(step);
+        };
+        rainFrame = requestAnimationFrame(step);
+      }
+      // ---------- bioluminescence (click the pier, or type "glow") ----------
+      // Night falls, and waves roll in from the horizon and light up electric blue as they break. Then it's day again.
+      const GLOW_NOTE = 'bioluminescence :0';   // what the pier says when clicked
+      const HZ = 0.62;                              // the horizon, as a share of the screen height
+      let glowUntil = 0, glowFrame = 0, glowTimer = 0, drawGlow = null;
+      const flashes = [];
+      function glow() {
+        const len = 4500;
+        glowUntil = performance.now() + len;
+        document.body.classList.add('glowing');
+        const layer = (id, tag) => {
+          let el = document.getElementById(id);
+          if (!el) { el = document.createElement(tag); el.id = id; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+          return el;
+        };
+        const night = layer('night', 'div'), cv = layer('glow', 'canvas');
+        requestAnimationFrame(() => { night.classList.add('on'); cv.classList.add('on'); });
+        showNote(GLOW_NOTE, len);
+        clearTimeout(glowTimer);
+        glowTimer = setTimeout(endGlow, len);
+        if (!glowFrame) startGlow(cv);
+      }
+      function endGlow() {
+        if (!document.body.classList.contains('glowing')) return;
+        clearTimeout(glowTimer);
+        glowUntil = Math.min(glowUntil, performance.now());
+        document.body.classList.remove('glowing');
+        ['night', 'glow'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('on'); });
+        const note = document.querySelector('.monsoon-note'); if (note) note.classList.remove('on');
+        if (reduce) setTimeout(() => { if (drawGlow && !glowFrame) drawGlow(0, true); }, 1300);
+      }
+      // one soft dot of light, drawn once and stamped everywhere
+      const SPRITE = (() => {
+        const c = document.createElement('canvas'); c.width = c.height = 64;
+        const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, 'rgba(225, 255, 255, 1)'); r.addColorStop(0.16, 'rgba(110, 240, 255, 0.9)');
+        r.addColorStop(0.45, 'rgba(20, 180, 255, 0.28)'); r.addColorStop(1, 'rgba(0, 120, 255, 0)');
+        g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+        return c;
+      })();
+      const stamp = (ctx, x, y, size, a) => { ctx.globalAlpha = Math.max(0, Math.min(1, a)); ctx.drawImage(SPRITE, x - size / 2, y - size / 2, size, size); };
+      function startGlow(cv) {
+        const ctx = cv.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let W = 0, H = 0;
+        const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+        size(); window.addEventListener('resize', size);
+        const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random() * HZ * 0.96, r: 0.4 + Math.random() * 1.1, p: Math.random() * 6 }));
+        const swell = (born) => ({ born, x0: 0.12 + Math.random() * 0.76, ph: Math.random() * 6, dur: 6.2 + Math.random() * 1.8,
+                                   brk: 0.38 + Math.random() * 0.14, jag: Array.from({ length: 64 }, () => Math.random() - 0.5) });
+        let last = performance.now();
+        const t0 = last / 1000;
+        let swells = [0.46, 0.26].map(p => { const s = swell(0); s.born = t0 - p * s.dur; return s; }), nextSwell = t0 + 1.2;
+        const N = 28;   // brightness samples across the screen, per wave
+
+        drawGlow = (now, clearOnly) => {
+          ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+          ctx.clearRect(0, 0, W, H);
+          if (clearOnly) return;
+          const t = now / 1000, dt = Math.min(2, (now - last) / 16.7); last = now;
+          const hz = H * HZ, live = now < glowUntil;
+
+          // the sea and the sky
+          const sea = ctx.createLinearGradient(0, hz - 50, 0, H);
+          sea.addColorStop(0, 'rgba(4, 22, 38, 0)'); sea.addColorStop(50 / (H - hz + 50), 'rgba(4, 22, 38, 0.6)'); sea.addColorStop(1, 'rgba(3, 30, 48, 0.85)');
+          ctx.fillStyle = sea; ctx.fillRect(0, hz - 50, W, H - hz + 50);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = 'rgba(120, 190, 230, 0.12)'; ctx.fillRect(0, hz, W, 1);
+          for (const s of stars) { ctx.globalAlpha = 0.2 + 0.45 * Math.sin(t * 1.2 + s.p) ** 2; ctx.fillStyle = '#e6f0ff'; ctx.fillRect(s.x * W, s.y * H, s.r, s.r); }
+          ctx.globalAlpha = 1;
+
+          // waves: roll in, break (the light peels out sideways from where it breaks), then fade to foam on the sand
+          if (live && t > nextSwell) { swells.push(swell(t)); nextSwell = t + 1.4 + Math.random() * 0.6; }
+          for (const s of swells) {
+            const p = (t - s.born) / s.dur;
+            if (p >= 1) { s.dead = true; continue; }
+            const depth = Math.pow(p, 1.45);
+            const y = hz + (H - hz) * (0.04 + 0.97 * depth);
+            const sc = 0.35 + depth * 1.1, amp = 2 + 9 * depth, k = 0.011 - 0.004 * depth;
+            const peel = p > s.brk ? Math.min(1.6, (p - s.brk) / 0.17) * W * 0.75 : 0;
+            const fade = p > 0.8 ? (1 - p) / 0.2 : Math.min(1, p / 0.08);
+            const level = x => {                                   // how bright the wave is at x
+              if (!peel) return 0.04 + 0.12 * (p / s.brk);
+              const d = Math.abs(x - s.x0 * W), front = peel - d;
+              if (front < 0) return 0.06 + 0.3 * Math.exp(front / (W * 0.05));
+              return Math.min(1, 0.45 + 0.55 * Math.exp(-front / (W * 0.25)) + 0.35 * Math.exp(-front / (W * 0.025)));
+            };
+            const yAt = x => y + Math.sin(x * k + s.ph + t * 0.5) * amp * 0.45 + Math.sin(x * k * 2.7 - t * 0.8) * amp * 0.18;
+            const line = (off, jag) => {
+              ctx.beginPath();
+              for (let x = -12, i = 0; x <= W + 12; x += 12, i++) {
+                const yy = yAt(x) + off + (jag ? s.jag[i % s.jag.length] * jag : 0);
+                x < 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+              }
+            };
+            const grad = mult => {
+              const g = ctx.createLinearGradient(0, 0, W, 0);
+              for (let i = 0; i <= N; i++) { const x = (i / N) * W; g.addColorStop(i / N, `rgba(70, 225, 255, ${Math.min(1, level(x) * mult * fade)})`); }
+              return g;
+            };
+            // the crest: a wide soft bloom, a middle glow and a bright core
+            line(0);
+            [[34, 0.09], [12, 0.3], [3.4, 1]].forEach(([w, m]) => { ctx.lineWidth = w * sc; ctx.strokeStyle = grad(m); ctx.stroke(); });
+            // the whitewash: a band of glowing foam behind the break that thickens as it rolls in
+            if (peel) {
+              const band = (5 + 22 * depth) * Math.min(1, (p - s.brk) / 0.12);
+              ctx.beginPath();
+              for (let x = -12, i = 0; x <= W + 12; x += 12, i++) { const yy = yAt(x); x < 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+              for (let x = W + 12, i = 63; x >= -12; x -= 12, i--) ctx.lineTo(x, yAt(x) + band + s.jag[(i + 64) % 64] * band * 0.5);
+              ctx.closePath(); ctx.fillStyle = grad(0.22); ctx.fill();
+              [[0.35, 0.6], [0.7, 0.4]].forEach(([o, m]) => { line(band * o, band * 0.25); ctx.lineWidth = 1.6 * sc; ctx.strokeStyle = grad(m); ctx.stroke(); });
+              // sparks fly off the two edges of the break while it's still peeling
+              if (live && peel < W * 1.1 && Math.random() < 0.7 * dt) {
+                const x = s.x0 * W + (Math.random() < 0.5 ? -1 : 1) * peel;
+                if (x > 0 && x < W) flashes.push({ x, y: yAt(x), size: 14 + Math.random() * 18 * sc, life: 1, decay: 0.03, vx: (Math.random() - 0.5) * 0.6, vy: -Math.random() * 0.5 });
+              }
+            }
+          }
+          swells = swells.filter(s => !s.dead);
+
+          // a few plankton blinking on their own
+          if (live && Math.random() < 0.5 * dt) flashes.push({ x: Math.random() * W, y: hz + (H - hz) * (0.1 + Math.random() * 0.9), size: 6 + Math.random() * 10, life: 0.7, decay: 0.02, vx: 0, vy: 0 });
+
+          // every flash: bright for a moment, then fading as it drifts
+          for (const f of flashes) {
+            f.life -= f.decay * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.95; f.vy = f.vy * 0.95 + 0.01 * dt;
+            if (f.life > 0) stamp(ctx, f.x, f.y, f.size * (0.7 + 0.3 * f.life), f.life * f.life);
+          }
+          for (let i = flashes.length - 1; i >= 0; i--) if (flashes[i].life <= 0) flashes.splice(i, 1);
+          ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+        };
+
+        if (reduce) {   // less motion: one still frame of a lit wave, no animation
+          const now = performance.now(), s = swell(0);
+          s.x0 = 0.5; s.born = now / 1000 - s.dur * (s.brk + 0.12); swells = [s];
+          drawGlow(now);
+          return;
+        }
+        const step = now => {
+          drawGlow(now);
+          if (now > glowUntil + 1300) { drawGlow(now, true); flashes.length = 0; glowFrame = 0; window.removeEventListener('resize', size); return; }
+          glowFrame = requestAnimationFrame(step);
+        };
+        glowFrame = requestAnimationFrame(step);
+      }
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('lb').hidden) endGlow(); });
+      // ---------- Snake Path (click Geisel, or type "snake") ----------
+      // Like Alexis Smith's slate Snake Path up to Geisel, a tiled snake winds out of the doodle, down the page
+      // and along the UCSD pictures, then fades away.
+      const SNAKE_NOTE = 'take the Snake Path.';   // what Geisel says when clicked
+      let snaking = false;
+      function snakePath() {
+        const art = document.getElementById('ucsd');
+        if (!art || snaking) return;
+        snaking = true;
+        showNote(SNAKE_NOTE, 5000);
+        const box = art.getBoundingClientRect();
+        const rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height, cx: r.left - box.left + r.width / 2 }; };
+        const dd = rel(art.querySelector('.doodle')), card = rel(art.querySelector('.entry'));
+        const pics = [...art.querySelectorAll('.rest .polaroid, .rest .frame')];
+        const order = pics.map(el => ({ el, r: rel(el) })).sort((a, b) => b.r.cx - a.r.cx);   // right to left
+        // where the path goes: out of Geisel, down past the card, then weaving along the tops of the pictures
+        const edge = Math.min(card.x + card.w + 16, box.width + 6);   // just outside the card, so the writing stays readable
+        const pts = [[dd.cx, dd.y + dd.h * 0.75], [edge, dd.y + dd.h + 30], [edge - 4, card.y + card.h * 0.6], [card.x + card.w * 0.75, card.y + card.h + 22]];
+        order.forEach((o, i) => pts.push([o.r.cx + (i ? 0 : o.r.w * 0.15), o.r.y + (i % 2 ? -34 : 38)]));
+        const last = order[order.length - 1];
+        if (last) pts.push([last.r.x + last.r.w * 0.28, last.r.y + 40]);
+        // smooth it into S-curves (Catmull-Rom through the points)
+        let d = `M${pts[0][0]},${pts[0][1]}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+        }
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'snake');
+        svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+        svg.setAttribute('aria-hidden', 'true');
+        const body = (stroke, w) => `<path class="body" d="${d}" pathLength="1" stroke="${stroke}" stroke-width="${w}" stroke-dasharray="1 2" stroke-dashoffset="1"/>`;
+        svg.innerHTML = `
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            ${body('rgba(40, 35, 20, 0.18)', 22)}${body('#3b4548', 19)}${body('#7f9196', 15)}
+            <path class="tiles a" stroke="#a9b8bc" stroke-width="3"/><path class="tiles b" stroke="#c4d0d2" stroke-width="3"/>
+          </g>
+          <g class="snake-head">
+            <path d="M17 0 l8 -3 M17 0 l8 3 M10 0 H17" stroke="#c8553d" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M-6 -8.5 C4 -10 14 -6 14 0 C14 6 4 10 -6 8.5 Z" fill="#7f9196" stroke="#3b4548" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="6" cy="-4.2" r="2" fill="#1a1a1a"/><circle cx="6" cy="4.2" r="2" fill="#1a1a1a"/>
+            <circle cx="6.6" cy="-4.8" r="0.6" fill="#fff"/><circle cx="6.6" cy="3.6" r="0.6" fill="#fff"/>
+          </g>`;
+        art.appendChild(svg);
+        // shadow and body are revealed by dash offset; the slate tiles are laid one by one behind the head
+        const parts = [...svg.querySelectorAll('.body')], head = svg.querySelector('.snake-head');
+        const tilesA = svg.querySelector('.tiles.a'), tilesB = svg.querySelector('.tiles.b');
+        parts[0].setAttribute('transform', 'translate(3 5)');
+        const track = parts[1], L = track.getTotalLength();
+        const tiles = [];
+        for (let at = 6; at < L - 4; at += 7) {
+          const a = track.getPointAtLength(at), b = track.getPointAtLength(Math.min(L, at + 1));
+          const ang = Math.atan2(b.y - a.y, b.x - a.x), nx = -Math.sin(ang) * 5.2, ny = Math.cos(ang) * 5.2;
+          tiles.push({ at, seg: `M${(a.x + nx).toFixed(1)},${(a.y + ny).toFixed(1)}L${(a.x - nx).toFixed(1)},${(a.y - ny).toFixed(1)}` });
+        }
+        const place = f => {
+          parts.forEach(pp => pp.setAttribute('stroke-dashoffset', String(1 - f)));
+          const at = Math.max(0.5, f * L), a = track.getPointAtLength(at), b = track.getPointAtLength(Math.max(0, at - 2));
+          head.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI})`);
+          const shown = tiles.filter(t => t.at < at - 8);
+          tilesA.setAttribute('d', shown.filter((t, i) => i % 2 === 0).map(t => t.seg).join(''));
+          tilesB.setAttribute('d', shown.filter((t, i) => i % 2 === 1).map(t => t.seg).join(''));
+        };
+        const finish = () => {
+          if (last) last.el.classList.add('snaked');
+          setTimeout(() => svg.classList.add('gone'), 1700);
+          setTimeout(() => { svg.remove(); if (last) last.el.classList.remove('snaked'); snaking = false; }, 2400);
+        };
+        if (reduce) { place(1); finish(); return; }
+        const t0 = performance.now(), dur = 2300;
+        const step = now => {
+          const f = Math.min(1, (now - t0) / dur);
+          place(f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+          f < 1 ? requestAnimationFrame(step) : finish();
+        };
+        requestAnimationFrame(step);
+      }
+      // ---------- California burrito (click the San Diego palm, or type "burrito") ----------
+      // A foil-wrapped burrito tumbles across the bottom of the screen, losing fries as it bounces.
+      const BURRITO_NOTE = 'fries go in the burrito. this is not up for debate.';   // what the palm says when clicked
+      const BURRITO = `<svg viewBox="0 0 120 60" aria-hidden="true">
+          <g stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 22 L1 15 M13 28 L-2 27 M14 35 L2 42 M15 25 L4 20" stroke="#2a2a2a" stroke-width="7.5"/>
+            <path d="M14 22 L1 15 M13 28 L-2 27 M14 35 L2 42 M15 25 L4 20" stroke="#f2c14e" stroke-width="4"/>
+            <rect x="10" y="12" width="100" height="36" rx="18" fill="#efd29b"/>
+            <path d="M64 12 H92 A18 18 0 0 1 92 48 H64 Z" fill="#d3d9de"/>
+            <path d="M70 15 L74 24 L69 33 L73 44 M82 14 L79 22 L84 31 L80 45 M94 16 L97 26 L93 36" fill="none" stroke-width="1.1" stroke="#9aa3ab"/>
+            <path d="M64 12 V48" fill="none" stroke-width="1.6"/>
+            <path d="M28 19 l6 -3 M40 22 l6 -3 M30 36 l6 -3 M45 38 l6 -3 M52 25 l6 -3" fill="none" stroke="#c99a5b" stroke-width="1.8"/>
+            <ellipse cx="15" cy="30" rx="7.5" ry="16" fill="#7a4a2a"/>
+            <circle cx="14" cy="22" r="3.2" fill="#8ab45a" stroke-width="1.2"/><circle cx="17" cy="33" r="2.8" fill="#f4c95d" stroke-width="1.2"/><circle cx="12.5" cy="39" r="2.4" fill="#8ab45a" stroke-width="1.2"/>
+          </g>
+        </svg>`;
+      let rolling = false;
+      function burrito() {
+        showNote(BURRITO_NOTE, 4600);
+        if (reduce || rolling || !document.body.animate) return;   // less motion: just the note
+        rolling = true;
+        const W = window.innerWidth, H = window.innerHeight, dur = 3800, ground = H - 30;
+        const outer = document.createElement('div'); outer.className = 'burrito'; outer.setAttribute('aria-hidden', 'true');
+        const bounce = document.createElement('div'), spin = document.createElement('div');
+        spin.innerHTML = BURRITO; bounce.appendChild(spin); outer.appendChild(bounce); document.body.appendChild(outer);
+        outer.animate([{ transform: `translate(-180px, ${ground - 75}px)` }, { transform: `translate(${W + 40}px, ${ground - 75}px)` }], { duration: dur, easing: 'linear' });
+        const hops = [];
+        [0, 0.2, 0.38, 0.54, 0.68, 0.8, 0.9, 1].forEach((o, i, all) => {
+          hops.push({ transform: 'translateY(0)', offset: o, easing: 'cubic-bezier(.2, .7, .4, 1)' });
+          if (i < all.length - 1) hops.push({ transform: `translateY(${-[130, 100, 76, 56, 40, 28, 16][i]}px)`, offset: (o + all[i + 1]) / 2, easing: 'cubic-bezier(.6, 0, .8, .3)' });
+        });
+        bounce.animate(hops, { duration: dur });
+        spin.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(900deg)' }], { duration: dur, easing: 'cubic-bezier(.25, .1, .4, 1)' });
+        // fries fly out as it goes, land, and lie there for a moment
+        const drop = setInterval(() => {
+          const r = spin.getBoundingClientRect();
+          if (r.right < 0 || r.left > W) return;
+          for (let n = 0; n < 2; n++) {
+            const f = document.createElement('span'); f.className = 'fry'; f.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(f);
+            const x = r.left + r.width / 2, y = r.top + r.height / 2, dx = -30 - Math.random() * 70, r0 = Math.random() * 180, r1 = r0 + 160 + Math.random() * 200;
+            const land = ground - 4 - Math.random() * 8;
+            f.animate([
+              { transform: `translate(${x}px, ${y}px) rotate(${r0}deg)` },
+              { transform: `translate(${x + dx * 0.45}px, ${y - 40 - Math.random() * 40}px) rotate(${(r0 + r1) / 2}deg)`, offset: 0.3, easing: 'ease-in' },
+              { transform: `translate(${x + dx}px, ${land}px) rotate(${r1 - r1 % 180 + 90}deg)`, offset: 0.62 },
+              { transform: `translate(${x + dx}px, ${land}px) rotate(${r1 - r1 % 180 + 90}deg)`, opacity: 1, offset: 0.85 },
+              { transform: `translate(${x + dx}px, ${land}px) rotate(${r1 - r1 % 180 + 90}deg)`, opacity: 0 }
+            ], { duration: 2200, easing: 'ease-out' }).onfinish = () => f.remove();
+          }
+        }, 170);
+        setTimeout(() => { clearInterval(drop); outer.remove(); rolling = false; }, dur + 50);
+      }
+      // ---------- Pizza Rat (click the Empire State Building, or type "pizza") ----------
+      // A rat backs across the bottom of the screen dragging a slice, stops to get a better grip, and carries on.
+      const RAT_NOTE = 'pizza rat lives.';   // what the Empire State Building says when clicked
+      const RAT_SVG = `<svg class="rat" viewBox="0 0 80 60" aria-hidden="true">
+          <g stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 45 C8 49 3 41 2 30" fill="none" stroke-width="4.2"/><path d="M18 45 C8 49 3 41 2 30" fill="none" stroke="#e3a9ad" stroke-width="2.2"/>
+            <path d="M26 52 l-3 6 M37 54 l1 5 M48 50 l3 6" fill="none"/>
+            <ellipse cx="34" cy="42" rx="19" ry="12.5" fill="#8d8f94"/>
+            <path d="M47 34 C58 33 66 39 72 43 C66 47 58 50 47 49 Z" fill="#8d8f94"/>
+            <circle cx="49" cy="32" r="6.2" fill="#8d8f94"/><circle cx="49" cy="32" r="3" fill="#e3b5b8" stroke="none"/>
+            <circle cx="61" cy="40" r="1.8" fill="#1a1a1a" stroke="none"/><circle cx="72" cy="43" r="2" fill="#e39aa0" stroke="none"/>
+            <path d="M65 45 l9 -3 M65 46 l9 2" fill="none" stroke-width="0.9"/>
+          </g>
+        </svg>`;
+      const SLICE_SVG = `<svg class="slice" viewBox="0 0 120 46" aria-hidden="true">
+          <g stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 24 L109 4 L111 44 Z" fill="#f4c95d"/>
+            <path d="M101 6 L103 42" fill="none" stroke="#d9543a" stroke-width="3"/>
+            <path d="M108 4 Q119 24 112 44" fill="none" stroke-width="12"/><path d="M108 4 Q119 24 112 44" fill="none" stroke="#c98b4a" stroke-width="8.5"/>
+            <circle cx="58" cy="22" r="4.6" fill="#c8553d" stroke-width="1.2"/><circle cx="82" cy="15" r="5" fill="#c8553d" stroke-width="1.2"/><circle cx="85" cy="33" r="5" fill="#c8553d" stroke-width="1.2"/>
+            <path d="M34 22 q3 3 1 6 M68 29 q2 4 0 7" fill="none" stroke="#e2a93b" stroke-width="1.4"/>
+          </g>
+        </svg>`;
+      let ratRunning = false;
+      function pizzaRat() {
+        showNote(RAT_NOTE, 4800);
+        if (reduce || ratRunning || !document.body.animate) return;   // less motion: just the note
+        ratRunning = true;
+        const W = window.innerWidth, y = window.innerHeight - 172, mid = Math.round(W * 0.52), dur = 4600;
+        const rat = document.createElement('div'); rat.className = 'pizza-rat'; rat.setAttribute('aria-hidden', 'true');
+        rat.innerHTML = RAT_SVG + SLICE_SVG; document.body.appendChild(rat);
+        // backing in from the right, a pause to readjust its grip (tug, slip, tug), then off to the left
+        rat.animate([
+          { transform: `translate(${W + 10}px, ${y}px)` },
+          { transform: `translate(${mid}px, ${y}px)`, offset: 0.36, easing: 'ease-out' },
+          { transform: `translate(${mid - 12}px, ${y}px)`, offset: 0.44 },
+          { transform: `translate(${mid + 6}px, ${y}px)`, offset: 0.5 },
+          { transform: `translate(${mid - 6}px, ${y}px)`, offset: 0.58, easing: 'ease-in' },
+          { transform: `translate(-230px, ${y}px)` }
+        ], { duration: dur }).onfinish = () => { rat.remove(); ratRunning = false; };
+      }
+      // ---------- Pike Place fish toss (click the Space Needle, or type "fish") ----------
+      // A salmon sails across the screen in a big spinning arc, then gets thrown back.
+      const FISH_NOTE = 'heads up!';   // what the Space Needle says when clicked
+      const FISH_SVG = `<svg viewBox="0 0 130 50" aria-hidden="true">
+          <g stroke="#2a2a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M55 11 L63 2 L71 12 Z M60 38 L66 46 L72 37 Z" fill="#8a9ca8"/>
+            <path d="M10 25 C25 8 75 6 100 18 L121 5 L116 25 L121 45 L100 32 C75 44 25 42 10 25 Z" fill="#9fb0bb"/>
+            <path d="M14 27 C30 38 75 40 99 31 L99 27 C75 33 32 32 14 27 Z" fill="#eef2f4" stroke="none"/>
+            <path d="M22 24 C42 19 76 20 98 24" fill="none" stroke="#e3826d" stroke-width="3.2"/>
+            <path d="M10 25 C25 8 75 6 100 18 L121 5 L116 25 L121 45 L100 32 C75 44 25 42 10 25 Z" fill="none"/>
+            <path d="M31 15 Q26 25 31 35" fill="none" stroke-width="1.6"/><path d="M10 25 l6 2" fill="none" stroke-width="1.6"/>
+            <circle cx="21" cy="21.5" r="3" fill="#fff" stroke-width="1.4"/><circle cx="21.6" cy="21.5" r="1.4" fill="#1a1a1a" stroke="none"/>
+            <circle cx="48" cy="15" r="1" fill="#2a2a2a" stroke="none"/><circle cx="62" cy="14" r="1" fill="#2a2a2a" stroke="none"/><circle cx="76" cy="16" r="1" fill="#2a2a2a" stroke="none"/><circle cx="88" cy="19" r="1" fill="#2a2a2a" stroke="none"/>
+          </g>
+        </svg>`;
+      let tossing = false;
+      function fishToss() {
+        showNote(FISH_NOTE, 4000);
+        if (reduce || tossing || !document.body.animate) return;   // less motion: just the note
+        tossing = true;
+        const W = window.innerWidth, H = window.innerHeight;
+        // [from x, to x, ground y, how high, spin, delay, duration, facing]
+        const throws = [[-190, W + 20, H * 0.76, H * 0.5, 540, 0, 1700, -1], [W + 20, -190, H * 0.8, H * 0.36, -540, 1550, 1600, 1]];
+        let done = 0;
+        throws.forEach(([x0, x1, gy, peak, spinBy, delay, dur, face]) => {
+          const fish = document.createElement('div'); fish.className = 'fish'; fish.setAttribute('aria-hidden', 'true');
+          const arc = document.createElement('div'), spin = document.createElement('div');
+          spin.innerHTML = FISH_SVG; arc.appendChild(spin); fish.appendChild(arc);
+          fish.style.transform = `translate(${x0}px, ${gy}px)`;
+          document.body.appendChild(fish);
+          const opts = { duration: dur, delay, fill: 'both' };
+          fish.animate([{ transform: `translate(${x0}px, ${gy}px)` }, { transform: `translate(${x1}px, ${gy}px)` }], { ...opts, easing: 'linear' });
+          arc.animate([
+            { transform: 'translateY(0)', easing: 'cubic-bezier(.2, .6, .4, 1)' },
+            { transform: `translateY(${-peak}px)`, offset: 0.5, easing: 'cubic-bezier(.6, 0, .8, .4)' },
+            { transform: 'translateY(0)' }
+          ], opts);
+          spin.animate([{ transform: `scaleX(${face}) rotate(0deg)` }, { transform: `scaleX(${face}) rotate(${spinBy}deg)` }], { ...opts, easing: 'linear' })
+            .onfinish = () => { fish.remove(); if (++done === throws.length) tossing = false; };
+          // water flicks off it as it flies
+          setTimeout(() => {
+            let n = 0;
+            const flick = setInterval(() => {
+              if (++n > dur / 110) return clearInterval(flick);
+              const r = spin.getBoundingClientRect();
+              if (r.right < 0 || r.left > W) return;
+              const d = document.createElement('span'); d.className = 'splash-drop'; d.setAttribute('aria-hidden', 'true');
+              document.body.appendChild(d);
+              const x = r.left + r.width / 2, y = r.top + r.height / 2, dx = (Math.random() - 0.5) * 60;
+              d.animate([
+                { transform: `translate(${x}px, ${y}px)`, opacity: 1 },
+                { transform: `translate(${x + dx}px, ${y + 120 + Math.random() * 80}px)`, opacity: 0 }
+              ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.4, 0, 1, 1)' }).onfinish = () => d.remove();
+            }, 110);
+          }, delay);
+        });
+      }
+      // ---------- fireflies (click the guitar, or type "fireflies") ----------
+      // Dusk falls over the page and a few dozen fireflies drift and blink across it, then it's day again.
+      const FIREFLY_NOTE = 'you would not believe your eyes&hellip;';   // what the guitar says when clicked
+      const BUG = (() => {
+        const c = document.createElement('canvas'); c.width = c.height = 64;
+        const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, 'rgba(255, 255, 225, 1)'); r.addColorStop(0.14, 'rgba(236, 252, 130, 0.95)');
+        r.addColorStop(0.42, 'rgba(196, 232, 70, 0.3)'); r.addColorStop(1, 'rgba(160, 210, 40, 0)');
+        g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+        return c;
+      })();
+      let flyFrame = 0;
+      function fireflies() {
+        const len = 5200;
+        showNote(FIREFLY_NOTE, len);
+        if (flyFrame) return;
+        const make = (id, tag) => {
+          let el = document.getElementById(id);
+          if (!el) { el = document.createElement(tag); el.id = id; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+          return el;
+        };
+        const dusk = make('dusk', 'div'), cv = make('fireflies', 'canvas');
+        requestAnimationFrame(() => { dusk.classList.add('on'); cv.classList.add('on'); });
+        const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = cv.clientWidth, H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(34, Math.max(16, W * H / 40000)));
+        const flies = Array.from({ length: n }, () => ({
+          x: Math.random() * W, y: H * (0.15 + Math.random() * 0.85), a: Math.random() * Math.PI * 2, turn: 0,
+          v: 0.35 + Math.random() * 0.5, len: 18 + Math.random() * 12, period: 1.5 + Math.random() * 1.8, ph: Math.random(), wing: Math.random() * 6
+        }));
+        // one firefly, drawn facing right (the way it's flying): wings, dark body, orange head shield, and the lantern
+        const bug = (f, glow, t) => {
+          const L = f.len, flap = 0.35 + 0.65 * Math.abs(Math.sin(t * 38 + f.wing));
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a);
+          ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+          ctx.fillStyle = `rgb(${Math.round(120 + 135 * glow)}, ${Math.round(118 + 137 * glow)}, ${Math.round(70 + 110 * glow)})`;
+          ctx.beginPath(); ctx.ellipse(-L * 0.3, 0, L * 0.22, L * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#2b2620';
+          ctx.beginPath(); ctx.ellipse(0, 0, L * 0.3, L * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(226, 236, 246, 0.42)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = 0.8;
+          [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(-L * 0.06, s * L * 0.2 * flap, L * 0.3, L * 0.12 * flap + 0.6, s * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+          ctx.fillStyle = '#d9823b';
+          ctx.beginPath(); ctx.ellipse(L * 0.27, 0, L * 0.1, L * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1a1a1a';
+          ctx.beginPath(); ctx.arc(L * 0.37, 0, L * 0.055, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(40, 34, 28, 0.9)'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.moveTo(L * 0.4, -L * 0.03); ctx.quadraticCurveTo(L * 0.52, -L * 0.1, L * 0.58, -L * 0.2);
+          ctx.moveTo(L * 0.4, L * 0.03); ctx.quadraticCurveTo(L * 0.52, L * 0.1, L * 0.58, L * 0.2); ctx.stroke();
+          if (glow > 0.02) {   // the light, on top
+            ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = glow;
+            const s = L * 2.8; ctx.drawImage(BUG, -L * 0.3 - s / 2, -s / 2, s, s);
+          }
+          ctx.restore();
+        };
+        const t0 = performance.now();
+        const draw = (now, still) => {
+          const t = (now - t0) / 1000;
+          ctx.clearRect(0, 0, W, H);
+          for (const f of flies) {
+            if (!still) {
+              f.turn = f.turn * 0.9 + (Math.random() - 0.5) * 0.05;   // lazy, wandering flight
+              f.a += f.turn;
+              f.x += Math.cos(f.a) * f.v; f.y += Math.sin(f.a) * f.v;
+              if (f.x < -30) f.x = W + 30; if (f.x > W + 30) f.x = -30; if (f.y < -30) f.y = H + 30; if (f.y > H + 30) f.y = -30;
+            }
+            const glow = still ? 0.35 + 0.65 * f.ph : Math.pow(Math.max(0, Math.sin(2 * Math.PI * (t / f.period + f.ph))), 3);
+            bug(f, glow, t);
+          }
+          ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+        };
+        const end = () => { dusk.classList.remove('on'); cv.classList.remove('on'); };
+        if (reduce) {   // less motion: still fireflies, no drifting or blinking
+          draw(t0, true); flyFrame = 1;
+          setTimeout(end, len - 900); setTimeout(() => { ctx.clearRect(0, 0, W, H); flyFrame = 0; }, len + 300);
+          return;
+        }
+        const step = now => {
+          draw(now);
+          if (now - t0 > len - 900) end();
+          if (now - t0 > len + 300) { ctx.clearRect(0, 0, W, H); flyFrame = 0; return; }
+          flyFrame = requestAnimationFrame(step);
+        };
+        flyFrame = requestAnimationFrame(step);
+      }
+      // ---------- orca (click the lighthouse, or type "orca") ----------
+      // A strip of Puget Sound rises along the bottom of the screen, an orca breaches out of it in a big arc and
+      // splashes back in, and the water sinks away again.
+      const ORCA_NOTE = 'orcas off West Point.';   // what the lighthouse says when clicked
+      const ORCA_SVG = `<svg viewBox="0 0 200 80" aria-hidden="true">
+          <g stroke="#2a2a2a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M14 44 L-4 28 Q2 40 2 44 Q2 48 -4 60 Z" fill="#1d1f22"/>
+            <path d="M88 24 C92 10 96 -2 99 -12 C104 2 110 14 118 25 Z" fill="#1d1f22"/>
+            <path d="M138 55 L126 74 L150 59 Z" fill="#1d1f22"/>
+            <path d="M10 44 C32 22 92 16 140 25 C166 30 186 37 197 44 C186 52 166 58 140 61 C92 67 34 63 10 44 Z" fill="#1d1f22"/>
+            <path d="M118 57 C142 61 170 56 192 48 C178 59 148 66 116 62 Z" fill="#fff" stroke="none"/>
+            <path d="M66 57 C78 64 94 64 104 59 C96 66 78 68 66 57 Z" fill="#fff" stroke="none"/>
+            <path d="M82 27 C98 22 114 24 124 29 C110 32 96 32 82 27 Z" fill="#8d949b" stroke="none"/>
+            <ellipse cx="160" cy="36" rx="10" ry="4.2" fill="#fff" stroke="none" transform="rotate(-8 160 36)"/>
+            <path d="M178 47 C185 47 191 46 196 44" fill="none" stroke-width="1.4" stroke="#55595e"/>
+          </g>
+        </svg>`;
+      const SEA_SVG = `<svg viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 16 Q50 4 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 T700 16 T800 16 T900 16 T1000 16 T1100 16 T1200 16 V78 H0 Z" fill="#4a8fbf"/>
+          <path d="M0 16 Q50 4 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 T700 16 T800 16 T900 16 T1000 16 T1100 16 T1200 16" fill="none" stroke="#2a2a2a" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          <path d="M60 44 q20 -8 40 0 M300 54 q20 -8 40 0 M560 40 q20 -8 40 0 M820 52 q20 -8 40 0 M1080 42 q20 -8 40 0" fill="none" stroke="#d6ecf7" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>`;
+      let breaching = false;
+      function orca() {
+        showNote(ORCA_NOTE, 4400);
+        if (reduce || breaching || !document.body.animate) return;   // less motion: just the note
+        breaching = true;
+        const W = window.innerWidth, H = window.innerHeight;
+        const sea = document.createElement('div'); sea.className = 'orca-sea'; sea.innerHTML = SEA_SVG; sea.setAttribute('aria-hidden', 'true');
+        const whale = document.createElement('div'); whale.className = 'orca'; whale.innerHTML = ORCA_SVG; whale.setAttribute('aria-hidden', 'true');
+        document.body.append(whale, sea);
+        // the water comes up, waits for the whale, and goes back down
+        sea.animate([
+          { transform: 'translateY(105%)' }, { transform: 'translateY(0)', offset: 0.12, easing: 'ease-out' },
+          { transform: 'translateY(0)', offset: 0.86, easing: 'ease-in' }, { transform: 'translateY(105%)' }
+        ], { duration: 3800, fill: 'forwards' });
+        // the jump: a parabola from below the waterline, nose always pointing along the arc
+        const x0 = W * 0.28, x1 = W * 0.72, base = H + 30, peak = Math.min(H * 0.6, 520);
+        const frames = [];
+        for (let i = 0; i <= 30; i++) {
+          const t = i / 30, x = x0 + (x1 - x0) * t, y = base - peak * 4 * t * (1 - t);
+          const ang = Math.atan2(-peak * 4 * (1 - 2 * t), x1 - x0) * 180 / Math.PI;
+          frames.push({ transform: `translate(${x}px, ${y}px) rotate(${ang}deg)` });
+        }
+        const jump = whale.animate(frames, { duration: 2000, delay: 550, easing: 'cubic-bezier(.35, .05, .65, .95)', fill: 'both' });
+        jump.onfinish = () => whale.remove();
+        // splashes where it leaves the water and where it lands
+        const waterline = H - 66;
+        const splash = (x, big) => {
+          for (let i = 0; i < (big ? 22 : 14); i++) {
+            const d = document.createElement('span'); d.className = 'splash-drop'; d.setAttribute('aria-hidden', 'true');
+            d.style.zIndex = '1561';
+            document.body.appendChild(d);
+            const dx = (Math.random() - 0.5) * (big ? 220 : 150), up = 60 + Math.random() * (big ? 170 : 120);
+            d.animate([
+              { transform: `translate(${x}px, ${waterline}px)`, opacity: 1 },
+              { transform: `translate(${x + dx * 0.6}px, ${waterline - up}px)`, offset: 0.45, easing: 'ease-in' },
+              { transform: `translate(${x + dx}px, ${waterline + 30}px)`, opacity: 0.2 }
+            ], { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.2, .6, .4, 1)' }).onfinish = () => d.remove();
+          }
+        };
+        setTimeout(() => splash(x0 + (x1 - x0) * 0.12, false), 550 + 2000 * 0.1);
+        setTimeout(() => splash(x0 + (x1 - x0) * 0.88, true), 550 + 2000 * 0.9);
+        setTimeout(() => { sea.remove(); breaching = false; }, 3900);
+      }
+      // ---------- superbloom (click the cactus, or type "bloom") ----------
+      // A band of sand rises along the bottom of the screen and wildflowers come up across it in a wave from left to right:
+      // orange poppies, purple sand verbena, yellow desert sunflowers. They sway for a moment, then it all sinks away.
+      const BLOOM_NOTE = 'superbloom year.';   // what the cactus says when clicked
+      const FLOWERS = {
+        poppy: '<path d="M-9 0 C-11 -11 -4 -14 0 -9 C4 -14 11 -11 9 0 C6 5 -6 5 -9 0 Z" fill="#f08a24" stroke="#2a2a2a" stroke-width="1.4" stroke-linejoin="round"/>' +
+               '<path d="M0 3 C-0.5 -2 -0.5 -6 0 -9" fill="none" stroke="#c4561a" stroke-width="1.3" stroke-linecap="round"/>',
+        verbena: [[0, -6], [5, -3], [5, 3], [0, 6], [-5, 3], [-5, -3], [0, 0]].map(([x, y]) =>
+                 `<circle cx="${x}" cy="${y}" r="3.4" fill="${x || y ? '#b067c7' : '#f3dcf5'}" stroke="#2a2a2a" stroke-width="1"/>`).join(''),
+        sunflower: Array.from({ length: 10 }, (_, i) =>
+                 `<ellipse cx="0" cy="-7" rx="2.6" ry="5" fill="#f4c430" stroke="#2a2a2a" stroke-width="0.9" transform="rotate(${i * 36})"/>`).join('') +
+                 '<circle r="3.8" fill="#7a4a2a" stroke="#2a2a2a" stroke-width="1"/>'
+      };
+      let blooming = false;
+      function superbloom() {
+        showNote(BLOOM_NOTE, 4800);
+        if (reduce || blooming || !document.body.animate) return;   // less motion: just the note
+        blooming = true;
+        const W = window.innerWidth, BH = 190, ground = BH - 22;
+        const kinds = ['poppy', 'poppy', 'verbena', 'sunflower'];
+        const n = Math.round(Math.min(80, Math.max(22, W / 20)));
+        const flowers = Array.from({ length: n }, (_, i) => {
+          const x = (i + Math.random() * 0.9) * (W / n), base = ground - 4 + Math.random() * 16;
+          return { x, base, h: 38 + Math.random() * 95, kind: kinds[Math.floor(Math.random() * kinds.length)], s: 0.95 + Math.random() * 0.5, lean: (Math.random() - 0.5) * 14 };
+        }).sort((a, b) => a.base - b.base);
+        const sand = `<path d="M0 ${ground} ${Array.from({ length: 13 }, (_, i) => `Q${(i + 0.5) * W / 12} ${ground - 7 + (i % 2) * 10} ${(i + 1) * W / 12} ${ground}`).join(' ')} V${BH + 10} H0 Z" fill="#e2c48f" stroke="#2a2a2a" stroke-width="2.2" stroke-linejoin="round"/>`;
+        const plants = flowers.map((f, i) => {
+          const top = -f.h, c = f.lean;
+          return `<g class="plant" data-i="${i}" style="transform-origin:${f.x}px ${f.base}px">
+            <g transform="translate(${f.x} ${f.base})">
+              <path d="M0 0 C${c * 0.3} ${top * 0.35} ${c * 0.8} ${top * 0.7} ${c} ${top}" fill="none" stroke="#4f7f34" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M${c * 0.25} ${top * 0.3} q-11 -4 -15 -12 q10 1 15 12 Z M${c * 0.45} ${top * 0.5} q11 -5 14 -13 q-9 2 -14 13 Z" fill="#6f9a4a" stroke="#2a2a2a" stroke-width="1"/>
+              <g transform="translate(${c} ${top}) scale(${f.s})">${FLOWERS[f.kind]}</g>
+            </g></g>`;
+        }).join('');
+        const bed = document.createElement('div'); bed.className = 'bloom-bed'; bed.setAttribute('aria-hidden', 'true');
+        bed.innerHTML = `<svg viewBox="0 0 ${W} ${BH}" preserveAspectRatio="none">${plants}${sand}</svg>`;
+        document.body.appendChild(bed);
+        const sandEl = bed.querySelector('svg > path');
+        sandEl.animate([{ transform: 'translateY(40px)' }, { transform: 'translateY(0)' }], { duration: 450, easing: 'ease-out', fill: 'both' });
+        // each plant shoots up as the wave reaches it, overshoots a touch, then sways in the breeze
+        bed.querySelectorAll('.plant').forEach(g => {
+          const f = flowers[+g.dataset.i], delay = 250 + (f.x / W) * 1100 + Math.random() * 180;
+          g.animate([
+            { transform: 'scale(0.6, 0)' },
+            { transform: 'scale(1.04, 1.1)', offset: 0.7 },
+            { transform: 'scale(1, 1)' }
+          ], { duration: 650, delay, easing: 'cubic-bezier(.2, .8, .3, 1)', fill: 'backwards' });
+          g.querySelector('g').animate([
+            { transform: `translate(${f.x}px, ${f.base}px) rotate(-2.5deg)` },
+            { transform: `translate(${f.x}px, ${f.base}px) rotate(2.5deg)` }
+          ], { duration: 900 + Math.random() * 500, delay: delay + 650, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+        });
+        // then the season ends: everything sinks back into the sand
+        bed.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(70%)', opacity: 0 }],
+                    { duration: 900, delay: 3700, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { bed.remove(); blooming = false; };
+      }
+      // ---------- paraglider (click the pine, or type "glide") ----------
+      // A paraglider launches off the bluffs from the left and drifts lazily across the page on the updraft,
+      // rising and dipping in long swells and swinging a little under the wing, then floats off the right edge.
+      const GLIDER_NOTE = 'riding the updraft.';   // what the pine says when clicked
+      const CELLS = ['#e8553d', '#f4a52a', '#f4d03f', '#4fa3c7', '#2e6f9e', '#4fa3c7', '#f4d03f', '#f4a52a', '#e8553d'];
+      const GLIDER_SVG = (() => {
+        // the wing: an arc of cells, drawn as wedges between an outer and inner arc
+        const cx = 75, cy = 78, R = 62, r = 50, a0 = Math.PI * 1.12, a1 = Math.PI * 1.88, n = CELLS.length;
+        const pt = (rad, a) => `${(cx + rad * Math.cos(a)).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`;
+        let cells = '';
+        for (let i = 0; i < n; i++) {
+          const s = a0 + (a1 - a0) * i / n, e = a0 + (a1 - a0) * (i + 1) / n;
+          cells += `<path d="M${pt(R, s)} A${R} ${R} 0 0 1 ${pt(R, e)} L${pt(r, e)} A${r} ${r} 0 0 0 ${pt(r, s)} Z" fill="${CELLS[i]}" stroke="#2a2a2a" stroke-width="1.3" stroke-linejoin="round"/>`;
+        }
+        // the lines fan down from the wing to the pilot
+        let lines = '';
+        for (let i = 0; i <= n; i += 2) lines += `<line x1="${pt(r, a0 + (a1 - a0) * i / n).replace(' ', '" y1="')}" x2="75" y2="128" stroke="#2a2a2a" stroke-width="0.6" opacity="0.7"/>`;
+        const pilot = '<g stroke="#2a2a2a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">' +
+          '<path d="M68 129 Q75 125 82 129 L83 139 Q75 143 67 139 Z" fill="#3d5a73"/>' +            // harness
+          '<circle cx="75" cy="122" r="5" fill="#f2c94c"/>' +                                       // helmet
+          '<path d="M70 139 L64 147 M80 139 L86 146" fill="none"/></g>';                             // legs
+        return `<svg viewBox="0 0 150 150">${lines}${cells}${pilot}</svg>`;
+      })();
+      let gliding = false;
+      function paraglider() {
+        showNote(GLIDER_NOTE, 5600);
+        if (reduce || gliding || !document.body.animate) return;   // less motion: just the note
+        gliding = true;
+        const W = window.innerWidth, H = window.innerHeight;
+        const g = document.createElement('div'); g.className = 'glider'; g.innerHTML = GLIDER_SVG; g.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(g);
+        // a long, lazy path: launch low on the left, ride two swells of lift, drift off high on the right
+        const frames = [], steps = 40, y0 = H * 0.62, y1 = H * 0.2;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps, x = -90 + (W + 180) * t;
+          const y = y0 + (y1 - y0) * t + Math.sin(t * Math.PI * 2.2) * H * 0.07;
+          const tilt = Math.cos(t * Math.PI * 2.2) * -6 + Math.sin(t * Math.PI * 7) * 3;   // banks with the swells, swings a little
+          frames.push({ transform: `translate(${x}px, ${y}px) rotate(${tilt.toFixed(1)}deg)` });
+        }
+        g.animate(frames, { duration: 5400, easing: 'linear', fill: 'forwards' }).onfinish = () => { g.remove(); gliding = false; };
+      }
+      // ---------- waterfall (click the falls, or type "falls") ----------
+      // Water pours over a ledge of boulders and down the side of the page into a pool at the bottom, with spray.
+      // It runs full for a moment, then dwindles to a trickle and dries up. One of the waterfalls of the world.
+      const FALLS_NOTE = 'prepare to be whelmed.';   // what the falls say when clicked
+      let falling = false;
+      function waterfall() {
+        showNote(FALLS_NOTE, 5000);
+        if (reduce || falling || !document.body.animate) return;   // less motion: just the note
+        falling = true;
+        const W = window.innerWidth, H = window.innerHeight, FW = 150, mid = FW / 2;
+        // the water comes out of the doodle's own falls (x 26-38, ending at y 48 of its 64-unit box), if it's on screen
+        const d = document.querySelector('[data-falls] .ink.thin[style*="ffffff"]'), r = d && d.getBoundingClientRect();
+        const onScreen = r && r.bottom > 0 && r.top < H - 120;
+        const sx = onScreen ? r.left + r.width / 2 : W * 0.84;
+        const top = onScreen ? r.bottom - 2 : 64;
+        const w0 = onScreen ? Math.max(6, r.width / 2 + 2) : 8;
+        const wrap = document.createElement('div'); wrap.className = 'falls'; wrap.setAttribute('aria-hidden', 'true');
+        wrap.style.left = Math.round(sx - mid) + 'px';
+        const len = H - 26 - top;
+        const streaks = Array.from({ length: 7 }, (_, i) => {
+          const f = (i - 3) / 3;
+          return `<line class="streak" x1="${(mid + f * w0 * 0.7).toFixed(1)}" y1="${top + 4}" x2="${(mid + f * 40).toFixed(1)}" y2="${H - 30}" stroke="rgba(255,255,255,.85)" stroke-width="${i % 2 ? 1.6 : 2.4}" stroke-linecap="round" stroke-dasharray="${26 + i * 5} ${34 + i * 3}"/>`;
+        }).join('');
+        // a sheet of water that starts as narrow as the doodle's falls and fans out as it drops
+        const sheet = `M${mid - w0} ${top} C${mid - w0 - 6} ${top + len * 0.35} ${mid - 40} ${top + len * 0.7} ${mid - 50} ${H - 26} L${mid + 50} ${H - 26} C${mid + 40} ${top + len * 0.7} ${mid + w0 + 6} ${top + len * 0.35} ${mid + w0} ${top} Z`;
+        wrap.innerHTML = `<svg viewBox="0 0 ${FW} ${H}">
+          <g class="water">
+            <path d="${sheet}" fill="rgba(110,180,222,.88)" stroke="#2a2a2a" stroke-width="2" stroke-linejoin="round"/>
+            ${streaks}
+          </g>
+          <g class="pool">
+            <ellipse cx="${mid}" cy="${H - 18}" rx="${mid + 8}" ry="20" fill="#5f9fc9" stroke="#2a2a2a" stroke-width="2"/>
+            <path d="M${mid - 46} ${H - 20} q8 -6 16 0 q8 6 16 0 M${mid + 8} ${H - 14} q8 -6 16 0 q8 6 16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g class="mist" fill="rgba(255,255,255,.75)" stroke="#2a2a2a" stroke-width="1">
+            ${Array.from({ length: 9 }, (_, i) => `<circle class="puff" cx="${(mid - 56 + i * 14).toFixed(1)}" cy="${H - 36}" r="${5 + (i % 3) * 2.5}"/>`).join('')}
+          </g>
+        </svg>`;
+        document.body.appendChild(wrap);
+        const water = wrap.querySelector('.water');
+        water.style.transformOrigin = `${mid}px ${top}px`;
+        // pour, run full, then dwindle to a trickle and dry up
+        water.animate([
+          { transform: 'scale(1, 0)' },
+          { transform: 'scale(1, 1)', offset: 0.13, easing: 'ease-in-out' },
+          { transform: 'scale(1, 1)', offset: 0.6, easing: 'ease-in-out' },
+          { transform: 'scale(0.12, 1)', offset: 0.85 },
+          { transform: 'scale(0.04, 1)', opacity: 0.6 }
+        ], { duration: 4600, easing: 'ease-in', fill: 'forwards' });
+        wrap.querySelectorAll('.streak').forEach((s, i) => s.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -(120 + i * 16) }],
+          { duration: 420 + i * 30, iterations: Infinity }));
+        wrap.querySelectorAll('.puff').forEach((c, i) => {
+          c.style.transformOrigin = `${c.getAttribute('cx')}px ${H - 36}px`;
+          c.animate([{ transform: 'translateY(6px) scale(.5)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.15)', opacity: 1 }, { transform: 'translateY(-26px) scale(.7)', opacity: 0 }],
+            { duration: 800 + (i % 3) * 180, delay: 550 + i * 70, iterations: 3 });
+        });
+        wrap.animate([{ opacity: 0 }, { opacity: 1, offset: 0.06 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }],
+          { duration: 4900, fill: 'forwards' }).onfinish = () => { wrap.remove(); falling = false; };
+      }
+      document.addEventListener('click', e => {
+        if (e.target.closest('[data-falls]')) waterfall();
+        else if (e.target.closest('[data-glider]')) paraglider();
+        else if (e.target.closest('[data-bloom]')) superbloom();
+        else if (e.target.closest('[data-orca]')) orca();
+        else if (e.target.closest('[data-fireflies]')) fireflies();
+        else if (e.target.closest('[data-fish]')) fishToss();
+        else if (e.target.closest('[data-rat]')) pizzaRat();
+        else if (e.target.closest('[data-burrito]')) burrito();
+        else if (e.target.closest('[data-snake]')) snakePath();
+        else if (e.target.closest('[data-monsoon]')) monsoon(true);
+        else if (e.target.closest('[data-glow]')) (document.body.classList.contains('glowing') ? endGlow() : glow());
+      });
+      let typed = '';
+      document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+        if (/^(input|textarea|select)$/i.test(e.target.tagName)) return;
+        typed = (typed + e.key.toLowerCase()).slice(-9);
+        if (typed.endsWith('monsoon')) { typed = ''; monsoon(false); }
+        else if (typed.endsWith('glow')) { typed = ''; glow(); }
+        else if (typed.endsWith('snake')) { typed = ''; snakePath(); }
+        else if (typed.endsWith('burrito')) { typed = ''; burrito(); }
+        else if (typed.endsWith('pizza')) { typed = ''; pizzaRat(); }
+        else if (typed.endsWith('fish')) { typed = ''; fishToss(); }
+        else if (typed.endsWith('fireflies') || typed.endsWith('firefly')) { typed = ''; fireflies(); }
+        else if (typed.endsWith('orca')) { typed = ''; orca(); }
+        else if (typed.endsWith('bloom')) { typed = ''; superbloom(); }
+        else if (typed.endsWith('glide')) { typed = ''; paraglider(); }
+        else if (typed.endsWith('falls')) { typed = ''; waterfall(); }
+      });
+
+      // ---------- lightbox ----------
+      const lb = document.getElementById('lb');
+      const lbImg = document.getElementById('lb-img');
+      const lbPlace = document.getElementById('lb-place');
+      const lbCount = document.getElementById('lb-count');
+      let cur = null, opener = null;
+
+      function show(p, i) {
+        const place = PLACES[p];
+        const n = place.photos.length;
+        i = (i + n) % n;
+        cur = { p, i };
+        const f = place.photos[i];
+        lbImg.src = sm(f);                        // already on the page: shows at once
+        lbImg.alt = `${place.name}, photo ${i + 1} of ${n}`;
+        lbPlace.textContent = place.name;
+        lbCount.textContent = `${i + 1} / ${n}`;
+        const big = new Image();                  // then swap in the full-size print
+        big.onload = () => { if (cur && cur.p === p && cur.i === i) lbImg.src = big.src; };
+        big.src = lg(f);
+        new Image().src = sm(place.photos[(i + 1) % n]);
+      }
+      function open(p, i, from) {
+        opener = from;
+        show(p, i);
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        document.getElementById('lb-close').focus();
+      }
+      function close() {
+        lb.hidden = true;
+        cur = null;
+        lbImg.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (opener) opener.focus();
+      }
+      journal.addEventListener('click', e => {
+        const a = e.target.closest('a[data-p]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        open(+a.dataset.p, +a.dataset.i, a);
+      });
+      document.getElementById('lb-close').addEventListener('click', close);
+      document.getElementById('lb-prev').addEventListener('click', () => show(cur.p, cur.i - 1));
+      document.getElementById('lb-next').addEventListener('click', () => show(cur.p, cur.i + 1));
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', e => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(cur.p, cur.i - 1);
+        else if (e.key === 'ArrowRight') show(cur.p, cur.i + 1);
+        else if (e.key === 'Tab') {               // keep focus inside the viewer
+          const btns = [...lb.querySelectorAll('button')];
+          const at = btns.indexOf(document.activeElement);
+          e.preventDefault();
+          btns[(at + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+        }
+      });
+      let x0 = null;
+      lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(cur.p, cur.i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    })();
+    </script>
 </body>
 </html>
