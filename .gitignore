@@ -5,3 +5,7 @@ desktop.ini
 photos/*
 !photos/web/
 !photos/index-*
+
+# original blog covers (kept locally; the site uses blog-thumbnails/web/)
+blog-thumbnails/*
+!blog-thumbnails/web/
