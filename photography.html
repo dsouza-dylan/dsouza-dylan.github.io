@@ -429,10 +429,12 @@
         line-height: 1.15;
         color: #1a1a1a;
         text-align: center;
-        transform: translate(-50%, 140%) rotate(-2deg);
-        transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2);
+        /* hidden: pushed fully below the screen edge (its own height + its gap + room for the shadow), then switched off */
+        transform: translate(-50%, calc(100% + 2.2rem + 30px)) rotate(-2deg);
+        visibility: hidden;
+        transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2), visibility 0s linear 0.6s;
       }
-      .monsoon-note.on { transform: translate(-50%, 0) rotate(-2deg); }
+      .monsoon-note.on { transform: translate(-50%, 0) rotate(-2deg); visibility: visible; transition-delay: 0s; }
 
       /* ---------- bioluminescence ---------- */
       #night {
@@ -441,7 +443,8 @@
       }
       #glow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1450; opacity: 0; transition: opacity 1.2s ease; }
       #night.on, #glow.on { opacity: 1; }
-      .monsoon-note { transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2), background 0.8s, color 0.8s, box-shadow 0.8s; }
+      .monsoon-note { transition: transform 0.6s cubic-bezier(.2, .9, .3, 1.2), background 0.8s, color 0.8s, box-shadow 0.8s, visibility 0s linear 0.6s; }
+      .monsoon-note.on { transition-delay: 0s; }
       body.glowing .monsoon-note { background: #0a1826; color: #a8f1ff; box-shadow: 0 0 26px rgba(70, 215, 255, 0.35); }
       .monsoon-note small { display: block; font-size: 1.15rem; color: #777; margin-top: 0.2rem; }
 
@@ -522,6 +525,10 @@
       .pc-line { border-bottom: 1.5px solid rgba(0, 0, 0, 0.22); padding-bottom: 0.2rem; margin: 0 0 0.45rem; }
       .postcard-back .place { font-size: 2.3rem; margin: 0.1rem 0 0.35rem; }
       .postcard-back .coords { margin: 0 0 0.45rem; }
+
+      .roll { display: contents; }
+      .swipe { display: none; }
+      @keyframes swipe-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 
       /* the rest of the roll: polaroids along the bottom */
       .strip {
@@ -644,8 +651,9 @@
         .cover-scroll { display: none; }
         .cover-hint svg { flex: none; width: 64px; height: 40px; margin: 1.2rem 0 0; transform: rotate(62deg); }
         /* on small screens the pile becomes a loose grid with every name showing */
-        .pile { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.7rem; }
-        .pile-print { position: relative; left: auto; top: auto; width: auto; padding: 5px 5px 24px; }
+        .pile { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem 0; padding: 0 0.5rem; }
+        .pile-print { position: relative; left: auto; top: auto; width: 108%; margin: 0 -4%; padding: 5px 5px 24px; }
+        .pile-print:nth-child(3n+2) { translate: 0 10px; }
         .pile-name { opacity: 1; font-size: 1.05rem; bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
         .pile-print:hover, .pile-print:focus-visible { transform: rotate(0deg) scale(1.05); }
       }
@@ -665,18 +673,56 @@
         .board { gap: 1rem 0.9rem; padding: 1.4rem 0.3rem 0; }
         .film { padding: 26px 10px 40px; transform: rotate(-0.4deg); }
         .film-frames { grid-template-columns: 1fr 1fr; gap: 26px 8px; }
-        .place { font-size: 2.8rem; margin-right: 4.4rem; }
-        .doodle { width: 64px; height: 64px; top: 8px; right: 8px; }
+        .place { font-size: clamp(1.9rem, 8.2vw, 2.4rem); line-height: 1.05; margin-right: 3.4rem; }
+        .place.long { font-size: clamp(1.6rem, 6.6vw, 2rem); }
+        .doodle { width: 52px; height: 52px; top: 8px; right: 8px; }
+        /* narrower binding on phones, so Spotify's player gets the width it needs */
+        .entry.page {
+          padding: 1.4rem 0.9rem 1.2rem 2.3rem;
+          background-image: linear-gradient(90deg, transparent 1.75rem, rgba(208, 82, 42, 0.45) 1.75rem, rgba(208, 82, 42, 0.45) calc(1.75rem + 1.5px), transparent calc(1.75rem + 1.5px));
+        }
+        .holes { left: 0.4rem; width: 12px; background-size: 12px 33.33%; }
+        .page .deck { margin-right: -0.3rem; }
+        /* a hand-written hint and page dots under each strip */
+        .swipe {
+          display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+          margin: 0; font-family: 'Caveat', cursive; font-size: 1.25rem; color: #6d675a;
+        }
+        .swipe-dots { display: flex; gap: 6px; }
+        .swipe-dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #6d675a; transition: background 0.2s; }
+        .swipe-dots i.on { background: #2a2a2a; border-color: #2a2a2a; }
+        .swipe-arrow { display: inline-block; animation: swipe-nudge 1.6s ease-in-out infinite; }
+        .swipe.done .swipe-arrow { animation: none; opacity: 0.4; }
         .print { padding: 8px 8px 10px; }
         .print::before, .print::after { width: 70px; height: 20px; }
-        .strip {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1rem 0.9rem;
-          padding: 0 0.3rem;
-          margin-top: 1.4rem;
+        /* all five photos in one carousel you swipe through: straight, no tape, the next one peeking in */
+        .spread, .spread.flip, .spread.layout-wide, .spread.layout-wide.flip { grid-template-areas: "roll" "swipe" "entry"; }
+        .roll {
+          grid-area: roll;
+          position: relative;
+          display: flex;
+          gap: 0.7rem;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scroll-snap-type: x mandatory;
+          padding: 0.4rem 1.2rem 0.9rem;
+          margin: 0 -1rem;
+          scrollbar-width: none;
         }
-        .polaroid { margin: 0; padding: 6px 6px 20px; }
+        .roll::-webkit-scrollbar { display: none; }
+        .roll .rest { display: contents; }
+        .roll .print, .roll .polaroid {
+          flex: 0 0 86%;
+          margin: 0;
+          padding: 7px;
+          transform: none;
+          scroll-snap-align: center;
+          box-shadow: 1px 4px 12px rgba(40, 35, 20, 0.16);
+        }
+        .roll .print::before, .roll .print::after { display: none; }
+        .roll .print:hover, .roll .polaroid:hover, .roll .print:focus-visible, .roll .polaroid:focus-visible { transform: none; }
+        .swipe { grid-area: swipe; }
+        .spread .entry, .spread.layout-wide .entry, .spread.layout-postcard .entry, .spread.layout-postcard.flip .entry { margin: 0.9rem 0.3rem 0; transform: none; }
         .trail { margin: 2.4rem auto 2.6rem; }
         .lb button { font-size: 2.6rem; }
         .lb-prev, .lb-next { top: auto; bottom: 0.6rem; transform: none; }
@@ -1060,12 +1106,16 @@
             return `<a class="polaroid" href="${lg(f)}" data-p="${pi}" data-i="${j + 1}" style="--t:${t}deg;--y:${layout === 'wide' ? Math.round(y / 2) : y}px">${small(f, j, sizes)}</a>`;
           }).join('') + `</div>`;
         }
+        const swipeHint = `<div class="swipe" aria-hidden="true"><span class="swipe-dots">${[hero, ...rest].map((_, j) => `<i${j ? '' : ' class="on"'}></i>`).join('')}</span><span>swipe for more <span class="swipe-arrow">&rarr;</span></span></div>`;
 
         return `
           <article class="spread layout-${layout}${flip ? ' flip' : ''}" id="${slug(place.name)}" aria-labelledby="place-${placeNo}">
-            <a class="print hero" href="${lg(hero)}" data-p="${pi}" data-i="0" style="--t:${TILT[(placeNo * 2) % TILT.length] * (layout === 'wide' ? 0.4 : 1)}deg">${heroImg}</a>
+            <div class="roll">
+              <a class="print hero" href="${lg(hero)}" data-p="${pi}" data-i="0" style="--t:${TILT[(placeNo * 2) % TILT.length] * (layout === 'wide' ? 0.4 : 1)}deg">${heroImg}</a>
+              ${restHTML}
+            </div>
+            ${swipeHint}
             ${card(section, place, layout)}
-            ${restHTML}
           </article>`;
       }
 
@@ -1073,7 +1123,7 @@
       function card(section, place, layout) {
         const tilt = `--t:${TILT[(placeNo * 2 + 1) % TILT.length] * 0.6}deg`;
         const no = pad(placeNo);
-        const title = `<h3 class="place" id="place-${placeNo}">${esc(place.name)}</h3>`;
+        const title = `<h3 class="place${place.name.length > 16 ? ' long' : ''}" id="place-${placeNo}">${esc(place.name)}</h3>`;
         // coords are kept in the data above but no longer shown on the cards
         const ll = /([\d.]+)° ([NS]) · ([\d.]+)° ([EW])/.exec(place.coords || '');
         const geo = ll ? ` data-lat="${ll[2] === 'S' ? '-' : ''}${ll[1]}" data-lon="${ll[4] === 'W' ? '-' : ''}${ll[3]}"` : '';
@@ -1138,6 +1188,37 @@
           if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
         }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         document.querySelectorAll('.spread').forEach(el => io.observe(el));
+      }
+
+      // ---------- phones: the polaroid strips show they swipe ----------
+      document.querySelectorAll('.roll').forEach(strip => {
+        const hint = strip.nextElementSibling;
+        if (!hint || !hint.classList.contains('swipe')) return;
+        const dots = [...hint.querySelectorAll('.swipe-dots i')], prints = [...strip.querySelectorAll('.print, .polaroid')];
+        let raf = 0;
+        strip.addEventListener('scroll', () => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            const sr = strip.getBoundingClientRect(), mid = sr.left + sr.width / 2;
+            let best = 0, bestD = Infinity;
+            prints.forEach((el, j) => { const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bestD) { bestD = d; best = j; } });
+            dots.forEach((d, j) => d.classList.toggle('on', j === best));
+            if (strip.scrollLeft > 20 && !strip.dataset.nudging) hint.classList.add('done');
+          });
+        }, { passive: true });
+      });
+      if (!reduce && 'IntersectionObserver' in window && window.matchMedia('(max-width: 760px)').matches) {
+        const nudge = new IntersectionObserver(entries => entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          const s = en.target; nudge.unobserve(s);
+          if (s.scrollLeft > 0) return;
+          setTimeout(() => {
+            s.dataset.nudging = 1; s.style.scrollSnapType = 'none';
+            s.scrollTo({ left: 70, behavior: 'smooth' });
+            setTimeout(() => { s.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { s.style.scrollSnapType = ''; delete s.dataset.nudging; }, 500); }, 550);
+          }, 450);
+        }), { threshold: 0.75 });
+        document.querySelectorAll('.roll').forEach(s => nudge.observe(s));
       }
 
       // ---------- the time and weather there, right now ----------
@@ -1458,7 +1539,8 @@
         const box = art.getBoundingClientRect();
         const rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height, cx: r.left - box.left + r.width / 2 }; };
         const dd = rel(art.querySelector('.doodle')), card = rel(art.querySelector('.entry'));
-        const pics = [...art.querySelectorAll('.rest .polaroid, .rest .frame')];
+        const pics = [...art.querySelectorAll('.rest .polaroid, .rest .frame')]
+          .filter(() => !window.matchMedia('(max-width: 760px)').matches);   // on phones the photos are a carousel above the card
         const order = pics.map(el => ({ el, r: rel(el) })).sort((a, b) => b.r.cx - a.r.cx);   // right to left
         // where the path goes: out of Geisel, down past the card, then weaving along the tops of the pictures
         const edge = Math.min(card.x + card.w + 16, box.width + 6);   // just outside the card, so the writing stays readable
@@ -1466,6 +1548,7 @@
         order.forEach((o, i) => pts.push([o.r.cx + (i ? 0 : o.r.w * 0.15), o.r.y + (i % 2 ? -34 : 38)]));
         const last = order[order.length - 1];
         if (last) pts.push([last.r.x + last.r.w * 0.28, last.r.y + 40]);
+        else pts.push([card.x + card.w * 0.4, card.y + card.h + 44], [card.x + card.w * 0.15, card.y + card.h + 20]);   // phones: curl up under the card
         // smooth it into S-curves (Catmull-Rom through the points)
         let d = `M${pts[0][0]},${pts[0][1]}`;
         for (let i = 0; i < pts.length - 1; i++) {
