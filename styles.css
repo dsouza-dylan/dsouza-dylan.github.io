@@ -72,9 +72,15 @@ header {
   z-index: 10;
 }
 
-.logo h1 {
+.logo h1,
+.logo .logo-name {
+  display: block;
   margin: 0;
   color: white;
+  font-family: 'Sofia Sans', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: 1px;
 }
 
 .logo a {
@@ -2194,3 +2200,43 @@ header.scrolled {
     font-size: 1rem;
   }
 }
+
+/* =====================================================================
+   Site-wide nav and footer (Dec 2026 redesign). Kept last so it wins.
+   ===================================================================== */
+/* ---------- Nav bar: sea glass, a shoreline, and a bit of coral ---------- */
+header { position: relative; z-index: 20; background: #d5e5e6; color: #1a1a1a; padding: 18px 0 20px; }
+header::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'%3E%3Cpath d='M0 0 V1 C 27 1, 23 7, 50 7 S 73 1, 100 1 V0 Z' fill='%23d5e5e6'/%3E%3Cpath d='M0 1 C 27 1, 23 7, 50 7 S 73 1, 100 1' fill='none' stroke='%232b6f9e' stroke-width='1.6' stroke-linecap='butt'/%3E%3C/svg%3E") repeat-x 0 0 / 100px 8px; pointer-events: none;
+}
+header.scrolled { box-shadow: none; }
+.logo a { display: flex; align-items: center; gap: 0.55rem; }
+.logo h1, .logo .logo-name { color: #1a1a1a; font-family: 'Sofia Sans', sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+.logo-coral { width: 38px; height: 38px; flex: none; overflow: visible; transform-origin: 50% 95%; transition: transform 0.4s ease; }
+.logo-coral .coral-o { fill: none; stroke: #1a1a1a; stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; }
+.logo-coral .coral-f { fill: none; stroke: #ec8a6a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.logo a:hover .logo-coral { transform: rotate(-6deg); }
+#nav-list li a {
+  color: #2a2a2a; font-weight: 500; padding: 4px 1px 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 12 1, 18 8, 30 4 S 50 2, 58 4' fill='none' stroke='%23d0603e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 7px; transition: background-size 0.3s ease, color 0.2s ease;
+}
+#nav-list li a:hover, #nav-list li a:focus-visible, #nav-list li a.active-nav { color: #1a1a1a; background-size: 100% 7px; }
+#nav-list li a.active-nav { border-bottom: 0; padding-bottom: 8px; }
+.hamburger { color: #1a1a1a !important; }
+#mobile-menu-overlay { background: rgba(213, 229, 230, 0.98); }
+.overlay-menu a { color: #1a1a1a; font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -0.01em; }
+.overlay-menu a:hover, .overlay-menu a.active-nav { color: #d0603e; }
+@media (max-width: 800px) { .logo-coral { width: 32px; height: 32px; } }
+
+/* ---------- Footer: matches the nav ---------- */
+footer { position: relative; background: #d5e5e6; color: #2a2a2a; padding: 26px 5vw 26px; }
+footer::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'%3E%3Cpath d='M0 1 C 27 1, 23 7, 50 7 S 73 1, 100 1 V8 H0 Z' fill='%23d5e5e6'/%3E%3Cpath d='M0 1 C 27 1, 23 7, 50 7 S 73 1, 100 1' fill='none' stroke='%232b6f9e' stroke-width='1.6' stroke-linecap='butt'/%3E%3C/svg%3E") repeat-x 0 0 / 100px 8px; pointer-events: none;
+}
+footer p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; color: #4a5a5e; margin-bottom: 14px; }
+.social-links { gap: 26px; }
+.social-icon { color: #1a1a1a; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem; font-weight: 500; }
+.social-icon i { font-size: 1.25rem; }
+.social-icon:hover { color: #d0603e; }

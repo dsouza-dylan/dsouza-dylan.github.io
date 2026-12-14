@@ -1,36 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hi, I'm Dylan. I'm an undergraduate data science student at UC San Diego, inspired by the natural world and how we interpret it through data.">
     <title>Home | Dylan Dsouza</title>
+    <meta name="description" content="Hi, I'm Dylan. I'm a data science student at UC San Diego, inspired by the natural world and how we interpret it through data.">
+    <link rel="canonical" href="https://dylandsouza.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dylan Dsouza">
+    <meta property="og:title" content="Dylan Dsouza">
+    <meta property="og:description" content="Hi, I'm Dylan. I'm a data science student at UC San Diego, inspired by the natural world and how we interpret it through data.">
+    <meta property="og:url" content="https://dylandsouza.com/">
+    <meta property="og:image" content="https://dylandsouza.com/assets/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dylan Dsouza in a forest, with the words: Hi, I&rsquo;m Dylan. Nature speaks in data. I&rsquo;m here to translate.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://dylandsouza.com/#website",
+          "url": "https://dylandsouza.com/",
+          "name": "Dylan Dsouza",
+          "publisher": {
+            "@id": "https://dylandsouza.com/#dylan"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://dylandsouza.com/#dylan",
+          "name": "Dylan Dsouza",
+          "url": "https://dylandsouza.com/",
+          "image": "https://dylandsouza.com/assets/aboutpic.webp",
+          "description": "Data science student at UC San Diego, drawn to patterns in nature.",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of California San Diego",
+            "url": "https://ucsd.edu/"
+          },
+          "knowsAbout": [
+            "Data science",
+            "Data visualization",
+            "Machine learning",
+            "Photography"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/dsouza-dylan",
+            "https://github.com/dsouza-dylan",
+            "https://dylanblogs.medium.com"
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,800&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 34 37'%3E%3Cpath d='M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z' fill='%23c9bda4' stroke='%231a1a1a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%231a1a1a' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%23ec8a6a' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <style>
+      :root { --paper: #fbf9f3; --page: #f1eee6; --red: #b8432f; --blue: #2b6f9e; --green: #55843a; }
+      body.notebook { background-color: var(--page); }
+      main.field-main { background: transparent; padding: 4.5rem 5vw 5.5rem; }
+      .field-inner { max-width: 1120px; margin: 0 auto; }
+      .ink { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink.thin { stroke-width: 1.4; }
+      .solid { stroke: none; }
+
+      /* ---------- Cover: the line, said plainly ---------- */
+      .home-cover { max-width: 46rem; }
+      .hello { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.6rem; color: var(--red); margin: 0 0 0.4rem; }
+      .cover-title {
+        font-family: 'Sofia Sans', sans-serif; font-weight: 800;
+        font-size: clamp(2.7rem, 5.4vw, 4.6rem); letter-spacing: -0.03em; line-height: 0.98;
+        margin: 0; color: #1a1a1a; position: relative; display: inline-block;
+      }
+      .cover-doodle { position: absolute; right: -0.95em; top: -0.35em; width: 0.9em; height: 0.9em; transform: rotate(8deg); overflow: visible; }
+      .cover-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; line-height: 1.7; color: #3a3a3a; margin: 1.5rem 0 0; max-width: 36rem; }
+      .cover-sub a { color: var(--red); font-weight: 600; text-decoration: none; white-space: nowrap; border-bottom: 1.5px solid transparent; }
+      .cover-sub a:hover, .cover-sub a:focus-visible { border-bottom-color: var(--red); }
+
+      /* ---------- Contents: one chapter per section ---------- */
+      .contents { margin-top: 5rem; display: grid; gap: 5.5rem; }
+      .chapter { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 4.5rem; align-items: center; }
+      .chapter.flip .preview { order: 2; }
+      .num { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.5rem; color: var(--ink); margin: 0; }
+      .chapter h3 { font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3rem); letter-spacing: -0.02em; line-height: 1; margin: 0.15rem 0 0; color: #1a1a1a; }
+      .chapter h3 a { color: inherit; text-decoration: none; }
+      .rule { display: block; height: 2px; width: 5.5rem; background: var(--ink); margin: 1rem 0 1.1rem; filter: url(#hand-drawn-rule); }
+      .teaser { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem; line-height: 1.7; color: #2a2a2a; margin: 0; max-width: 30rem; }
+      .latest { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; color: #6d675a; margin: 0.9rem 0 0; }
+      .latest a { color: #2a2a2a; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.25); }
+      .latest a:hover, .latest a:focus-visible { border-bottom-color: var(--ink); }
+      .open { display: inline-block; margin-top: 1.1rem; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: var(--ink); text-decoration: none; }
+      .open:hover, .open:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+      .preview { display: block; position: relative; color: inherit; text-decoration: none; }
+      .preview > * { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+
+      /* projects: two taped screenshots */
+      .shots { height: 21rem; }
+      .shot { position: absolute; background: #fff; padding: 9px; box-shadow: 2px 8px 22px rgba(40, 35, 20, 0.16); }
+      .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #e9e5da; }
+      .shot::before { content: ''; position: absolute; top: -11px; left: 50%; width: 88px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 245, 215, 0.82); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+      .shot.back { width: 62%; right: 2%; top: 0; transform: rotate(4deg); }
+      .shot.front { width: 74%; left: 0; bottom: 0; transform: rotate(-2deg); }
+      .preview:hover .shot.front, .preview:focus-visible .shot.front { transform: rotate(0deg) translateY(-6px); box-shadow: 4px 14px 30px rgba(40, 35, 20, 0.22); }
+      .preview:hover .shot.back, .preview:focus-visible .shot.back { transform: rotate(6deg) translate(6px, -4px); }
+
+      /* blog: one clipping */
+      .clipping { position: relative; width: min(30rem, 100%); margin: 0 auto; filter: drop-shadow(2px 8px 14px rgba(40, 35, 20, 0.16)); }
+      .clipping .paper { background: #f6f2e7; padding: 1.4rem 1.5rem 1.3rem; font-family: 'Source Serif 4', Georgia, serif; color: #1f1d19; transform: rotate(1.4deg); transition: transform 0.35s ease; }
+      .clipping::before { content: ''; position: absolute; z-index: 2; top: -10px; left: 18%; width: 84px; height: 22px; transform: rotate(-6deg); background: rgba(255, 245, 215, 0.85); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+      .clipping h4 { font-weight: 800; font-size: 1.7rem; line-height: 1.05; margin: 0 0 0.55rem; letter-spacing: -0.01em; }
+      .clipping .byline { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6558; border-top: 1px solid #c9c2b1; border-bottom: 1px solid #c9c2b1; padding: 0.3rem 0; margin: 0 0 0.8rem; }
+      .clipping img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+      .clipping p { font-size: 0.98rem; line-height: 1.45; margin: 0.8rem 0 0; }
+      .preview:hover .clipping .paper, .preview:focus-visible .clipping .paper { transform: rotate(0deg) translateY(-6px); }
+      .preview:hover .clipping img, .preview:focus-visible .clipping img { filter: none; opacity: 1; }
+      @media (hover: none) { .clipping img { filter: none; opacity: 1; } }
+
+      /* photography: a small pile of prints */
+      .pile { height: 22rem; }
+      .pp { position: absolute; width: 46%; background: #fff; padding: 9px 9px 34px; box-shadow: 2px 8px 20px rgba(40, 35, 20, 0.18); }
+      .pp img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #e9e5da; }
+      .pp span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: 'Caveat', cursive; font-size: 1.2rem; color: #333; }
+      .pp:nth-child(-n+2) span { display: none; }
+      .pp:nth-child(1) { left: 2%; top: 6%; transform: rotate(-7deg); }
+      .pp:nth-child(2) { left: 50%; top: 0; transform: rotate(5deg); }
+      .pp:nth-child(3) { left: 27%; top: 14%; transform: rotate(-1deg); z-index: 2; }
+      .preview:hover .pp:nth-child(1), .preview:focus-visible .pp:nth-child(1) { transform: rotate(-10deg) translateX(-10px); }
+      .preview:hover .pp:nth-child(2), .preview:focus-visible .pp:nth-child(2) { transform: rotate(8deg) translateX(10px); }
+      .preview:hover .pp:nth-child(3), .preview:focus-visible .pp:nth-child(3) { transform: rotate(0deg) translateY(-8px); }
+
+      .motion .rise { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .motion .rise.in { opacity: 1; transform: none; }
+
+      @media (max-width: 860px) {
+        main.field-main { padding: 2.6rem 1.2rem 4rem; }
+        .contents { margin-top: 3.4rem; gap: 4rem; }
+        .chapter { grid-template-columns: 1fr; gap: 1.6rem; }
+        .chapter.flip .preview { order: 0; }
+        .shots { height: 15rem; }
+        .pile { height: 17rem; max-width: 24rem; margin: 0 auto; width: 100%; }
+        .clipping h4 { font-size: 1.45rem; }
+        .cover-sub { font-size: 1rem; }
+        .hello { font-size: 1.4rem; }
+      }
+      @media (max-width: 560px) { .cover-title { font-size: 2.35rem; } .cover-doodle { display: none; } }
+      @media (max-width: 420px) { .shots { height: 13rem; } .pile { height: 15rem; } }
+
+      /* ---------- Hero: full screen, flowing into the paper ---------- */
+      main.home-main { padding: 0; background: transparent; }
+      .hero { position: relative; height: calc(100svh - 92px); min-height: 540px; overflow: hidden; background: #2b3327; color: #fff; }
+      .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+      .hero::before { content: ''; position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(90deg, rgba(14, 18, 12, 0.74) 0%, rgba(14, 18, 12, 0.5) 36%, rgba(14, 18, 12, 0.08) 66%, rgba(14, 18, 12, 0) 100%); }
+      .hero-text { position: absolute; z-index: 2; left: 7vw; top: 50%; transform: translateY(-52%); max-width: 52rem; }
+      .ln { display: block; white-space: nowrap; }
+      .hero .hello { color: #ffcf9e; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.7rem; margin: 0 0 0.5rem; }
+      .hero h1 { font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.7rem); line-height: 1; letter-spacing: -0.03em; margin: 0; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.25); }
+      .hero .sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; line-height: 1.7; color: rgba(255,255,255,0.9); margin: 1.4rem 0 0; max-width: 31rem; }
+      .hero-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; list-style: none; padding: 0; margin: 1.8rem 0 0; }
+      .hero-links a { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.75rem; color: #fff; text-decoration: none; padding-bottom: 6px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8'%3E%3Cpath d='M1 5 C 8 1, 14 7, 21 4 S 34 1, 40 5 S 52 7, 59 3' fill='none' stroke='%23ffcf9e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 8px;
+        transition: background-size 0.3s ease; }
+      .hero-links a::after { content: ' \2192'; }
+      .hero-links a:hover, .hero-links a:focus-visible { background-size: 100% 8px; }
+      .hero-edge { position: absolute; z-index: 3; left: 0; right: 0; bottom: -1px; width: 100%; height: 24px; }
+      .scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 38px; transform: translateX(-50%); font-family: 'Caveat', cursive; font-size: 1.35rem; color: rgba(255,255,255,0.85); text-decoration: none; text-align: center; line-height: 1; }
+      .scroll-cue svg { display: block; width: 22px; height: 26px; margin: 0.2rem auto 0; }
+      .motion .hero-text > * { opacity: 0; transform: translateY(12px); animation: heroIn 0.9s ease forwards; }
+      .motion .hero-text > *:nth-child(2) { animation-delay: 0.15s; } .motion .hero-text > *:nth-child(3) { animation-delay: 0.3s; } .motion .hero-text > *:nth-child(4) { animation-delay: 0.45s; }
+      @keyframes heroIn { to { opacity: 1; transform: none; } }
+      .below { padding: 5rem 5vw 5.5rem; }
+      .below .contents { margin-top: 0; }
+      @media (max-width: 860px) {
+        .hero { height: calc(100svh - 96px); min-height: 520px; }
+        .hero .bg { object-position: 68% 50%; }
+        .hero::before { background: linear-gradient(180deg, rgba(14,18,12,0.15) 0%, rgba(14,18,12,0.35) 40%, rgba(14,18,12,0.82) 100%); }
+        .hero-text { left: 1.3rem; right: 1.3rem; top: auto; bottom: 4.2rem; transform: none; }
+        .hero h1 { font-size: clamp(1.75rem, 9vw, 2.6rem); }
+        .hero .hello { font-size: 1.45rem; }
+        .hero .sub { font-size: 0.98rem; margin-top: 1rem; }
+        .hero-links { gap: 0.1rem 1.2rem; margin-top: 1.1rem; }
+        .hero-links a { font-size: 1.5rem; }
+        .scroll-cue { display: none; }
+        .below { padding: 3.2rem 1.2rem 4rem; }
+      }
+      .objects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; align-items: end; margin-top: 2rem; }
+      .obj { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; }
+      .obj .preview { width: 100%; }
+      .obj .label { margin-top: 1.2rem; text-align: center; }
+      .obj .label b { display: block; font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.01em; color: #1a1a1a; }
+      .obj .label span { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; color: var(--ink); }
+      .obj:hover .label b, .obj:focus-visible .label b { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+      .obj .shots { height: 12.5rem; }
+      .obj .pile { height: 13.5rem; }
+      .obj .clipping { width: 88%; }
+      .obj .clipping img { aspect-ratio: 16 / 7; }
+      .obj .clipping .paper { padding: 1.1rem 1.2rem 1rem; }
+      .obj .clipping h4 { font-size: 1.35rem; }
+      .obj .clipping p { font-size: 0.9rem; }
+      .obj:hover .shot.front, .obj:focus-visible .shot.front { transform: rotate(0deg) translateY(-6px); box-shadow: 4px 14px 30px rgba(40, 35, 20, 0.22); }
+      .obj:hover .shot.back, .obj:focus-visible .shot.back { transform: rotate(6deg) translate(6px, -4px); }
+      .obj:hover .clipping .paper, .obj:focus-visible .clipping .paper { transform: rotate(0deg) translateY(-6px); }
+      .obj:hover .clipping img, .obj:focus-visible .clipping img { filter: none; opacity: 1; }
+      .obj:hover .pp:nth-child(1), .obj:focus-visible .pp:nth-child(1) { transform: rotate(-10deg) translateX(-10px); }
+      .obj:hover .pp:nth-child(2), .obj:focus-visible .pp:nth-child(2) { transform: rotate(8deg) translateX(10px); }
+      .obj:hover .pp:nth-child(3), .obj:focus-visible .pp:nth-child(3) { transform: rotate(0deg) translateY(-8px); }
+
+      .hero { height: calc(100svh - 92px - 7rem); min-height: 500px; }
+      .hero-text { top: 42%; }
+      .hero .sub a { color: #ffcf9e; font-weight: 600; text-decoration: none; white-space: nowrap; }
+      .hero .sub a:hover, .hero .sub a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+      .desk-over { position: relative; z-index: 4; max-width: 1180px; margin: -13rem auto 0; padding: 0 5vw 5rem; }
+      .desk-over .obj .label { margin-top: 1.4rem; }
+      .obj .shots { height: 14rem; } .obj .pile { height: 15rem; }
+      .shot, .pp { box-shadow: 3px 12px 28px rgba(10, 12, 8, 0.35); }
+      .desk-over .clipping { filter: drop-shadow(3px 12px 18px rgba(10, 12, 8, 0.32)); }
+      .motion .desk-over .obj { opacity: 0; transform: translateY(26px); animation: heroIn 0.9s ease forwards; }
+      .motion .desk-over .obj:nth-child(1) { animation-delay: 0.5s; } .motion .desk-over .obj:nth-child(2) { animation-delay: 0.65s; } .motion .desk-over .obj:nth-child(3) { animation-delay: 0.8s; }
+      @media (max-width: 860px) {
+        .hero { height: calc(100svh - 96px - 5rem); min-height: 480px; }
+        .hero-text { top: auto; bottom: 7.5rem; }
+        .desk-over { margin-top: -6rem; padding: 0 1.2rem 4rem; }
+        .objects { grid-template-columns: 1fr; gap: 3.2rem; }
+        .obj .pile { max-width: 22rem; }
+      }
+
+      .hero h1.hi { font-size: clamp(3.2rem, 7.2vw, 6.6rem); line-height: 0.95; }
+      .hero .tagline { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.15; color: #ffcf9e; margin: 0.7rem 0 0; }
+      .hero .sub.short { margin-top: 0.9rem; font-size: 1.02rem; max-width: 34rem; }
+      .hero .sub a { color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; border-bottom: 1.5px solid rgba(255, 207, 158, 0.8); }
+      .hero .sub a:hover, .hero .sub a:focus-visible { border-bottom-color: #fff; }
+      @media (max-width: 860px) { .hero h1.hi { font-size: clamp(2.6rem, 13vw, 3.6rem); } .hero .tagline { font-size: clamp(1.2rem, 5.6vw, 1.55rem); } .hero .sub.short { font-size: 0.95rem; } }
+    </style>
 </head>
-<body class="home-page">
+<body class="notebook">
+    <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <defs>
+            <filter id="hand-drawn">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" seed="5"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="hand-drawn-rule" x="-5%" y="-50%" width="110%" height="200%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="8"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
     <header>
         <div class="header-container">
-            <button class="hamburger" id="hamburger">&#9776;</button>
-
+            <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
             <div id="mobile-menu-overlay">
                 <ul class="overlay-menu">
                   <li><a href="about.html">About Me</a></li>
                   <li><a href="data-projects.html">Data Projects</a></li>
                   <li><a href="blog.html">Blog</a></li>
                   <li><a href="photography.html">Photography</a></li>
-                  
                 </ul>
-              </div>
-
-            <div class="logo">
-                <a href="index.html">
-                    <h1>Dylan Dsouza</h1>
-                </a>
             </div>
-
+            <div class="logo"><a href="index.html"><svg class="logo-coral" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z" fill="#c9bda4" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path class="coral-o" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <path class="coral-f" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <circle cx="15" cy="6" r="1.6" fill="none" stroke="#2b6f9e" stroke-width="1.2"/><circle cx="17.5" cy="2.6" r="1.1" fill="none" stroke="#2b6f9e" stroke-width="1.1"/>
+                </svg><span class="logo-name">Dylan Dsouza</span></a></div>
             <nav>
                 <ul id="nav-list">
                     <li><a href="about.html">About Me</a></li>
@@ -42,147 +286,81 @@
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h2>Hi, I'm Dylan.</h2>
-                <p class="fade-in">Nature speaks in data — I'm here to translate.</p>
-                <a href="#data-projects" class="cta-btn portfolio">Data Projects</a>
-                <a href="#blog" class="cta-btn blog">Blog</a>
-                <a href="#photography" class="cta-btn photography">Photography</a>
-            </div>
-        </section>
-
-        <div class="main-sections" id="data-projects">
-            <h2>Data Projects</h2>
-            <div class="project-grid">
-              <div class="project-card-idx">
-                <img src="project-thumbnails/ucsd-walkability-thumbnail.png" alt="Is UCSD Walkable? project preview" class="project-img" />
-                <div class="project-info">
-                  <h3>🔱 Is UCSD Walkable?</h3>
-                  <p>Is UCSD Walkable? is a scrollytelling data story exploring walking distances across UC San Diego's eight colleges, built with Leaflet, D3.js, and Scrollama, revealing how your college determines your relationship with everything on campus.</p>
-                  <div class="project-links">
-                    <a href="https://github.com/dsouza-dylan/ucsd-walkability" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://dylandsouza.com/ucsd-walkability/" class="readmore-link" target="_blank">View Project →</a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-card-idx">
-                <img src="project-thumbnails/palmyra-restoration-thumbnail.png" alt="The Palmyra Restoration Experiment project preview" class="project-img" />
-                <div class="project-info">
-                  <h3>🐟 Palmyra Restoration Experiment</h3>
-                  <p>The Palmyra Restoration Experiment tracks a decade of benthic community monitoring across five coral restoration treatments at Palmyra Atoll, examining how transplantation design shapes long-term recovery trajectories and bleaching resilience through the 2023–2024 global coral bleaching event.</p>
-                  <div class="project-links">
-                    <a href="https://github.com/dsouza-dylan/palmyra-restoration" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://dylandsouza.com/palmyra-restoration/" class="readmore-link" target="_blank">View Project →</a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-card-idx">
-                <img src="project-thumbnails/america-on-fire-thumbnail.png" alt="America on Fire project preview" class="project-img" />
-                <div class="project-info">
-                  <h3>🔥 America on Fire</h3>
-                  <p>An interactive data visualization of U.S. wildfires in 2024 built with D3.js and NASA MODIS data, highlighting spatial patterns, seasonality, and unexpected hotspots.</p>
-                  <div class="project-links">
-                    <a href="https://github.com/dsouza-dylan/america-on-fire" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://dylandsouza.com/america-on-fire/" class="readmore-link" target="_blank">View Project →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="see-all-link">
-                <a href="data-projects.html">See All Data Projects →</a>
-            </div>
+    <main class="home-main page-fade">
+      <section class="hero">
+        <img class="bg" src="assets/hero-1400.webp" srcset="assets/hero-800.webp 800w, assets/hero-1400.webp 1400w, assets/hero-2000.webp 2000w" sizes="100vw" alt="Dylan in a forest, looking at a moss-covered tree" fetchpriority="high">
+        <div class="hero-text">
+          <h1 class="hi">Hi, I&rsquo;m Dylan.</h1>
+          <p class="tagline">Nature speaks in data. I&rsquo;m here to translate.</p>
+          <p class="sub short">I study data science at UC San Diego. I also like to write and take photos. <a href="about.html">More about me &rarr;</a></p>
         </div>
-
-        <div class="main-sections blog-section" id="blog">
-            <h2>Blog</h2>
-            <div class="blog-preview-grid">
-                <div class="blog-card">
-                <img src="blog-thumbnails/web/enso.webp" alt="ENSOcast blog cover" class="blog-image" />
-                <div class="blog-card-body">
-                <h3>Predicting El Niño with ML</h3>
-                <p>Leveraging decades of climate data to create ENSOcast, an accessible tool for understanding El Niño–Southern Oscillation.</p>
-                <a href="https://dylanblogs.medium.com/ensocast-predicting-el-ni%C3%B1o-with-machine-learning-5d078ff2b8d6" target="_blank">Read More →</a>
-                </div>
-                </div>
-
-                <div class="blog-card">
-                <img src="blog-thumbnails/web/wildfires.webp" alt="Wildfire blog cover" class="blog-image" />
-                <div class="blog-card-body">
-                <h3>Data Science for Wildfire Management</h3>
-                <p>Understanding how artificial intelligence can be leveraged to detect and predict wildfire spread within the United States.</p>
-                <a href="https://medium.com/ds3ucsd/harnessing-data-science-for-wildfire-management-9d46d41b8d7c">Read More →</a>
-                </div>
-                </div>
-
-                <div class="blog-card">
-                <img src="blog-thumbnails/web/coral.webp" alt="Coral reefs blog cover" class="blog-image" />
-                <div class="blog-card-body">
-                <h3>Rebuilding Coral Reefs with Data</h3>
-                <p>Transforming coral reef restoration through predictive modeling and photomosaic technology.</p>
-                <a href="https://dylanblogs.medium.com/rebuilding-coral-reefs-with-data-e7f560148477" target="_blank">Read More →</a>
-                </div>
-                </div>
+        <svg class="hero-edge" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C 50 4, 100 4, 150 12 S 250 20, 300 12 S 400 4, 450 12 S 550 20, 600 12 S 700 4, 750 12 S 850 20, 900 12 S 1000 4, 1050 12 S 1150 20, 1200 12 V24 H0 Z" fill="#f1eee6"/><path d="M0 12 C 50 4, 100 4, 150 12 S 250 20, 300 12 S 400 4, 450 12 S 550 20, 600 12 S 700 4, 750 12 S 850 20, 900 12 S 1000 4, 1050 12 S 1150 20, 1200 12" fill="none" stroke="#2b6f9e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      </section>
+      <section class="desk-over">
+        <div class="objects">
+          <a class="obj" href="data-projects.html" style="--ink: var(--blue)">
+            <div class="preview shots">
+              <div class="shot back"><img src="project-thumbnails/web/palmyra-restoration-thumbnail.webp" alt="" loading="lazy"></div>
+              <div class="shot front"><img src="project-thumbnails/web/tideline-thumbnail.webp" alt="Tideline project" loading="lazy"></div>
             </div>
-            <div class="see-all-link">
-                <a href="blog.html">See All Blog Posts →</a>
+            <div class="label"><b>Data Projects</b><span>I enjoy visualizing data &rarr;</span></div>
+          </a>
+          <a class="obj" href="blog.html" style="--ink: var(--red)">
+            <div class="preview">
+              <div class="clipping"><div class="paper" id="clip-paper">
+                <h4>Is UCSD Walkable?</h4>
+                <div class="byline">June 2, 2026</div>
+                <img src="blog-thumbnails/web/walkable.webp" alt="" loading="lazy">
+                <p>A data-driven look at how campus geography shapes student life.</p>
+              </div></div>
             </div>
+            <div class="label"><b>Blog</b><span>I write occasionally &rarr;</span></div>
+          </a>
+          <a class="obj" href="photography.html" style="--ink: var(--green)">
+            <div class="preview pile">
+              <div class="pp"><img src="photos/web/bombay-2-md.webp" alt="" loading="lazy"><span>Bombay</span></div>
+              <div class="pp"><img src="photos/web/seattle-4-md.webp" alt="" loading="lazy"><span>Seattle</span></div>
+              <div class="pp"><img src="photos/web/sio-2-md.webp" alt="" loading="lazy"><span>Scripps</span></div>
+            </div>
+            <div class="label"><b>Photography</b><span>proof I touch grass &rarr;</span></div>
+          </a>
         </div>
-
-        <div class="main-sections photography-section" id="photography">
-            <h2>Photography</h2>
-            <div class="photo-preview-grid">
-                <div class="photo-card">
-                    <img src="photos/index-1.jpg" alt="Bandra-Worli Sea Link" class="photo-image" />
-                    <h3>Bandra-Worli Sea Link</h3>
-                    <p>As morning mist weaves through the iconic bridge, the seamless union of city and sea comes to life.</p>
-                </div>
-
-                <div class="photo-card">
-                    <img src="photos/index-2.jpg" alt="Scripps Pier" class="photo-image" />
-                    <h3>Scripps Pier</h3>
-                    <p>Nothing like the pier at golden hour. The light hits the water just right. Worth it every single time.</p>
-                </div>
-
-                <div class="photo-card">
-                    <img src="photos/index-3.jpg" alt="La Jolla Overlook" class="photo-image" />
-                    <h3>La Jolla Overlook</h3>
-                    <p>From the elevated slopes of Mount Soledad, the setting sun casts a warm glow over La Jolla.</p>
-                </div>
-
-                <div class="photo-card">
-                    <img src="photos/index-4.jpg" alt="Sunset Pause" class="photo-image" />
-                    <h3>Sunset Pause</h3>
-                    <p>Cars parked, the Pacific Ocean in the background — a tranquil moment as the sun bids the day goodbye. </p>
-                </div>
-            </div>
-
-            <div class="see-all-link">
-                <a href="photography.html">See All Photos →</a>
-            </div>
-        </div>
-
+      </section>
     </main>
 
     <footer>
         <div class="footer-container">
             <p>&copy; 2026 Dylan Dsouza | All Rights Reserved</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon">
-                    <i class="fab fa-medium"></i> Medium
-                </a>
+                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon"><i class="fab fa-medium"></i> Medium</a>
             </div>
         </div>
     </footer>
 
-
     <script src="script.js"></script>
+    <script>
+    (function () {
+      'use strict';
+      // the clipping's torn edges, same as on the blog page
+      const paper = document.getElementById('clip-paper');
+      if (paper) {
+        let s = 7 * 9301 + 49297; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+        const pts = [];
+        for (let x = 0; x <= 100; x += 2.5) pts.push(`${x}% ${(r() * 0.9).toFixed(2)}%`);
+        for (let y = 2; y <= 100; y += 2) pts.push(`${(100 - r() * 1.1).toFixed(2)}% ${y}%`);
+        for (let x = 100; x >= 0; x -= 2.5) pts.push(`${x}% ${(100 - r() * 0.9).toFixed(2)}%`);
+        for (let y = 98; y >= 2; y -= 2) pts.push(`${(r() * 1.1).toFixed(2)}% ${y}%`);
+        paper.style.clipPath = `polygon(${pts.join(',')})`;
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      document.body.classList.add('motion');
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rise').forEach(el => io.observe(el));
+    })();
+    </script>
 </body>
 </html>

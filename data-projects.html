@@ -1,217 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Projects | Dylan Dsouza</title>
+    <meta name="description" content="Data projects by Dylan Dsouza: interactive maps, dashboards and models.">
+    <link rel="canonical" href="https://dylandsouza.com/data-projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dylan Dsouza">
+    <meta property="og:title" content="Data Projects | Dylan Dsouza">
+    <meta property="og:description" content="Data projects by Dylan Dsouza: interactive maps, dashboards and models.">
+    <meta property="og:url" content="https://dylandsouza.com/data-projects.html">
+    <meta property="og:image" content="https://dylandsouza.com/assets/og/data-projects.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A wall of screenshots from Dylan Dsouza&rsquo;s data projects.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 34 37'%3E%3Cpath d='M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z' fill='%23c9bda4' stroke='%231a1a1a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%231a1a1a' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%23ec8a6a' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <style>
+      :root { --paper: #fbf9f3; --page: #f1eee6; --red: #b8432f; --blue: #2b6f9e; --marker: #d0402a; }
+      body.notebook { background-color: var(--page); }
+      main.field-main { background: transparent; padding: 3.5rem 5vw 5.5rem; }
+      .field-inner { max-width: 1180px; margin: 0 auto; }
+      @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+      .ink { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink.thin { stroke-width: 1.4; }
+      .solid { stroke: none; }
+      .cover { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3.5rem; align-items: center; }
+      .cover-title { position: relative; display: inline-block; font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 4.6vw, 4rem); letter-spacing: -0.03em; line-height: 0.95; margin: 0; color: #1a1a1a; }
+      .cover-title .tt { position: relative; }
+      .cover-doodle { position: absolute; right: -1.02em; top: -0.55em; width: 0.92em; height: 0.8em; transform: rotate(10deg); overflow: visible; color: #2a2a2a; }
+      .cover-doodle .ink { stroke-width: 1.9; } .cover-doodle .ink.thin { stroke-width: 1.2; }
+      .cover-line { font-family: 'Caveat', cursive; font-size: 1.75rem; line-height: 1.2; color: #444; margin: 0.9rem 0 0; text-wrap: balance; }
+      .cover-hint { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.6rem; color: #1a1a1a; margin: 1.1rem 0 0; display: flex; justify-content: flex-end; align-items: center; gap: 0.15rem; white-space: nowrap; }
+      .cover-hint span { transform: translate(-6px, -5px); }
+      .cover-hint svg { flex: none; width: 190px; height: 60px; margin-right: -8.2rem; margin-top: 1.1rem; color: #1a1a1a; overflow: visible; }
+      .live { display: flex; align-items: center; gap: 0.45rem; }
+      .live .blink { width: 7px; height: 7px; border-radius: 50%; background: #2f9e5b; flex: none; animation: blink 1.6s ease-in-out infinite; }
+      @keyframes blink { 50% { opacity: 0.25; } }
+      .picked { animation: picked 1.8s ease; }
+      @keyframes picked { 0%, 60% { filter: drop-shadow(0 0 14px rgba(244, 201, 93, 0.95)); } 100% { filter: none; } }
+      .motion .rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .motion .rise.in { opacity: 1; transform: none; }
+      @media (max-width: 860px) {
+        .cover { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+        .cover-text { text-align: center; }
+        .cover-hint { align-items: center; justify-content: center; gap: 0.3rem; }
+        .cover-hint span { transform: none; }
+        .cover-hint svg { flex: none; width: 64px; height: 40px; margin: 1.2rem 0 0; transform: rotate(62deg); }
+      }
+      @media (max-width: 760px) {
+        main.field-main { padding: 2.2rem 1.1rem 4rem; }
+        .cover-title { font-size: 2.8rem; }
+        .cover-line { font-size: 1.5rem; }
+      }
+
+      .cover-plain { max-width: 40rem; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem 4.5rem; margin-top: 4rem; }
+      .proj { scroll-margin-top: 110px; }
+      .shot { position: relative; display: block; background: #fff; padding: 10px; box-shadow: 2px 8px 22px rgba(40, 35, 20, 0.14); transform: rotate(var(--t)); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+      .shot::before { content: ''; position: absolute; top: -11px; left: 50%; width: 92px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 245, 215, 0.82); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+      .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #e9e5da; }
+      .shot:hover, .shot:focus-visible { transform: rotate(0deg) translateY(-4px); box-shadow: 4px 14px 30px rgba(40, 35, 20, 0.2); }
+      .proj .text { padding: 1.5rem 0.2rem 0; }
+      .proj .when { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.25rem; color: var(--blue); margin: 0; }
+      .proj h3 { font-family: 'Sofia Sans', sans-serif; font-weight: 800; font-size: 1.65rem; letter-spacing: -0.01em; line-height: 1.1; margin: 0.1rem 0 0; }
+      .proj h3 a { color: #1a1a1a; text-decoration: none; }
+      .proj h3 a:hover, .proj h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+      .proj .blurb { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; line-height: 1.65; color: #2f2f2f; margin: 0.6rem 0 0; }
+      .proj .live { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; color: #3a3a3a; margin: 0.6rem 0 0; }
+      .proj .foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed rgba(0, 0, 0, 0.16); font-family: 'Plus Jakarta Sans', sans-serif; }
+      .proj .made { font-size: 0.8rem; color: #7a7466; margin: 0; }
+      .proj .links { display: flex; gap: 1.1rem; flex: none; font-size: 0.88rem; font-weight: 600; }
+      .proj .links a { color: #2a2a2a; text-decoration: none; border-bottom: 1.5px solid transparent; white-space: nowrap; }
+      .proj .links a i { margin-right: 0.3rem; }
+      .proj .links a:hover, .proj .links a:focus-visible { border-bottom-color: var(--blue); }
+      .proj .links a.go { color: var(--blue); }
+      .later { margin: 5.5rem 0 0; text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: #6d675a; }
+      .later b { color: #2a2a2a; }
+      @media (max-width: 860px) {
+        .grid { grid-template-columns: minmax(0, 1fr); gap: 3.6rem; margin-top: 2.8rem; }
+        .cover-plain { text-align: center; margin: 0 auto; }
+        .proj .foot { flex-direction: column; gap: 0.5rem; }
+        .later { margin-top: 4rem; font-size: 1.3rem; }
+      }
+
+      /* three: a tighter grid, more at a glance */
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 2.8rem; }
+      .shot { padding: 8px; }
+      .shot::before { width: 72px; height: 18px; top: -9px; }
+      .proj .text { padding-top: 1.2rem; }
+      .proj h3 { font-size: 1.35rem; }
+      .proj .blurb { font-size: 0.9rem; line-height: 1.6; }
+      .proj .foot { flex-direction: column; gap: 0.5rem; }
+      @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .proj h3 { font-size: 1.55rem; } }
+
+      main.field-main { padding-top: 0; overflow-x: clip; }
+      .banner { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: clamp(330px, 42vh, 430px); overflow: hidden; background: #1d2420; display: flex; align-items: center; }
+      .mosaic { position: absolute; inset: -30% -10%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; transform: rotate(-7deg); opacity: 0.55; }
+      .mosaic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 5px solid #fff; display: block; }
+      .motion .mosaic { animation: drift 60s linear infinite alternate; }
+      @keyframes drift { to { transform: rotate(-7deg) translateX(-6%); } }
+      .banner::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20, 26, 22, 0.92) 0%, rgba(20, 26, 22, 0.7) 45%, rgba(20, 26, 22, 0.2) 100%); }
+      .banner-text { position: relative; z-index: 2; width: min(1180px, 90vw); margin: 0 auto; }
+      .banner .cover-title { color: #fff; font-size: clamp(3rem, 5.4vw, 4.8rem); }
+      .banner .cover-doodle { color: #fff; }
+      .banner .cover-line { color: #ffcf9e; font-size: 1.9rem; }
+      .banner-edge { position: absolute; z-index: 3; left: 0; right: 0; bottom: -1px; width: 100%; height: 24px; }
+      @media (max-width: 760px) { .banner { height: 300px; } .mosaic { grid-template-columns: repeat(3, 1fr); } .banner-text { text-align: center; } .banner .cover-line { font-size: 1.5rem; } .mosaic { opacity: 0.4; } .banner::before { background: radial-gradient(ellipse 85% 70% at 50% 50%, rgba(20, 26, 22, 0.9) 0%, rgba(20, 26, 22, 0.72) 60%, rgba(20, 26, 22, 0.5) 100%); } }
+      /* cards: links sit at the bottom, GitHub left and the live link right */
+      .proj { display: flex; flex-direction: column; }
+      .proj .text { flex: 1; display: flex; flex-direction: column; }
+      .proj .foot { margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed rgba(0, 0, 0, 0.16); flex-direction: row !important; }
+      .proj .blurb { margin-bottom: 1rem; }
+      .proj .links { flex: 1; justify-content: space-between; }
+      @media (max-width: 860px) { .shot, .shot:hover, .shot:focus-visible { transform: none; } }
+    </style>
 </head>
-<body>
+<body class="notebook">
+    <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <defs>
+            <filter id="hand-drawn">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" seed="5"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="hand-drawn-rule" x="-5%" y="-50%" width="110%" height="200%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="8"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
     <header>
         <div class="header-container">
-          <button class="hamburger" id="hamburger">&#9776;</button>
-
+            <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
             <div id="mobile-menu-overlay">
                 <ul class="overlay-menu">
                   <li><a href="about.html">About Me</a></li>
                   <li><a href="data-projects.html">Data Projects</a></li>
                   <li><a href="blog.html">Blog</a></li>
                   <li><a href="photography.html">Photography</a></li>
-                  
                 </ul>
-              </div>
-            <div class="logo">
-                <a href="index.html">
-                    <h1>Dylan Dsouza</h1>
-                </a>
             </div>
-
+            <div class="logo"><a href="index.html"><svg class="logo-coral" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z" fill="#c9bda4" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path class="coral-o" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <path class="coral-f" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <circle cx="15" cy="6" r="1.6" fill="none" stroke="#2b6f9e" stroke-width="1.2"/><circle cx="17.5" cy="2.6" r="1.1" fill="none" stroke="#2b6f9e" stroke-width="1.1"/>
+                </svg><span class="logo-name">Dylan Dsouza</span></a></div>
             <nav>
-              <ul id="nav-list">
+                <ul id="nav-list">
                     <li><a href="about.html">About Me</a></li>
                     <li><a href="data-projects.html">Data Projects</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="photography.html">Photography</a></li>
-                    
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="projects-main page-fade">
-        <section class="projects-section">
-          <h2>My Projects</h2>
-          <div class="page-intro">
-              <p>Some things I've built — a mix of modeling, visualizations, and whatever else caught my attention.</p>
+    <main class="field-main page-fade">
+      <div class="field-inner">
+        <section class="banner">
+          <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+          <div class="banner-text">
+            <h1 class="cover-title"><span class="tt">Data Projects<svg class="cover-doodle" viewBox="0 0 48 42" aria-hidden="true">
+                    <rect class="solid" style="fill:#fbf9f3" x="2" y="4" width="34" height="34" rx="2"/>
+                    <path class="solid" style="fill:#2b6f9e" d="M8 32 V22 H13 V32 Z"/>
+                    <path class="solid" style="fill:#c0603a" d="M16 32 V15 H21 V32 Z"/>
+                    <path class="solid" style="fill:#8a4f8f" d="M24 32 V9 H29 V32 Z"/>
+                    <rect class="ink" x="2" y="4" width="34" height="34" rx="2"/>
+                    <path class="ink thin" d="M8 32 V22 H13 V32 M16 32 V15 H21 V32 M24 32 V9 H29 V32 M5 32 H33"/>
+                    <path class="solid" style="fill:#f4c95d" d="M33 30 L44 5 L48 7 L37 32 Z"/>
+                    <path class="ink" d="M33 30 L44 5 L48 7 L37 32 L33 36 Z M44 5 L45.5 1.5 L49.5 3.5 L48 7"/>
+                </svg></span></h1>
+            <p class="cover-line">I enjoy visualizing data. Here&rsquo;s what I&rsquo;ve made so far.</p>
           </div>
-          <div class="project-grid">
-          <div class="project-card">
-            <img src="project-thumbnails/tideline-thumbnail.png" alt="Tideline project preview" class="project-img" />
-            <div class="project-info">
-              <h3>⚓ Tideline</h3>
-              <p>Tideline streams NOAA sensor data from Scripps Pier into Apache Iceberg on S3, surfacing real-time water temperature, wind, and tide conditions alongside 30-day anomaly tracking and a coastal upwelling index for La Jolla's ocean environment.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/tideline" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.tideline.dylandsouza.com/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/public-markets-intelligence-thumbnail.png" alt="Public Market Intelligence project preview" class="project-img" />
-            <div class="project-info">
-              <h3>📈 Public Markets Intelligence</h3>
-              <p>Public Markets Intelligence cross-references live SEC EDGAR filings with real-time market data to surface annual and LTM financial comps for 41 large-cap companies, revealing how trailing earnings and quarterly momentum shift valuation multiples across sectors.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/public-markets-intelligence" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://public-markets-intelligence.streamlit.app" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/fleet-age-thumbnail.png" alt="Who Gets the Old Planes? project preview" class="project-img" />
-            <div class="project-info">
-              <h3>✈️ Who Gets the Old Planes?</h3>
-              <p>Who Gets the Old Planes? cross-references 2.7 million domestic flights with FAA aircraft registration records to map narrowbody fleet age across U.S. airports and states, revealing how geography and market competition, not airline choice, determine how old a plane you board.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/fleet-age" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/fleet-age/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/palmyra-restoration-thumbnail.png" alt="The Palmyra Restoration Experiment project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🐟 Palmyra Restoration Experiment</h3>
-              <p>The Palmyra Restoration Experiment tracks a decade of benthic community monitoring across five coral restoration treatments at Palmyra Atoll, examining how transplantation design shapes long-term recovery trajectories and bleaching resilience through the 2023–2024 global coral bleaching event.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/palmyra-restoration" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/palmyra-restoration/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/ucsd-walkability-thumbnail.png" alt="Is UCSD Walkable? project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🔱 Is UCSD Walkable?</h3>
-              <p>Is UCSD Walkable? is a scrollytelling data story exploring walking distances across UC San Diego's eight colleges, built with Leaflet, D3.js, and Scrollama, revealing how your college determines your relationship with everything on campus.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/ucsd-walkability" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/ucsd-walkability/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/degree-delta-thumbnail.png" alt="DegreeDelta project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🎓 DegreeDelta</h3>
-              <p>DegreeDelta analyzes U.S. census microdata to measure how the income advantage of a college degree varies across states. Using weighted ACS data and state-level aggregation, it estimates the education premium between college-educated and non-college households to reveal geographic differences in the financial return to higher education.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/degree-delta" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/degree-delta/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/sweet-but-healthy-thumbnail.png" alt="Sweet but Healthy? project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🍯 Sweet but Healthy?</h3>
-              <p>Sweet but Healthy? analyzes real-world recipe data from Food.com to measure whether honey-based desserts are nutritionally distinct from sugar-based desserts. Using ingredient-level filtering and statistical testing, it estimates the nutrition premium across calories, sugar, and total fat to reveal whether the health halo around honey holds up.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/sweet-but-healthy" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/sweet-but-healthy/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-            <div class="project-card">
-            <img src="project-thumbnails/next-move-thumbnail.png" alt="NextMove project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🏃 NextMove</h3>
-              <p>NextMove predicts a user's next workout activity using historical fitness tracking data. It models sequential exercise behavior as a multiclass classification problem, leveraging feature engineering, heuristic baselines, and a Random Forest classifier to uncover temporal and physiological patterns in real-world Endomondo logs.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/next-move" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/next-move/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-        <div class="project-card">
-            <img src="project-thumbnails/america-on-fire-thumbnail.png" alt="America on Fire project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🔥 America on Fire</h3>
-              <p>America on Fire is an interactive data visualization of U.S. wildfires in 2024 built with D3.js and NASA MODIS data, highlighting spatial patterns, seasonality, and unexpected hotspots.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/america-on-fire" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/america-on-fire/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-        <div class="project-card">
-            <img src="project-thumbnails/bikewatching-thumbnail.png" alt="Bikewatching project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🚴🏼‍♀️ Bikewatching</h3>
-              <p>Bikewatching visualizes Boston and Cambridge bike activity with interactive maps, showing Bluebikes station traffic, trip patterns, and bike lane networks using Mapbox GL JS and D3.js.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/bikewatching" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/bikewatching" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card">
-            <img src="project-thumbnails/ENSOcast-thumbnail.jpg" alt="ENSOcast project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🌊 ENSOcast</h3>
-              <p>Presented at the San Diego Undergraduate Tech Conference 2025, ENSOcast is a climate prediction platform that decodes the El Niño–Southern Oscillation phenomenon using machine learning and decades of NOAA data. It leverages Random Forest, XGBoost, 1D CNN, LSTM, and ensemble models, achieving >80% accuracy in predicting monthly ENSO phases.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/ensocast" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://ensocast.streamlit.app/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-        <div class="project-card">
-            <img src="project-thumbnails/power-outage-thumbnail.png" alt="Power Outages project preview" class="project-img" />
-            <div class="project-info">
-              <h3>⚡ U.S. Power Outage Severity</h3>
-              <p>Analyzing power outages in the continental U.S. (2000–2016) to predict outage duration and assess key contributing factors using data-driven approaches. Achieved 80% accuracy with Random Forest models.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/power-outages" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/power-outages/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-        <div class="project-card">
-            <img src="project-thumbnails/Geriasphere-thumbnail.png" alt="Geriasphere project preview" class="project-img" />
-            <div class="project-info">
-              <h3>🌐 Geriasphere</h3>
-              <p>Geriasphere is a user-friendly website that empowers middle-aged and senior citizens in India to navigate essential mobile apps. Created using HTML and CSS, the website features step-by-step video tutorials for apps like Uber, Google Maps, Zoom, and Gmail, with a clean visual layout and app-specific navigation.</p>
-              <div class="project-links">
-                <a href="https://github.com/dsouza-dylan/geriasphere" class="github-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://dylandsouza.com/geriasphere/" class="readmore-link" target="_blank">View Project →</a>
-              </div>
-            </div>
-          </div>
-          </div>
+          <svg class="banner-edge" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C 50 4, 100 4, 150 12 S 250 20, 300 12 S 400 4, 450 12 S 550 20, 600 12 S 700 4, 750 12 S 850 20, 900 12 S 1000 4, 1050 12 S 1150 20, 1200 12 V24 H0 Z" fill="#f1eee6"/><path d="M0 12 C 50 4, 100 4, 150 12 S 250 20, 300 12 S 400 4, 450 12 S 550 20, 600 12 S 700 4, 750 12 S 850 20, 900 12 S 1000 4, 1050 12 S 1150 20, 1200 12" fill="none" stroke="#2b6f9e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
         </section>
-      </main>
+        <div class="grid" id="grid"></div>
+        <noscript><p style="font-family:Caveat,cursive;font-size:1.4rem;text-align:center">This page needs JavaScript to show the projects. Turn it on and reload to see them.</p></noscript>
+      </div>
+    </main>
 
     <footer>
         <div class="footer-container">
             <p>&copy; 2026 Dylan Dsouza | All Rights Reserved</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon">
-                    <i class="fab fa-medium"></i> Medium
-                </a>
+                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon"><i class="fab fa-medium"></i> Medium</a>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>
+    (function () {
+      'use strict';
+      const PROJECTS = [
+        { title: 'Tideline', short: 'Tideline', date: '2026-07-30', shot: 'tideline-thumbnail', w: 1200, h: 738, live: 'pier',
+          blurb: "Live NOAA data from Scripps Pier: water temperature, wind and tide, with 30-day anomalies and an upwelling index for La Jolla.",
+          made: 'NOAA sensors · Apache Iceberg · S3',
+          mark: { circle: [29.5, 31, 7], note: 'live from the pier, every six minutes', corner: 'tr' },
+          gh: 'https://github.com/dsouza-dylan/tideline', url: 'https://www.tideline.dylandsouza.com/' },
+        { title: 'Palmyra Restoration Experiment', short: 'Palmyra', date: '2026-05-27', shot: 'palmyra-restoration-thumbnail', w: 1167, h: 587,
+          blurb: "A decade of reef surveys across five coral restoration designs at Palmyra Atoll, and how each held up through the 2023–24 bleaching.",
+          made: 'Benthic monitoring surveys',
+          mark: { circle: [26, 45, 11], note: 'spot the difference', corner: 'br' },
+          gh: 'https://github.com/dsouza-dylan/palmyra-restoration', url: 'https://dylandsouza.com/palmyra-restoration/' },
+        { title: 'ENSOcast', short: 'ENSOcast', date: '2025-05-31', shot: 'ENSOcast-thumbnail', w: 1049, h: 618,
+          blurb: "Predicting El Niño and La Niña from decades of NOAA data, over 80% accurate. Presented at SD Undergraduate Tech Conference 2025.",
+          made: 'Random Forest · XGBoost · 1D CNN · LSTM',
+          mark: { circle: [18, 34, 8], note: 'the Great Wave is doing a lot of work here', corner: 'bl' },
+          gh: 'https://github.com/dsouza-dylan/ensocast', url: 'https://ensocast.streamlit.app/' },
+
+        { title: 'America on Fire', short: 'On Fire', date: '2025-11-13', shot: 'america-on-fire-thumbnail', w: 1200, h: 617,
+          blurb: "An interactive map of 2024’s U.S. wildfires from NASA satellite data: where they burned, when, and a few surprise hotspots.",
+          made: 'NASA MODIS · D3.js',
+          mark: { circle: [63, 25, 5], note: 'one fire. over a million acres.', corner: 'tr' },
+          gh: 'https://github.com/dsouza-dylan/america-on-fire', url: 'https://dylandsouza.com/america-on-fire/' },
+        { title: 'U.S. Power Outage Severity', short: 'Outages', date: '2025-09-07', shot: 'power-outage-thumbnail', w: 1200, h: 800,
+          blurb: "What makes a blackout last? U.S. outages from 2000 to 2016, and a Random Forest that predicts their duration 80% of the time.",
+          made: 'Random Forest',
+          mark: { underline: [61, 69.5, 22], note: 'seventeen years of the lights going out', corner: 'bl' },
+          gh: 'https://github.com/dsouza-dylan/power-outages', url: 'https://dylandsouza.com/power-outages/' },
+        { title: 'Who Gets the Old Planes?', short: 'Old Planes', date: '2026-06-23', shot: 'fleet-age-thumbnail', w: 624, h: 384,
+          blurb: "2.7 million flights and FAA records show that where you fly from, not your airline, decides how old your plane is.",
+          made: 'FAA aircraft registry · 2.7 million flights',
+          mark: { underline: [11.5, 14.5, 30], note: 'the average Delta plane is 14.8 years old', corner: 'br' },
+          gh: 'https://github.com/dsouza-dylan/fleet-age', url: 'https://dylandsouza.com/fleet-age/' },
+        { title: 'Is UCSD Walkable?', short: 'Walkable', date: '2026-04-30', shot: 'ucsd-walkability-thumbnail', w: 1200, h: 675,
+          blurb: "A scrollytelling map of walking distances across UC San Diego’s eight colleges, and how yours shapes your whole campus life.",
+          made: 'Leaflet · D3.js · Scrollama',
+          mark: { underline: [69, 93, 28], note: 'sorry, Warren', corner: 'tl' },
+          gh: 'https://github.com/dsouza-dylan/ucsd-walkability', url: 'https://dylandsouza.com/ucsd-walkability/' },
+        { title: 'Bikewatching', short: 'Bikes', date: '2025-11-14', shot: 'bikewatching-thumbnail', w: 1174, h: 720,
+          blurb: "Interactive maps of Bluebikes traffic in Boston and Cambridge: busy stations, trip patterns and the bike lanes underneath.",
+          made: 'Mapbox GL JS · D3.js',
+          mark: { circle: [61, 50, 11], note: 'Boston at 8:53 am', corner: 'bl' },
+          gh: 'https://github.com/dsouza-dylan/bikewatching', url: 'https://dylandsouza.com/bikewatching' },
+
+        { title: 'DegreeDelta', short: 'DegreeDelta', date: '2026-03-15', shot: 'degree-delta-thumbnail', w: 1200, h: 780,
+          blurb: "Census data on how much more college-educated households earn, and how that payoff changes from state to state.",
+          made: 'Census ACS microdata',
+          mark: { circle: [75, 39, 12], note: '+$69k. no pressure.', corner: 'tr' },
+          gh: 'https://github.com/dsouza-dylan/degree-delta', url: 'https://dylandsouza.com/degree-delta/' },
+        { title: 'Sweet but Healthy?', short: 'Sweet', date: '2026-03-16', shot: 'sweet-but-healthy-thumbnail', w: 1200, h: 675,
+          blurb: "Thousands of Food.com recipes test whether honey desserts are really healthier than sugar ones on calories, sugar and fat.",
+          made: 'Food.com recipes · hypothesis tests',
+          mark: { circle: [24, 39, 11], note: 'team honey or team sugar?', corner: 'br' },
+          gh: 'https://github.com/dsouza-dylan/sweet-but-healthy', url: 'https://dylandsouza.com/sweet-but-healthy/' },
+        { title: 'NextMove', short: 'NextMove', date: '2025-12-13', shot: 'next-move-thumbnail', w: 1200, h: 800,
+          blurb: "Predicting someone’s next workout from their fitness history, with a Random Forest trained on real Endomondo logs.",
+          made: 'Endomondo fitness logs · Random Forest',
+          mark: { circle: [19, 71, 14], note: 'next move: probably another run', corner: 'tr' },
+          gh: 'https://github.com/dsouza-dylan/next-move', url: 'https://dylandsouza.com/next-move/' },
+        { title: 'Public Markets Intelligence', short: 'Markets', date: '2026-07-29', shot: 'public-markets-intelligence-thumbnail', w: 1200, h: 750,
+          blurb: "Live SEC filings meet real-time prices for 41 large companies, showing how earnings and quarterly momentum shift valuations.",
+          made: 'SEC EDGAR · live market data · 41 large caps',
+          mark: { circle: [79.5, 26.5, 4], note: 'NVDA, off on its own', corner: 'bl' },
+          gh: 'https://github.com/dsouza-dylan/public-markets-intelligence', url: 'https://public-markets-intelligence.streamlit.app' },
+        { title: 'Geriasphere', short: 'Geriasphere', date: '2025-04-23', shot: 'Geriasphere-thumbnail', w: 1200, h: 643,
+          blurb: "Step-by-step video lessons that help older adults in India use everyday apps like Uber, Google Maps, Zoom and Gmail.",
+          made: 'HTML · CSS',
+          mark: { circle: [50, 34, 12], note: 'where it all started.', corner: 'tl' },
+          gh: 'https://github.com/dsouza-dylan/geriasphere', url: 'https://dylandsouza.com/geriasphere/' },
+
+        { title: 'Two Ways to Read a Night', short: 'sleep', pending: true, date: '2027-01-10',
+          blurb: 'A hidden Markov model learns the stages of sleep, once with an expert’s labels and once without.' },
+        { title: 'Filling the Survey Gap', short: 'survey gap', pending: true, date: '2027-02-10',
+          blurb: 'Can satellite imagery stand in for a missing household survey? 538 regions in 53 African countries.' },
+      ];
+
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const shotSrc = (p, size) => `project-thumbnails/web/${p.shot}${size === 'lg' ? '-lg' : ''}.webp`;
+      const monthName = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const ORDERED = PROJECTS.slice().sort((a, b) => (!!a.pending - !!b.pending) || (a.date < b.date ? 1 : -1));
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const year = d => d.slice(0, 4);
+      const go = id => {
+        const t = document.getElementById(id); if (!t) return;
+        t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        t.classList.remove('picked'); void t.offsetWidth; t.classList.add('picked');
+      };
+      document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
+
+      const TILT = [-1.2, 1, 0.8, -0.9, -0.6, 1.2, 1.1, -1];
+      const done = ORDERED.filter(p => !p.pending), soon = ORDERED.filter(p => p.pending);
+      document.getElementById('grid').innerHTML = done.map((p, i) => `
+          <article class="proj rise" id="${slug(p.title)}">
+            <a class="shot" href="${p.url}" target="_blank" rel="noopener" style="--t:${TILT[i % TILT.length]}deg" aria-label="Open ${esc(p.title)}"><img src="${shotSrc(p)}" srcset="${shotSrc(p)} ${Math.min(p.w, 720)}w, ${shotSrc(p, 'lg')} ${Math.min(p.w, 1200)}w" sizes="(max-width: 860px) 92vw, 540px" width="${p.w}" height="${p.h}" alt="Screenshot of ${esc(p.title)}" loading="${i < 2 ? 'eager' : 'lazy'}"></a>
+            <div class="text">
+              <h3><a href="${p.url}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+              <p class="blurb">${esc(p.blurb)}</p>
+              <div class="foot">
+                <div class="links"><a href="${p.gh}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a><a class="go" href="${p.url}" target="_blank" rel="noopener">See it live &rarr;</a></div>
+              </div>
+            </div>
+          </article>`).join('');
+
+      const pics = done.concat(done).concat(done).slice(0, 30);
+      document.getElementById('mosaic').innerHTML = pics.map(p => `<img src="${shotSrc(p)}" alt="" loading="lazy">`).join('');
+
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.body.classList.add('motion');
+        const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.rise').forEach(el => io.observe(el));
+      }
+    })();
+    </script>
 </body>
 </html>

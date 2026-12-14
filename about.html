@@ -1,253 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Dylan Dsouza</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E">
+    <title>About Me | Dylan Dsouza</title>
+    <meta name="description" content="Dylan Dsouza: data science student at UC San Diego, drawn to patterns in nature.">
+    <link rel="canonical" href="https://dylandsouza.com/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dylan Dsouza">
+    <meta property="og:title" content="About Me | Dylan Dsouza">
+    <meta property="og:description" content="Dylan Dsouza: data science student at UC San Diego, drawn to patterns in nature.">
+    <meta property="og:url" content="https://dylandsouza.com/about.html">
+    <meta property="og:image" content="https://dylandsouza.com/assets/og/about.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dylan Dsouza&rsquo;s About page, with a taped photo by the water.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 34 37'%3E%3Cpath d='M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z' fill='%23c9bda4' stroke='%231a1a1a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%231a1a1a' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9' fill='none' stroke='%23ec8a6a' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <style>
+      /* ---------- Shared with the photography and blog pages: paper, ink, title, section headers ---------- */
+      :root {
+        --paper: #fbf9f3;
+        --page: #f1eee6;
+        --red: #b8432f;
+        --blue: #2b6f9e;
+        --green: #55843a;
+      }
+      body.notebook { background-color: var(--page); }
+      main.field-main { background: transparent; padding: 3.5rem 5vw 5rem; }
+      .field-inner { max-width: 1200px; margin: 0 auto; }
+
+      .ink { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink.thin { stroke-width: 1.4; }
+      .wash { fill: currentColor; opacity: 0.16; stroke: none; }
+      .solid { stroke: none; }
+
+      /* ---------- Intro: words on the left, the photo on the right (same layout as before) ---------- */
+      .about-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 4.5rem;
+        align-items: start;
+      }
+      .cover-title {
+        position: relative; display: inline-block;
+        font-family: 'Sofia Sans', sans-serif; font-weight: 800;
+        font-size: clamp(2.8rem, 4.6vw, 4rem); letter-spacing: -0.03em; line-height: 0.95;
+        margin: 0; color: #1a1a1a;
+      }
+      /* a small doodle after the title, like the camera and the pen on the other pages */
+      .cover-leaf { position: absolute; right: -1.05em; top: -0.4em; width: 0.95em; height: 0.95em; transform: rotate(12deg); overflow: visible; color: #2a2a2a; }
+      .cover-leaf .ink { stroke-width: 1.9; }
+      .bio { margin-top: 1.6rem; }
+      .bio p { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem; line-height: 1.75; color: #2a2a2a; margin: 0 0 1rem; max-width: 36rem; }
+      .bio p:last-child { margin-bottom: 0; }
+
+      /* pinned, and centred in the window as the left side scrolls */
+      .side { position: sticky; top: max(100px, calc(50vh - 290px)); justify-self: center; width: min(480px, 100%); padding-top: 0.6rem; }
+      .print {
+        position: relative; background: #fff; padding: 12px 12px 44px;
+        box-shadow: 2px 8px 22px rgba(40, 35, 20, 0.18); transform: rotate(1.5deg);
+      }
+      .print img { display: block; width: 100%; height: auto; aspect-ratio: 979 / 784; object-fit: cover; background: #e9e5da; }
+      .print::before {
+        content: ''; position: absolute; top: -12px; left: 50%; width: 104px; height: 24px;
+        transform: translateX(-50%) rotate(-3deg);
+        background: rgba(255, 245, 215, 0.82); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+      .print figcaption {
+        position: absolute; left: 0; right: 0; bottom: 9px; text-align: center;
+        font-family: 'Caveat', cursive; font-size: 1.4rem; color: #333;
+      }
+      .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.3rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+      .links a {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 500; white-space: nowrap;
+        color: #2a2a2a; text-decoration: none; padding: 0.2rem 0;
+        border-bottom: 1.5px solid transparent; transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .links a i { color: #4a4336; font-size: 1.05em; transition: color 0.2s ease; }
+      .links a:hover, .links a:focus-visible { border-bottom-color: var(--red); }
+      .links a:hover i, .links a:focus-visible i { color: var(--red); }
+
+      .print-link { display: block; color: inherit; text-decoration: none; }
+      .print-link .print { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+      .print-link:hover .print, .print-link:focus-visible .print { transform: rotate(0deg) scale(1.01); box-shadow: 4px 12px 28px rgba(40, 35, 20, 0.24); }
+      .more { display: block; width: max-content; margin: 0.9rem auto 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; color: var(--red); text-decoration: none; }
+      .more:hover, .more:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+      .links { margin-top: 1.3rem !important; }
+
+      /* ---------- Sections: the same hand-ruled headers as the photography page ---------- */
+      .journal-section { margin-top: 4rem; color: var(--ink); }
+      .journal-section .photo-section-header { margin-bottom: 1.6rem; }
+      .journal-section .photo-section-header h3 { color: var(--ink); }
+      .journal-section .photo-section-header h3::after,
+      .journal-section .photo-section-header h3::before { background: var(--ink); }
+      .section-glyph { width: 32px; height: 32px; flex: none; }
+      .journal-section .photo-section-header h3 { font-size: 2.2rem; gap: 0.9rem; }
+
+      .when em { font-style: normal; font-weight: 700; color: var(--red); }
+
+      /* ---------- Education and experience: logos strung on one hand-drawn line ---------- */
+      .stamp.now { box-shadow: 0 0 0 2px var(--red); }
+      .what { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.35; min-width: 0; }
+      .what b { display: block; font-weight: 600; font-size: 0.98rem; color: #1a1a1a; }
+      .what span { font-size: 0.85rem; color: #6d675a; }
+      .when { font-family: 'Caveat', cursive; font-size: 1.3rem; color: #555; white-space: nowrap; }
+      .stamp { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); overflow: hidden; display: block; }
+      .stamp img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+      /* A: timeline */
+      .tl { position: relative; }
+      .tl::before { content: ''; position: absolute; left: calc(1.35rem - 1px); top: 1.4rem; bottom: 1.4rem; width: 2px; background: var(--ink); opacity: 0.45; filter: url(#hand-drawn-rule); }
+      .tl-item { position: relative; display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: 0.7rem 0; }
+      .tl-body { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.7rem; border-bottom: 1px dashed rgba(0, 0, 0, 0.14); }
+      .tl-item:last-child .tl-body { border-bottom: 0; padding-bottom: 0; }
+
+
+
+      /* ---------- Gentle motion ---------- */
+      .motion .rise { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .motion .rise.in { opacity: 1; transform: none; }
+
+      /* ---------- Phones and tablets ---------- */
+      @media (max-width: 860px) {
+        .about-layout { grid-template-columns: 1fr; gap: 0; }
+        .about-text-col { text-align: center; }
+        .bio p { text-align: left; margin-left: auto; margin-right: auto; }
+        .side { position: static; order: 1; margin: 2.6rem auto 0; }
+        .journal-section { order: 2; }
+        .main-col { display: contents; }
+      }
+      @media (max-width: 760px) {
+        main.field-main { padding: 2.2rem 1.1rem 4rem; }
+        .cover-title { font-size: 2.8rem; }
+        .cover-line { font-size: 1.5rem; }
+        .bio p { font-size: 0.98rem; }
+        .section-glyph { width: 28px; height: 28px; }
+        .journal-section { margin-top: 3.6rem; }
+        .journal-section .photo-section-header h3 { font-size: 1.9rem; }
+        .tl-body { flex-direction: column; gap: 0.1rem; }
+      }
+    </style>
 </head>
-<body>
+<body class="notebook">
     <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
         <defs>
+            <filter id="hand-drawn">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" seed="5"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
             <filter id="hand-drawn-rule" x="-5%" y="-50%" width="110%" height="200%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="8"/>
                 <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
         </defs>
     </svg>
+
     <header>
         <div class="header-container">
-            <button class="hamburger" id="hamburger">&#9776;</button>
-
+            <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
             <div id="mobile-menu-overlay">
                 <ul class="overlay-menu">
                   <li><a href="about.html">About Me</a></li>
                   <li><a href="data-projects.html">Data Projects</a></li>
                   <li><a href="blog.html">Blog</a></li>
                   <li><a href="photography.html">Photography</a></li>
-                  
                 </ul>
-              </div>
-            <div class="logo">
-                <a href="index.html">
-                    <h1>Dylan Dsouza</h1>
-                </a>
             </div>
-
+            <div class="logo"><a href="index.html"><svg class="logo-coral" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M11 38.5 C 12 33.5, 28 33.5, 29 38.5 Z" fill="#c9bda4" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path class="coral-o" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <path class="coral-f" d="M20 35 V25 M20 29 C 14 27, 12 21, 12 15 M12 21 C 8.5 19, 7.5 15, 7.5 11 M20 25 C 24 21, 27 17, 27 10 M27 16 C 30.5 14, 32.5 11, 32.5 7 M20 31 C 25 30, 28.5 27, 30.5 22.5 M20 25 C 19 19, 20 14, 21 9"/>
+                    <circle cx="15" cy="6" r="1.6" fill="none" stroke="#2b6f9e" stroke-width="1.2"/><circle cx="17.5" cy="2.6" r="1.1" fill="none" stroke="#2b6f9e" stroke-width="1.1"/>
+                </svg><span class="logo-name">Dylan Dsouza</span></a></div>
             <nav>
                 <ul id="nav-list">
                     <li><a href="about.html">About Me</a></li>
                     <li><a href="data-projects.html">Data Projects</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="photography.html">Photography</a></li>
-                    
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="about-container page-fade">
-        <div class="about-left">
-          <section class="about-text">
-            <h2 class="about-header">Hi, I'm Dylan.</h2>
-            <p>I'm an undergraduate data science student at UC San Diego, inspired by the natural world and how we interpret it through data. My work focuses on the intersection of science, storytelling, and computation, and I find myself particularly drawn to patterns in nature.</p>
-            <p>I tend to gravitate toward problems that sound interesting to me and spark my curiosity, which is why most of my projects are centered around real-world applications.</p>
-            <p>When I'm not immersed in datasets, you'll often find me hiking or running. Otherwise, expect to see me baking, behind a camera, or winning a game of Catan (very rarely, admittedly).</p>
-          </section>
+    <main class="field-main page-fade">
+      <div class="field-inner">
 
-    <section class="experience-timeline">
-      <h2 class="timeline-heading">Education</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/ucsd-logo.svg" alt="UCSD" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">B.S. in Data Science</span>
-              <span class="timeline-date"><span class="timeline-present">Expected Mar 2027</span></span>
+        <div class="about-layout">
+          <div class="main-col">
+            
+          <div class="about-text-col">
+            <h1 class="cover-title">Hi, I&rsquo;m Dylan.<svg class="cover-leaf" viewBox="0 0 48 48" aria-hidden="true">
+                <path class="solid" style="fill:#8fb36b" d="M8 40 C 8 20, 22 8, 42 6 C 42 26, 30 40, 8 40 Z"/>
+                <path class="ink" d="M8 40 C 8 20, 22 8, 42 6 C 42 26, 30 40, 8 40 Z"/>
+                <path class="ink thin" d="M4 44 L 34 14 M16 32 L 16 22 M22 26 L 22 16 M16 32 L 26 32 M22 26 L 32 26"/>
+            </svg></h1>
+            <div class="bio">
+              <p>I&rsquo;m an undergraduate data science student at UC San Diego, inspired by the natural world and how we interpret it through data. My work focuses on the intersection of science, storytelling, and computation, and I find myself particularly drawn to patterns in nature.</p>
+              <p>I tend to gravitate toward problems that sound interesting to me and spark my curiosity, which is why most of my projects are centered around real-world applications.</p>
+              <p>When I&rsquo;m not immersed in datasets, you&rsquo;ll often find me hiking or running. Otherwise, expect to see me baking, behind a camera, or winning a game of Catan (very rarely, admittedly).</p>
             </div>
-            <span class="timeline-company">University of California San Diego</span>
           </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/dais-logo.jfif" alt="DAIS" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">International Baccalaureate Diploma (IB)</span>
-              <span class="timeline-date">Apr 2019 – Jun 2024</span>
-            </div>
-            <span class="timeline-company">Dhirubhai Ambani International School</span>
+        <section class="journal-section" style="--ink: var(--blue)"><div class="photo-section-header header-left"><h3><svg class="section-glyph" viewBox="0 0 40 40" aria-hidden="true"><path class="wash" d="M4 15 L20 8 L36 15 L20 22 Z"/><path class="ink" d="M4 15 L20 8 L36 15 L20 22 Z M10 18 V 27 C 14 31, 26 31, 30 27 V 18 M36 15 V 25"/></svg>
+Education</h3></div><div class="tl"><div class="tl-item"><span class="stamp now"><img src="assets/ucsd-logo.svg" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>B.S. in Data Science</b><span>University of California San Diego</span></span><span class="when"><em>expected Mar 2027</em></span></div></div><div class="tl-item"><span class="stamp"><img src="assets/dais-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>International Baccalaureate Diploma (IB)</b><span>Dhirubhai Ambani International School</span></span><span class="when">Apr 2019 &ndash; Jun 2024</span></div></div></div></section>
+
+        <section class="journal-section" style="--ink: var(--green)"><div class="photo-section-header header-right"><h3>Experience
+<svg class="section-glyph" viewBox="0 0 40 40" aria-hidden="true"><path class="wash" d="M8 6 H28 L33 11 V34 H8 Z"/><path class="ink" d="M8 6 H27 L33 12 V34 H8 Z"/><path class="ink thin" d="M27 6 V12 H33 M13 17 H27 M13 22 H28 M13 27 H22"/></svg></h3></div><div class="tl"><div class="tl-item"><span class="stamp now"><img src="assets/hdsi-logo.png" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Instructional Assistant</b><span>Halıcıoğlu Data Science Institute</span></span><span class="when">Sep 2026 &ndash; <em>present</em></span></div></div><div class="tl-item"><span class="stamp now"><img src="assets/peaks-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>VP of Internal Relations</b><span>Peaks and Professors at UCSD</span></span><span class="when">Oct 2025 &ndash; <em>present</em></span></div></div><div class="tl-item"><span class="stamp"><img src="assets/capgemini-logo.jpg" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Data Engineer Intern</b><span>Capgemini</span></span><span class="when">Jul 2026 &ndash; Aug 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/sdsc-logo.jpg" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Data Science Instructor</b><span>San Diego Supercomputer Center</span></span><span class="when">Apr 2026 &ndash; Jun 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/cses-logo.png" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>AI Engineer</b><span>Computer Science &amp; Engineering Society at UCSD</span></span><span class="when">Oct 2025 &ndash; Jun 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/ds3-logo.png" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Data Journalist</b><span>Data Science Student Society at UCSD</span></span><span class="when">Oct 2024 &ndash; Jun 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/e4e-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Machine Learning Engineer</b><span>Engineers for Exploration (Qualcomm Institute)</span></span><span class="when">Oct 2025 &ndash; May 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/sio-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Data Analyst</b><span>Scripps Institution of Oceanography</span></span><span class="when">May 2025 &ndash; May 2026</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/sig-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Quantitative Analyst</b><span>Sustainable Investment Group at UCSD</span></span><span class="when">Oct 2025 &ndash; Dec 2025</span></div></div><div class="tl-item"><span class="stamp"><img src="assets/bccl-logo.jfif" alt="" loading="lazy"></span><div class="tl-body"><span class="what"><b>Market Research Intern</b><span>Bennett Coleman &amp; Co. Ltd. (The Times Group)</span></span><span class="when">Jul 2023 &ndash; Aug 2023</span></div></div></div></section>
           </div>
-        </div>
-      </div>
-
-      <h2 class="timeline-heading" style="margin-top:1.2rem">Experience</h2>
-      <div class="timeline">
-
-        <div class="timeline-item active">
-          <div class="timeline-logo"><img src="assets/hdsi-logo.png" alt="HDSI" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Instructional Assistant</span>
-              <span class="timeline-date">Sep 2026 – <span class="timeline-present">Present</span></span>
-            </div>
-            <span class="timeline-company">Halıcıoğlu Data Science Institute</span>
-          </div>
-        </div>
-
-        <div class="timeline-item active">
-          <div class="timeline-logo"><img src="assets/peaks-logo.jfif" alt="Peaks and Professors" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">VP of Internal Relations</span>
-              <span class="timeline-date">Oct 2025 – <span class="timeline-present">Present</span></span>
-            </div>
-            <span class="timeline-company">Peaks and Professors at UCSD</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/capgemini-logo.jpg" alt="Capgemini" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Data Engineer Intern</span>
-              <span class="timeline-date">Jul 2026 – Aug 2026</span>
-            </div>
-            <span class="timeline-company">Capgemini</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/sdsc-logo.jpg" alt="SDSC" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Data Science Instructor</span>
-              <span class="timeline-date">Apr 2026 – Jun 2026</span>
-            </div>
-            <span class="timeline-company">San Diego Supercomputer Center</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/cses-logo.png" alt="CSES" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">AI Engineer</span>
-              <span class="timeline-date">Oct 2025 – Jun 2026</span>
-            </div>
-            <span class="timeline-company">Computer Science & Engineering Society at UCSD</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/ds3-logo.png" alt="DS3" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Data Journalist</span>
-              <span class="timeline-date">Oct 2024 – Jun 2026</span>
-            </div>
-            <span class="timeline-company">Data Science Student Society at UCSD</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/e4e-logo.jfif" alt="E4E" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Machine Learning Engineer</span>
-              <span class="timeline-date">Oct 2025 – May 2026</span>
-            </div>
-            <span class="timeline-company">Engineers for Exploration (Qualcomm Institute)</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/sio-logo.jfif" alt="Scripps" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Data Analyst</span>
-              <span class="timeline-date">May 2025 – May 2026</span>
-            </div>
-            <span class="timeline-company">Scripps Institution of Oceanography</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/sig-logo.jfif" alt="SIG" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Quantitative Analyst</span>
-              <span class="timeline-date">Oct 2025 – Dec 2025</span>
-            </div>
-            <span class="timeline-company">Sustainable Investment Group at UCSD</span>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-logo"><img src="assets/bccl-logo.jfif" alt="Times of India" /></div>
-          <div class="timeline-connector"></div>
-          <div class="timeline-card">
-            <div class="timeline-card-header">
-              <span class="timeline-role">Market Research Intern</span>
-              <span class="timeline-date">Jul 2023 – Aug 2023</span>
-            </div>
-            <span class="timeline-company">Bennett Coleman & Co. Ltd. (The Times Group)</span>
-          </div>
-        </div>
-
-      </div>
-        </div><!-- /.about-left -->
-
-        <section class="about-image">
-          <div class="about-postcard">
-            <img src="assets/aboutpic.PNG" alt="Dylan" />
-            <span class="postcard-caption">Discovery Park, WA &mdash; 2026</span>
-          </div>
-          <div class="about-contact-links">
-            <ul class="contact-icons">
-              <li><a href="mailto:dydsouza@ucsd.edu"><i class="fas fa-envelope"></i><span>Email</span></a></li>
-              <li><a href="https://linkedin.com/in/dsouza-dylan" target="_blank"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a></li>
-              <li><a href="assets/Dsouza_Dylan_Resume_Website.pdf" target="_blank"><i class="fas fa-file-alt"></i><span>Résumé</span></a></li>
-              <li><a href="https://github.com/dsouza-dylan" target="_blank"><i class="fab fa-github"></i><span>GitHub</span></a></li>
+          <div class="side rise">
+            <a class="print-link" href="photography.html#discovery-park" aria-label="More photos from Discovery Park">
+            <figure class="print" style="margin:0">
+              <img src="assets/aboutpic.webp" width="979" height="784" alt="Dylan at Discovery Park, with mountains across the water" fetchpriority="high">
+              <figcaption>Discovery Park, WA &mdash; 2026</figcaption>
+            </figure>
+            </a>
+            <a class="more" href="photography.html#discovery-park">more from this trip &rarr;</a>
+            <ul class="links">
+              <li><a href="mailto:dydsouza@ucsd.edu"><i class="fas fa-envelope"></i>Email</a></li>
+              <li><a href="https://linkedin.com/in/dsouza-dylan" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
+              <li><a href="assets/Dsouza_Dylan_Resume_Website.pdf" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i>R&eacute;sum&eacute;</a></li>
+              <li><a href="https://github.com/dsouza-dylan" target="_blank" rel="noopener"><i class="fab fa-github"></i>GitHub</a></li>
             </ul>
           </div>
-        </section>
-      </main>
+        </div>
+
+      </div>
+    </main>
 
     <footer>
         <div class="footer-container">
             <p>&copy; 2026 Dylan Dsouza | All Rights Reserved</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon">
-                    <i class="fab fa-medium"></i> Medium
-                </a>
+                <a href="https://www.linkedin.com/in/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/dsouza-dylan" target="_blank" class="social-icon"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://dylanblogs.medium.com" target="_blank" class="social-icon"><i class="fab fa-medium"></i> Medium</a>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>
+    (function () {
+      'use strict';
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      document.body.classList.add('motion');
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+    })();
+    </script>
 </body>
 </html>
